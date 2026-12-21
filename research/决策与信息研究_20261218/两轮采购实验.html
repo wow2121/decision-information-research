@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light">
+ <title>两种成本都打平，第三种为何分出胜负？ · 两轮采购实验</title>
+ <style>
+*{box-sizing:border-box}
+:root{--ink:#152f42;--quiet:#526879;--teal:#006d62;--light:#f1f6f6;--rust:#ac461e;--border:#cfdadf;--bg:#f5f7f7;--sans:system-ui,-apple-system,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 var(--sans);font-variant-numeric:tabular-nums}
+header{background:#112e40;color:white;padding:23px 0 20px;border-bottom:4px solid #138c79}
+.wrap{width:min(1120px,calc(100% - 56px));margin:auto}
+.mini{font-size:12px;letter-spacing:1.3px;font-weight:650}
+header .mini{color:#92dbce;display:flex;justify-content:space-between}
+header h1 span{display:inline-block}header h1{font-size:clamp(22px,3.3vw,33px);line-height:1.42;margin:8px 0 4px;font-weight:700}
+header p{font-size:14px;margin:0;color:#d1dfe5}
+h2,h3,h4,p{margin:0}
+h2{font-size:21px;line-height:1.45;margin:0 0 7px}
+h3{font-size:17px;line-height:1.5;margin-bottom:7px}
+h4{font-size:15px}
+input,select,button{font:inherit;color:inherit;max-width:100%;border:1px solid #bdcdd4;border-radius:6px;background:white;padding:5px 9px;min-width:0}
+input[type=number]{width:100%;font-weight:600}
+select{cursor:pointer;font-size:14px}
+button{font-size:14px;cursor:pointer;font-weight:550;transition:background .12s,border-color .12s}
+button:hover{border-color:var(--teal);background:#f0faf8}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #eca750;outline-offset:3px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#00574e}
+.tabs{display:flex;align-items:stretch;flex-wrap:wrap;gap:12px;padding-top:8px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.tabs button{font-size:15px;border:none;background:transparent;border-radius:0;padding:9px 14px 12px;border-bottom:3px solid transparent;color:var(--quiet)}
+.tabs button:first-child{padding-left:0}
+.tabs button[aria-pressed=true]{color:var(--teal);border-color:var(--teal);font-weight:730}
+.tabs small{font-weight:500;margin-right:7px}
+.panel{border:1px solid var(--border);background:white;border-radius:12px;padding:21px;min-width:0}
+.stack{display:grid;gap:16px;align-content:start;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(328px,.9fr) 1.5fr;gap:18px;align-items:start}
+.grid.even{grid-template-columns:1fr 1fr}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.quiet,.copy{color:var(--quiet);font-size:13.5px}
+.copy{line-height:1.78}
+.good{color:var(--teal)}
+.accent{color:var(--rust)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.fields{display:grid;gap:12px}
+.fields label{font-size:14px;display:grid;gap:4px;color:var(--quiet)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--quiet);text-align:left;font-weight:550}
+td,th{border-bottom:1px solid #e2e9ea;padding:8px 5px;vertical-align:middle}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.entry td,.entry th{text-align:left; padding:7px 4px}
+.entry td:first-child{width:38%}
+.entry td:nth-child(2){width:34%}
+.entry td:last-child,.entry th:last-child{text-align:right}
+.entry input{max-width:110px}
+tr:last-child td{border-bottom:0}
+.blocktitle{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.settings label{font-size:12px;color:var(--quiet);display:grid;gap:3px}
+.settings{margin-top:12px}
+.totalcost{font-size:17px;font-weight:620;display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0}
+.totalcost input{width:95px}
+.num{font-size:clamp(25px,3.6vw,36px);font-weight:670;letter-spacing:-.6px;line-height:1.3}
+.compare{padding:16px 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.choice{border-top:3px solid var(--col);padding-top:10px;min-width:0}
+.choice b,.choice .num{color:var(--col)}
+.choice p{font-size:13px;color:var(--quiet);line-height:1.75;margin-top:4px}
+.choice dl{font-size:13.6px;margin:10px 0 0}
+.choice dl div{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:4px 1px;border-top:1px solid #e0e9e9}
+dd{margin:0;font-weight:600}
+dt{color:var(--quiet)}
+.noteblock{background:#edf6f4;color:#174641;border-left:3px solid #188779;padding:11px 14px;font-size:14px;border-radius:0 6px 6px 0;line-height:1.72}
+.warning{background:#fff3e9;color:#8a3f17;border-left-color:var(--rust)}
+.tag{font-size:12px;color:var(--teal);font-weight:600}
+.math{font-family:Cambria,Georgia,serif;font-size:17px}
+.sp{margin-top:14px}
+.sep{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--quiet);font-size:13px;margin-top:8px}
+.legend span:before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--col)}
+.heat{position:relative;width:min(100%,350px);margin:auto;aspect-ratio:1.25}
+#triangle{width:100%;display:block;touch-action:manipulation;cursor:crosshair}
+svg{display:block;width:100%;height:auto}
+.formula{font-family:Cambria,Georgia,serif;background:#f2f5f7;text-align:center;border-radius:7px;font-size:17px;line-height:1.55;padding:11px 6px;margin:12px 0 7px;overflow-wrap:anywhere}
+.box{padding:13px 14px;border:1px solid #dee5e8;border-radius:9px}
+.big{font-size:22px;font-weight:660}
+.slider{display:flex;align-items:center;gap:12px}
+input[type=range]{padding:0;flex:1;accent-color:var(--teal);width:100%}
+b{font-weight:650}
+details{margin-top:14px;color:var(--quiet);font-size:13.5px}
+details p{margin-top:7px}
+summary{font-weight:600;cursor:pointer;color:var(--teal)}
+.foot{text-align:center;font-size:12.5px;color:var(--quiet);padding:20px 0 32px}
+.right{text-align:right}
+[hidden]{display:none!important}
+.ticks label{margin-bottom:6px}
+.ticks input{font-size:14px}
+#tickTable td:first-child{font-weight:650;min-width:60px}
+#tickTable td:nth-child(2){font-weight:600}
+#tickTable td:first-child{font-size:13px}
+#messages{color:#99321c;font-size:13px}
+.gap{text-align:right;font-size:13px;font-weight:600}
+@media(max-width:850px){.grid,.grid.even{grid-template-columns:1fr}.wrap{width:min(688px,calc(100% - 28px))}.panel{padding:17px}.tabs{gap:6px}.tabs button{padding:9px 7px}.grid .inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .inputs>section{min-width:0}.compare{gap:14px}}
+@media(max-width:590px){header{padding:18px 0}.grid .inputs{display:block}.grid .inputs>section+section{margin-top:13px}.grid{gap:12px}.wrap{width:calc(100% - 22px)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}.tabs button,.tabs button:first-child{padding:6px 4px;font-size:14px}.panel{padding:15px 14px}.compare{gap:11px}.g2{gap:9px}.choice dl div{align-items:flex-start;flex-direction:column;gap:0}.choice dl,.copy,.quiet{font-size:13px}.choice p{font-size:12.6px}th,td{padding:8px 2px;font-size:12.7px}.mini{letter-spacing:0}h2{font-size:18px}h3{font-size:16px}.num{font-size:25px}.noteblock{font-size:13.6px}.actions button{font-size:13px;padding:5px 7px}#tickTable td{font-size:12px}select{padding:6px 3px;font-size:13px}.settings{gap:8px}.tag{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ </style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="mini"><span>市场设计　/　两轮采购实验</span><span>离线版　01</span></div>
+<h1><span>两种成本都打平，</span><wbr><span style="white-space:nowrap">第三种为何分出胜负？</span></h1>
+<p>一份任务，两次报价。企业知道共同成本，采购方面对不确定性。试着改动成本、名单和报价限制。</p>
+</div></header>
+<div class="wrap">
+<nav class="tabs" aria-label="切换实验">
+<button data-tab="lab" aria-pressed="true"><small>01</small>成本与报价</button>
+<button data-tab="curves" aria-pressed="false"><small>02</small>规则的最大差距</button>
+<button data-tab="signal" aria-pressed="false"><small>03</small>何时公布名单</button>
+<button data-tab="grid" aria-pressed="false"><small>04</small>金额限制</button>
+</nav>
+<noscript>本页需在启用 JavaScript 的浏览器中打开。全部计算在本机完成。</noscript>
+<main>
+<section id="lab">
+ <div class="grid">
+  <div class="stack inputs">
+   <section class="panel">
+    <div class="blocktitle"><h3>给定任务</h3><span class="tag">工作稿第 3–4 页</span></div>
+    <p class="copy">权重按比例归一化。将任一项设为零，就能删去这一档。</p>
+    <div class="actions">
+     <button id="demo" class="primary">三档原例</button>
+     <button id="two">删除中间档</button>
+     <button id="equal">三档等概率</button>
+    </div>
+    <table class="entry"><thead><tr><th>可能的成本</th><th>相对权重</th><th>概率</th></tr></thead>
+    <tbody id="entries"></tbody></table>
+    <label class="totalcost">完成任务的价值<input type="number" id="V" min="1" max="1000000" value="140" step="any"></label>
+    <p id="messages" role="status"></p>
+    <div class="g2 settings" id="selectors">
+      <label>规则一<select id="left"></select></label><label>规则二<select id="right"></select></label>
+    </div>
+   </section>
+   <section class="panel">
+    <div class="blocktitle"><h3>同一组成本，换一组概率</h3><span id="triSpin" class="tag"></span></div>
+    <p class="copy">三角形每个顶点都把全部概率放在一档成本上。点击内部换权重，深色表示两套最优方案差得更多。</p>
+    <div class="heat"><canvas id="triangle" width="700" height="560" role="img" aria-label="三种成本的概率三角形。也可编辑上方相对权重。"></canvas></div>
+    <div class="legend" id="triKey"></div>
+    <button id="peak" class="sp">定位差距最大的概率组合</button>
+    <p class="copy sp" id="areaNote"></p>
+   </section>
+  </div>
+  <div class="stack" id="labRight">
+   <section class="panel">
+    <div class="pair"><h2>最优期望损失</h2><span class="tag">越低越好</span></div>
+    <div id="outcome" class="noteblock" role="status"></div>
+    <div id="cards" class="compare"></div>
+    <p class="copy" id="tradeNote">报价显示能逼近的下限。实际报出时统一加极小正数，避免恰好无差异时拒绝。价格按抽签结果调整，额外等待成本为零。</p>
+    <details><summary>为什么先决定首轮成交范围？</summary>
+     <p>接单时间会随成本上升而推迟。先选定今天成交的最高成本 t，再定明天各状态最多愿意服务到哪个成本 z。企业在两轮之间没有折现，今天只需支付 t 加上两家中较低的未来期望收益。</p>
+     <p>每个候选分界只需试成本档本身的右极限。这里直接枚举所有后续报价组合，允许先等、允许全部首轮成交。各企业一起等待可行时，按对采购方最不利的均衡计算。</p>
+    </details>
+   </section>
+   <section class="panel">
+    <h3>核对其他选择</h3>
+    <p class="copy">每一行都单独寻找最便宜的次轮安排。流标损失等于任务价值减去成本。</p>
+    <table id="options" class="sp"></table>
+    <div class="noteblock sp" id="binary"></div>
+    <details><summary>这张表为什么不是社会福利？</summary><p>收付款在采购方与供应商之间转移。这里计算采购方相对已知成本时多付的金额以及流标造成的损失，没有把供应商收到的钱当成社会损耗。</p></details>
+   </section>
+  </div>
+ </div>
+</section>
+<section id="curves" hidden>
+ <div class="grid">
+  <article class="panel">
+    <h2>从单道题到所有成本分布</h2>
+    <p class="copy">以成本最大值与最小值之差为单位，计算规则一可能比规则二贵多少。和第一项实验共享规则选择。</p>
+    <div class="g2 settings">
+     <label>规则一<select id="ca"></select></label><label>规则二<select id="cb"></select></label>
+    </div>
+    <div class="actions"><button id="flip">交换顺序</button><button id="resetPair" class="primary">回到 R 与 H</button></div>
+    <div class="sep" id="description"></div>
+    <div class="formula">G(k) = E[min(W, k)]</div>
+    <p class="copy">W 是在所有候选人都接单时，某家原供应商在第二轮中标的条件概率。被排除时 W 等于零。</p>
+    <label class="sp" style="display:block">查看上限 k <span class="good" id="kLabel"></span></label>
+    <input id="cap" type="range" min="0" max="1" step=".005" value=".25" aria-label="截断上限">
+    <table id="capTable"></table>
+  </article>
+  <div class="stack">
+   <article class="panel">
+    <h3>各自最容易说服的企业会不会变？</h3>
+    <div class="g2" id="gaps"></div>
+    <svg id="lines" viewBox="0 0 550 260" role="img" aria-label="四条截断期望曲线"></svg>
+    <div id="legend" class="legend"></div>
+    <div class="noteblock sp" id="capNote"></div>
+   </article>
+   <article class="panel">
+    <h3>最坏差距的直接验算</h3>
+    <div id="lpText" class="copy"></div>
+    <details><summary>计算依据与局限</summary><p>在规则二选一家企业作为对照。规则一用权重 π 混合甲乙两条曲线，使混合曲线高出对照曲线的最大值最小。对两家对照企业分别计算，保留较大值。各曲线都是分段直线，可以枚举线段交点。工作稿第 10–14 页说明为什么这个值恰好等于对所有成本分布比较的上确界。</p></details>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="signal" hidden>
+ <div class="grid">
+  <article class="panel stack">
+   <div><h2>同一场抽签，谁会等？</h2><p class="copy">本实验固定报价，观察企业如何反应。第一轮甲乙同时接受时平分机会。明天留一家，再加新人，两家平分机会。</p></div>
+   <div class="fields">
+    <label>两家共同成本 <span class="slider"><input id="costS" type="range" min="80" max="119" step=".5" value="96"><b id="costV"></b></span></label>
+    <label>第一轮报价 <span class="slider"><input id="firstS" type="range" min="85" max="120" step=".5" value="100"><b id="firstV"></b></span></label>
+    <label>甲明天留任的概率 <span class="slider"><input id="stayS" type="range" min="0" max="1" step=".01" value=".5"><b id="stayV"></b></span></label>
+    <label>企业对明天收益的折现因子 <span class="slider"><input id="betaS" type="range" min="0" max="1" step=".01" value="1"><b id="betaV"></b></span></label>
+   </div>
+   <div class="actions"><button id="earlyReset">96 与 100</button><button id="riskExample">两种均衡选择分歧</button></div>
+   <p class="copy">次轮报价固定为 120。今天没人接单才会进入明天。每次仅买一份合同。</p>
+  </article>
+  <div class="stack">
+    <article class="panel">
+     <h3>公布时间改变了谁愿意等待</h3>
+     <div id="timeCards" class="compare" aria-live="polite"></div>
+     <div class="noteblock" id="whyTime"></div>
+    </article>
+    <article class="panel">
+      <h3>如果企业按风险占优来选择均衡</h3>
+      <p class="copy">比较两种纯均衡下，双方各自偏离要损失多少钱。偏离损失的乘积较大者占优。恰好相等时列为临界。</p>
+      <div class="g2 sp" id="riskBoxes"></div>
+      <p class="sp copy" id="riskRead"></p>
+    </article>
+  </div>
+ </div>
+</section>
+<section id="grid" hidden>
+ <div class="grid">
+  <article class="panel">
+    <h2>当价格只能二选一</h2>
+    <p class="copy">任务价值 140，成本区间 [88,112]。你可以修改两个允许的报价。比较基准是知道成本、同样只能报这两个金额时的最优支出。</p>
+    <div class="fields sp">
+      <label>较低报价 g <span class="slider"><input type="range" id="lowG" min="89" max="111" value="100"><b id="lowV"></b></span></label>
+      <label>较高报价 h <span class="slider"><input type="range" id="highG" min="113" max="139" value="120"><b id="highV"></b></span></label>
+    </div>
+    <div class="actions"><button id="restoreGrid">恢复 100 与 120</button></div>
+    <div class="formula">R = d c η / (d + c η)</div>
+    <p class="copy">d 是两档价格差，c 是高成本一侧流标的损失。η 是首轮两家未来仍有资格的概率中较小的那个。</p>
+    <p class="copy sp">估计值 Y 的标准差为 20/√n，服从正态分布。抽签独立于数据。每一轮都允许先公布本轮报价方案所用的随机结果。</p>
+  </article>
+  <div class="stack">
+   <article class="panel">
+     <h3>最坏期望损失 <span class="tag">各列内越小越好</span></h3>
+     <p class="copy">连续金额列为 n = 1,600 的整数证据区间，向外舍入。固定金额列对任意有限 n 成立。</p>
+     <table id="tickTable" class="sp"></table>
+     <div class="noteblock sp" id="tickNote"></div>
+   </article>
+   <article class="panel">
+    <h3>为什么还有出价技巧</h3>
+    <p class="copy" id="tickMore"></p>
+    <p class="copy sp">连续金额与固定金额使用不同的全知基准。请分别在每一列内比较各规则。固定金额的结果依赖于成本可以任意接近低报价，两轮均不另收等待费用，企业对未来收益有严格正的权重。</p>
+   </article>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="foot">理论模型与合成算例　·　不是平台实测数据　·　不上传任何输入</footer>
+</div>
+<script>
+/* Pure finite problem. Enumerate ALL price levels for BOTH future states.
+   Each state is [probability, full-acceptance share of A, share of B, label].
+   A and B are the two current firms. Labels for unselected entrants are immaterial. */
+'use strict';
+const rules = {
+  R: {name:'乙固定留任', color:'#b44c21', desc:'乙总能留任，中标机会为 1/4。甲有一半概率留任，留下时中标机会为 3/4。', states:[[.5,.75,.25,'甲和乙'],[.5,0,.25,'新人和乙']]},
+  H: {name:'次轮公布', color:'#007365', desc:'原来的两家随机留一家，再加一位新人，两家均分。留任结果在首轮拒绝后公布。', states:[[.5,.5,0,'甲留任'],[.5,0,.5,'乙留任']]},
+  F: {name:'八家均分', color:'#254f82', desc:'两家都能回来，另加六家新人，全体接单时每家有 1/8 的机会。', states:[[1,1/8,1/8,'全员留任']]},
+  P: {name:'提前公布', color:'#6150a2', desc:'使用 H 的抽签，第一轮前公布结果。按对称性，界面统一将确定留任的一方记作甲。', states:[[1,.5,0,'甲确定留任']]},
+  U: {name:'四家均分', color:'#766438', desc:'两家都能回来，另加两家新人。每家均分，中标概率始终为 1/4。',states:[[1,.25,.25,'四家均分']]},
+  S: {name:'两家都留', color:'#954b69', desc:'甲乙都留下，不加新人。两家都接单时各有一半概率中标。',states:[[1,.5,.5,'原班两家']]}
+};
+function principal(law, amounts, masses, V) {
+  const obs=[];
+  for(let i=0;i<amounts.length;i++){
+    if(masses[i]<=0) continue;
+    const p=obs.find(q=>q.v===amounts[i]);
+    if(p) p.w+=masses[i]; else obs.push({v:amounts[i],w:masses[i]});
+  }
+  if(!obs.length) throw Error('至少保留一种成本。');
+  obs.sort((a,b)=>a.v-b.v);
+  const den=obs.reduce((a,p)=>a+p.w,0);
+  const c=obs.map(p=>p.v), prob=obs.map(p=>p.w/den);
+  const n=c.length, states=law.states;
+  const byFirst=[];
+  for(let j=0;j<=n;j++){
+    const first=j?c[j-1]:0;
+    let best=null;
+    for(let k=j;k<=n;k++){
+      const lo=states.length===2?j:k;
+      const hi=states.length===2?n:k;
+      for(let l=lo;l<=hi;l++){
+        const idx=[k,l];let cA=0,cB=0;
+        for(let h=0;h<states.length;h++){
+          const [q,a,b]=states[h];
+          const z=idx[h]?c[idx[h]-1]:0;
+          cA+=q*a*(z-first);cB+=q*b*(z-first);
+        }
+        const price=first+Math.min(cA,cB);
+        let loss=0;
+        for(let i=0;i<n;i++){
+          if(i<j) loss+=prob[i]*(price-c[i]);
+          else for(let h=0;h<states.length;h++){
+            const z=i<idx[h]?c[idx[h]-1]:V;
+            loss+=prob[i]*states[h][0]*(z-c[i]);
+          }
+        }
+        if(!best||loss<best.loss-1e-10||(Math.abs(loss-best.loss)<1e-10&&k+l>best.served)){
+          best={loss,price,cA,cB,j,served:k+l,cutoff:first,quotes:states.map((_,i)=>idx[i]?c[idx[i]-1]:0)};
+        }
+      }
+    }
+    byFirst.push(best);
+  }
+  // A nonempty first tranche weakly dominates waiting throughout.
+  let win=byFirst[1];
+  for(let j=2;j<=n;j++)if(byFirst[j].loss<win.loss-1e-10)win=byFirst[j];
+  return {win,byFirst,c,prob};
+}
+function curve(rule,i,t){
+  return rule.states.reduce((v,s)=>v+s[0]*Math.min(t,s[1+i]),0);
+}
+function distance(A,B){
+  const knots=[...new Set([0,1,...A.states.flatMap(s=>[s[1],s[2]]),...B.states.flatMap(s=>[s[1],s[2]])])].sort((a,b)=>a-b);
+  let worst=null;
+  for(let b=0;b<=1;b++){
+    // Minimize the upper envelope of finitely many affine functions of pi.
+    const lines=knots.map(k=>[curve(A,0,k)-curve(A,1,k),curve(A,1,k)-curve(B,b,k),k]);
+    let xs=[0,1];
+    for(let i=0;i<lines.length;i++)for(let j=0;j<i;j++){
+      const [u,v]=lines[i],[p,q]=lines[j];
+      if(Math.abs(u-p)>1e-12){
+        const x=(q-v)/(u-p);
+        if(x>=0&&x<=1)xs.push(x);
+      }
+    }
+    let best=null;
+    for(const x of xs){
+      const y=Math.max(...lines.map(([u,v])=>x*u+v));
+      if(!best||y<best.gap-1e-13)best={gap:y,pi:x,b,knots};
+    }
+    if(!worst||best.gap>worst.gap+1e-13)worst=best;
+  }
+  return worst;
+}
+function adverse(A,B,c,p,V){
+  return principal(A,c,p,V).win.loss-principal(B,c,p,V).win.loss;
+}
+function tick(eta,g,h,value){
+  const d=h-g,c=value-h;
+  return d*c*eta/(d+c*eta);
+}
+function selectRisk(c1,c2){
+  return (2/3)*(c1+c2-Math.sqrt(c1*c1-c1*c2+c2*c2));
+}
+if(typeof module==='object'&&module.exports) module.exports={rules,principal,curve,distance,adverse,tick,selectRisk};
+
+function priceVectors(rule,c,V){
+  const n=c.length, ids=c.map((x,i)=>i).sort((i,j)=>c[i]-c[j]);
+  const cut=[0];
+  for(let i=1;i<=n;i++)if(i===n||c[ids[i-1]]<c[ids[i]])cut.push(i);
+  const z=i=>i>0?c[ids[i-1]]:0;
+  const rows=[];
+  for(let j of cut)for(let k of cut.filter(t=>t>=j)){
+    for(let l of(rule.states.length===2?cut.filter(t=>t>=j):[k])){
+      const end=[k,l];
+      const first=z(j)+Math.min(...[1,2].map(a=>rule.states.reduce((s,r,h)=>s+r[0]*r[a]*(z(end[h])-z(j)),0)));
+      const p=c.map((v,i)=>ids.indexOf(i)<j?first-v:
+        rule.states.reduce((u,r,h)=>u+r[0]*(ids.indexOf(i)<end[h]?z(end[h])-v:V-v),0));
+      if(!rows.some(u=>u.every((v,i)=>Math.abs(v-p[i])<1e-10)))rows.push(p);
+    }
+  }
+  return rows.filter(u=>!rows.some(v=>u!==v&&v.every((x,i)=>x<=u[i])));
+}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const area=P=>Math.abs(P.reduce((a,p,i)=>a+p[0]*P[(i+1)%P.length][1]-p[1]*P[(i+1)%P.length][0],0));
+function clip(P,d){
+  const z=[];
+  for(let i=0;i<P.length;i++){
+    const x=P[i],y=P[(i+1)%P.length];
+    const u=dot(x,d),v=dot(y,d);
+    if(u>=0)z.push(x);
+    if(u*v<0)z.push(x.map((w,j)=>w+(y[j]-w)*(u/(u-v))));
+  }
+  return z;
+}
+function regions(A,B,c,V){
+  const a=priceVectors(A,c,V),b=priceVectors(B,c,V);
+  const pieces=[];let aWin=0,bWin=0,top=0,point=[1,0,0];
+  for(const x of a){
+    let S=[[1,0,0],[0,1,0],[0,0,1]];
+    for(const t of a)S=clip(S,sub(t,x));
+    if(area(S)<1e-12)continue;
+    for(const y of b){
+      let P=S;
+      for(const t of b)P=clip(P,sub(t,y));
+      if(area(P)<1e-12)continue;
+      if(x.every((v,i)=>Math.abs(v-y[i])<1e-9))continue;
+      for(const sign of [1,-1]){
+        const d=sign===1?sub(x,y):sub(y,x);
+        const Q=clip(P,d),size=area(Q);
+        if(size<1e-12)continue;
+        if(sign===1)bWin+=size;else aWin+=size;
+        for(const p of Q){
+          if(dot(p,d)>top){point=p;top=dot(p,d);}
+        }
+        pieces.push({Q,d,sign});
+      }
+    }
+  }
+  return {pieces,top,aWin,bWin,point};
+}
+if(typeof module==='object'&&module.exports)module.exports.regions=regions;
+
+</script>
+<script>
+const el=k=>document.getElementById(k), val=k=>Number(el(k).value);
+const fmt=(x,n=5)=> Number(x.toFixed(n)).toLocaleString('zh-CN',{maximumFractionDigits:n});
+const percent=x=>fmt(100*x,3)+'%';
+const put=(k,t)=>el(k).textContent=t;
+const html=(k,t)=>el(k).innerHTML=t;
+const pair=()=>[el('left').value,el('right').value];
+const who=i=>i?'乙':'甲';
+const strip=k=>`<b style="color:${rules[k].color}">${k} · ${rules[k].name}</b>`;
+const statusN=x=>Math.abs(x)<1e-8?0:x;
+const inputRow=(i,v,w)=>`<tr><td><input id="v${i}" aria-label="第${i+1}档成本" type="number" min="0" max="999999" step="any" value="${v}"></td><td><input id="p${i}" aria-label="第${i+1}档权重" type="number" min="0" max="1000000" step="any" value="${w}"></td><td id="share${i}"></td></tr>`;
+function readInputs(){
+  let c=[0,1,2].map(i=>val('v'+i)),m=[0,1,2].map(i=>val('p'+i)),V=val('V');
+  let sum=m.reduce((a,x)=>a+x,0);
+  for(let i=0;i<3;i++) put('share'+i,sum>0&&m[i]>=0?percent(m[i]/sum):'—');
+  let err='';
+  if([...el('lab').querySelectorAll('input')].some(x=>x.value===''||!x.validity.valid))err='请输入范围内的非负数字。';
+  else if(Math.min(...c)<=0||Math.max(...c)>=V)err='每档成本都应大于 0 且低于任务价值。';
+  else if(sum<=0)err='权重不能全部为零。';
+  put('messages',err);
+  el('labRight').hidden=!!err;
+  el('triangle').parentElement.parentElement.hidden=!!err;
+  if(err)return null;
+  return {c,m,V,prob:m.map(x=>x/sum)};
+}
+function solveLab(){
+  const data=readInputs();if(!data)return;
+  const {c,m,V}=data;
+  const [a,b]=pair(), ids=[a,b];
+  const [u,v]=ids.map(s=>principal(rules[s],c,m,V));
+  const diff=statusN(u.win.loss-v.win.loss);
+  const tag=diff>0?b:a;
+  const width=u.c.at(-1)-u.c[0];
+  put('outcome',diff===0?'两套规则在这组任务中打平。':`${tag} 的最优期望损失低 ${fmt(Math.abs(diff))}，相当于成本跨度的 ${percent(Math.abs(diff)/width)}。`);
+  html('cards',[u,v].map(({win:x,c},j)=>{
+    const r=rules[ids[j]];
+    const future=x.quotes.map((z,i)=>`<div><dt>${r.states[i][3]}</dt><dd>${z<=x.cutoff?'无需加价':fmt(z)}</dd></div>`).join('');
+    return `<div class="choice" style="--col:${r.color}">${strip(ids[j])}<div class="num">${fmt(x.loss)}</div>
+      <p>${r.desc}</p><dl>
+      <div><dt>首轮服务至</dt><dd>${fmt(x.cutoff)}</dd></div>
+      <div><dt>首轮报价</dt><dd>${fmt(x.price)}</dd></div>
+      ${future}</dl>
+      <p>在首轮分界处，甲等待能得 ${fmt(x.cA)}，乙能得 ${fmt(x.cB)}。</p></div>`;
+  }).join(''));
+  let txt=`<thead><tr><th>首轮成交的成本</th><th>${a} 的损失</th><th>${b} 的损失</th></tr></thead><tbody>`;
+  const cell=(p,j)=>`<td style="${Math.abs(p.byFirst[j].loss-p.win.loss)<1e-8?'color:#00695d;font-weight:750':''}">${fmt(p.byFirst[j].loss)}</td>`;
+  u.byFirst.forEach((row,j)=>{txt+=`<tr><td>${j===0?'无':u.c.slice(0,j).map(x=>fmt(x,2)).join('、')}</td>${cell(u,j)}${cell(v,j)}</tr>`;});
+  html('options',txt+'</tbody>');
+  if(u.c.length===1)put('binary','只剩一个成本，采购方已经知道应该出多少钱。损失的下确界为零。');
+  else if(new Set([a,b]).has('H')&&new Set([a,b]).has('R')){
+    put('binary',u.c.length===2?'R 与 H 在任意两档成本上都打平。两套规则最容易被说服的企业所对应的截断期望相同。':diff===0?'三档成本也可能打平。试试“三档原例”，两种价差会考验不同的企业。':'R 的两家在不同价差上轮流成为最容易说服的企业。同一份报价却必须让同一家企业愿意现在接单。');
+  } else put('binary',`当前比较 ${a} 与 ${b}。切换到“规则的最大差距”可查看任意成本分布下的比较界。`);
+  paintTriangle(data);
+}
+const T=[[44,492],[350,36],[656,492]];
+let cached='';
+const buffer=document.createElement('canvas');buffer.width=700;buffer.height=560;
+const colorRgb=col=>[1,3,5].map(i=>parseInt(col.slice(i,i+2),16));
+function blendStyle(col,amount){
+  const rgb=colorRgb(col);const s=Math.pow(Math.min(1,amount),.56);
+  return `rgb(${rgb.map((v,i)=>Math.round((1-s)*[238,241,242][i]+s*v)).join(',')})`;
+}
+function bary(x,y){
+  const m=(492-y)/456;
+  const j=((x-44)-306*m)/612;
+  return [1-m-j,m,j];
+}
+function paintTriangle(data){
+  let cv=el('triangle');
+  const ctx=cv.getContext('2d'),{c,V,prob}=data;
+  let [a,b]=pair();
+  const key=JSON.stringify([c,V,a,b]); const bg=buffer.getContext('2d');
+  if(key!==cached){
+    cached=key;
+    bg.fillStyle='#ffffff';bg.fillRect(0,0,700,560);
+    const region=regions(rules[a],rules[b],c,V);
+    const mx=region.top;
+    function outline(vertices){
+      bg.beginPath();
+      for(let i=0;i<vertices.length;i++){
+        const p=vertices[i];
+        const x=44*p[0]+350*p[1]+656*p[2],y=492-456*p[1];
+        if(i)bg.lineTo(x,y);else bg.moveTo(x,y);
+      }
+      bg.closePath();
+    }
+    const total=[[1,0,0],[0,1,0],[0,0,1]];
+    outline(total);bg.fillStyle='#edf1f3';bg.fill();
+    for(const {Q,d,sign} of region.pieces){
+      outline(Q);
+      const col=rules[sign>0?b:a].color;
+      const u=(d[2]-d[0])/612,v=((d[2]+d[0])/2-d[1])/456;
+      const l=u*u+v*v;
+      if(l>1e-20&&mx>1e-9){
+        const x=44-d[0]*u/l,y=492-d[0]*v/l;
+        const g=bg.createLinearGradient(x,y,x+mx*u/l,y+mx*v/l);
+        for(let ii=0;ii<=20;ii++)g.addColorStop(ii/20,blendStyle(col,ii/20));
+        bg.fillStyle=g;
+      } else bg.fillStyle=blendStyle(col,d[0]/(mx||1));
+      bg.fill();
+      bg.strokeStyle=bg.fillStyle;bg.lineWidth=1;bg.stroke();
+    }
+    outline(total);bg.strokeStyle='#91a5af';bg.lineWidth=2.5;bg.stroke();
+    bg.fillStyle='#2e4657';bg.font='600 25px "Microsoft YaHei",sans-serif';bg.textAlign='center';
+    bg.fillText(fmt(c[1],2),350,26);
+    bg.textAlign='left';bg.fillText(fmt(c[0],2),20,533);
+    bg.textAlign='right';bg.fillText(fmt(c[2],2),680,533);
+    put('triSpin',mx>1e-8?'最大差距 '+fmt(mx,5):'全部打平');
+    let keyText='<span style="--col:#cbd6da">打平</span>';
+    for(const [key,mass] of [[a,region.aWin],[b,region.bWin]]){
+      if(mass>1e-9)keyText+=`<span style="--col:${rules[key].color}">${key} 更省 · 面积 ${percent(mass)}</span>`;
+    }
+    html('triKey',keyText);
+    el('peak').hidden=mx<=1e-8;
+    el('peak').onclick=()=>{
+      region.point.forEach((p,i)=>el('p'+i).value=+(100*Math.max(0,p)).toFixed(9));
+      solveLab();
+    };
+    put('areaNote','按三角形的几何面积计算，约 '+percent(Math.max(0,1-region.aWin-region.bWin))+' 的区域打平。面积没有使用真实市场分布。');
+  }
+  ctx.drawImage(buffer,0,0);
+  const coord=k=>prob.reduce((v,z,i)=>v+z*T[i][k],0);
+  ctx.fillStyle='#122c3e';ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(coord(0),coord(1),12,0,2*Math.PI);ctx.fill();ctx.stroke();
+}
+function choosePoint(e){
+  const r=el('triangle').getBoundingClientRect(),w=bary((e.clientX-r.left)*700/r.width,(e.clientY-r.top)*560/r.height);
+  if(Math.min(...w)<-.023)return;
+  w.forEach((x,i)=>el('p'+i).value=(100*Math.max(x,0)).toFixed(3));
+  solveLab();
+}
+function labPreset(weights){
+  [90,100,110].forEach((x,i)=>{el('v'+i).value=x;el('p'+i).value=weights[i];});
+  el('V').value=140;
+  syncPair('R','H');
+}
+function syncPair(a,b){
+  for(const k of ['left','ca'])el(k).value=a;
+  for(const k of ['right','cb'])el(k).value=b;
+  solveLab();drawCompare();
+}
+function drawCompare(){
+  const [a,b]=pair(),A=rules[a],B=rules[b], cap=val('cap');
+  const ab=distance(A,B),ba=distance(B,A);
+  const g=(x,y,d)=>`<div class="box"><div class="quiet">${x} 相对 ${y} 的最大劣势</div><div class="big">${percent(d.gap)}</div></div>`;
+  html('gaps',g(a,b,ab)+g(b,a,ba));
+  html('description',[a,b].map(id=>`<p class="copy">${strip(id)}　${rules[id].desc}</p>`).join('<br>'));
+  put('kLabel',fmt(cap,4));
+  html('capTable','<thead><tr><th>规则</th><th>甲</th><th>乙</th><th>较小值</th></tr></thead><tbody>'+[a,b].map(id=>{
+    const r=rules[id],s=curve(r,0,cap),t=curve(r,1,cap);
+    return `<tr><td>${id}</td><td>${fmt(s)}</td><td>${fmt(t)}</td><td><b>${fmt(Math.min(s,t))}</b></td></tr>`;
+  }).join('')+'</tbody>');
+  const maxV=Math.max(...[A,B].flatMap(z=>[curve(z,0,1),curve(z,1,1)]),.125);
+  const X=t=>51+t*472,Y=z=>212-179*z/maxV;
+  let svg='<g font-family="Microsoft YaHei,sans-serif" font-size="12" fill="#4d6270">';
+  for(let i=0;i<=4;i++){
+    let y=i*maxV/4;
+    svg+=`<line x1="51" x2="523" y1="${Y(y)}" y2="${Y(y)}" stroke="#dae4e5"/><text x="43" y="${Y(y)+4}" text-anchor="end">${fmt(y,3)}</text><text x="${X(i/4)}" y="231" text-anchor="middle">${i/4}</text>`;
+  }
+  let lg='';
+  for(let [idx,r] of [A,B].entries()){
+    for(let i=0;i<2;i++){
+      const same=ab.knots.every(k=>Math.abs(curve(r,0,k)-curve(r,1,k))<1e-10);
+      if(same&&i===1)continue;
+      let color=idx===0?(i===0?'#a34220':'#324f84'):(i===0?'#007568':'#644e94');
+      const pts=ab.knots.map(t=>X(t)+','+Y(curve(r,i,t))).join(' ');
+      svg+=`<polyline points="${pts}" stroke="${color}" stroke-linejoin="round" fill="none" stroke-width="${idx?2.5:3.8}" ${idx?'stroke-dasharray="6 4"':''}/><circle cx="${X(cap)}" cy="${Y(curve(r,i,cap))}" r="${idx?3:5.5}" fill="${color}" stroke="white" stroke-width=".8"/>`;
+      lg+=`<span style="--col:${color}">${[a,b][idx]} ${same?'甲乙':who(i)}${idx?'（虚线）':''}</span>`;
+    }
+  }
+  svg+=`<line x1="${X(cap)}" x2="${X(cap)}" y1="25" y2="213" stroke="#3d586b" stroke-dasharray="3 4"/><text x="48" y="18">截断期望</text><text x="517" y="253" text-anchor="end">上限 k</text></g>`;
+  html('lines',svg);html('legend',lg);
+  put('capNote',a===b?'两边选了相同规则，曲线完全重合。':new Set([a,b]).has('R')&&new Set([a,b]).has('H')?'R 的较低曲线在 k = 1/2 时换人。逐点看的最低值始终与 H 相同，跨两个价差选同一个人时却不同。':'逐个上限比较，只能说明两档成本的问题。最大差距还要考虑同一家企业能否同时满足多档要求。');
+  html('lpText',`在 ${b} 中取企业${who(ab.b)}作为最不利的对照。将 ${a} 两条曲线按甲 <b>${percent(ab.pi)}</b>、乙 <b>${percent(1-ab.pi)}</b> 加权，得到对照下的最小最大超额 <b>${fmt(ab.gap,7)}</b>。<br><br>这个值是对所有成本分布的最坏劣势，按各自的成本跨度标准化。它不一定能在一张固定的概率表上直接达到。`);
+}
+function timing(){
+  const t=val('costS'),p=val('firstS'),z=120,r=val('stayS'),b=val('betaS');
+  put('costV',t);put('firstV',p);put('stayV',percent(r));put('betaV',fmt(b));
+  const x=p-t,u=r*b*(z-t)/2,v=(1-r)*b*(z-t)/2;
+  const late=x<=Math.min(u,v)+1e-9;
+  const quick=x<=0;
+  const entry=(l,y,col,d)=>`<div class="choice" style="--col:${col}"><b>${l}</b><div class="num">${fmt(y?z:p)}</div><b>${y?'次轮成交':'首轮成交'}</b><p>${d}</p><p>相对成本多付 ${fmt((y?z:p)-t)}。</p></div>`;
+  html('timeCards',entry('提前公布的支付',quick,'#006d62','首轮至少有一家已经知道自己不能回来，等待收益为零。')+
+                  entry('延后公布的支付',late,'#a3461f',`甲的等待收益为 ${fmt(u)}，乙的等待收益为 ${fmt(v)}。`));
+  put('whyTime',x<=0?'独自接单没有正利润。两种公布方式下都能一起等待。':`独自接单利润是 ${fmt(x)}。延后公布时，两家愿意一起等的最高利润是 ${fmt(Math.min(u,v))}。${late?'共同等待可行，立即接受也是均衡。这里按前一种情况计算。':'至少一家会坚持接单。'}`);
+  let crit=selectRisk(u,v);
+  html('riskBoxes',`<div class="box"><div class="quiet">最坏均衡的利润分界</div><div class="big">${fmt(Math.min(u,v))}</div></div><div class="box"><div class="quiet">风险占优的利润分界</div><div class="big">${fmt(crit)}</div></div>`);
+  put('riskRead',x<=0?'当前没有正的即时利润，因此不需要在两个严格均衡之间选择。':Math.abs(x-crit)<1e-8?'当前正好在风险占优的临界点，两边偏离损失乘积相同。可把首轮报价加 1，再看结果。':x<crit?'按风险占优，延后公布时也选择等待。':late?'按风险占优，延后公布时会立即成交。最坏均衡仍允许双方一起等待。':'等待条件不满足，风险占优也给出立即成交。');
+}
+function ticks(){
+  const g=val('lowG'),h=val('highG'),V=140;
+  put('lowV',g);put('highV',h);
+  const rows=[['P',0,'0.642896 – 0.688119'],['F',1,'0.749251 – 0.804499'],['H',.5,'0.844951 – 0.909316']];
+  html('tickTable','<thead><tr><th>制度</th><th>连续金额区间</th><th>η</th><th>固定金额</th></tr></thead><tbody>'+rows.map(([k,w,B])=>`<tr><td style="color:${rules[k].color}">${k} ${rules[k].name}</td><td>${B}</td><td>${w}</td><td><b>${fmt(tick(w,g,h,V),4)}</b></td></tr>`).join('')+'</tbody>');
+  put('tickNote',`连续报价时 F 比 H 便宜。金额固定为 ${g} 和 ${h} 时，H 比 F 便宜 ${fmt(tick(1,g,h,V)-tick(.5,g,h,V),4)}。P 在两列都最省。`);
+  const pi=tick(.5,g,h,V)/(h-g);
+  put('tickMore',`在 H 下，先随机决定第一轮报价，以 ${percent(pi)} 的概率直接报 ${h}。其余时候先报 ${g}，只有甲确定被排除时才涨到 ${h}。这样，甲无法靠等待赚到涨价收益，高成本任务也有部分机会成交。`);
+}
+const tabs=[...document.querySelectorAll('nav button')];
+function openTab(k){
+  for(const t of tabs){
+    const on=t.dataset.tab===k;
+    t.setAttribute('aria-pressed',String(on));
+    el(t.dataset.tab).hidden=!on;
+  }
+}
+function setup(){
+  tabs.forEach(t=>t.onclick=()=>openTab(t.dataset.tab));
+  const list=Object.keys(rules).map(a=>`<option value="${a}">${a}　${rules[a].name}</option>`).join('');
+  for(const z of ['left','right','ca','cb']){
+    html(z,list);
+    el(z).onchange=()=>syncPair(el(['left','right'].includes(z)?'left':'ca').value,el(['left','right'].includes(z)?'right':'cb').value);
+  }
+  html('entries',[0,1,2].map((j)=>inputRow(j,90+j*10,1)).join(''));
+  el('lab').querySelectorAll('input').forEach(x=>x.addEventListener('input',solveLab));
+  el('demo').onclick=()=>labPreset([48,9,7]);
+  el('two').onclick=()=>{
+    el('p1').value=0;
+    if(val('p0')+val('p2')<=0)el('p0').value=el('p2').value=1;
+    solveLab();
+  };
+  el('equal').onclick=()=>{for(let i=0;i<3;i++)el('p'+i).value=1;solveLab()};
+  el('flip').onclick=()=>{const [a,b]=pair();syncPair(b,a);};
+  el('resetPair').onclick=()=>syncPair('R','H');
+  el('triangle').onclick=choosePoint;
+  el('cap').oninput=drawCompare;
+  for(const key of ['firstS','costS','betaS','stayS'])el(key).oninput=timing;
+  function setTime(p){
+    el('firstS').value=p;el('costS').value=96;el('betaS').value=1;el('stayS').value=.5;timing();
+  }
+  el('earlyReset').onclick=()=>setTime(100);
+  el('riskExample').onclick=()=>setTime(101);
+  el('lowG').oninput=el('highG').oninput=ticks;
+  el('restoreGrid').onclick=()=>{el('lowG').value=100;el('highG').value=120;ticks()};
+  timing();ticks();labPreset([48,9,7]);
+}
+setup();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>样本与选项计算器 · 决策与信息研究</title>
+<style>
+:root{--ink:#142f40;--soft:#47616d;--sea:#00685e;--pine:#07534d;--sky:#2d6081;--clay:#a44522;--mist:#eff6f2;--line:#d0dcd9;--base:#f9faf7;--num:Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.68 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+main,header,footer{width:min(1160px,92%);margin:auto}
+header{display:flex;gap:10px 24px;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:13px;align-items:center;font-weight:700;letter-spacing:.04em}
+.brand svg{width:41px;height:29px}
+header nav,.quick,.links{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}
+a{color:var(--sky);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,button:hover{color:var(--clay)}
+header a,.links a{font-size:14px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font:700 clamp(28px,3.15vw,43px)/1.34 "STSong","SimSun",serif;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:23px;line-height:1.43}
+h3{font-size:16px}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:5%;align-items:center;margin:32px 0 27px}
+.hero p{color:var(--soft);font-size:15px}
+.eyebrow{font-size:12.8px;font-weight:700;display:flex;align-items:center;gap:9px;color:var(--sea);letter-spacing:.08em;margin:0 0 5px}
+.eyebrow:before{content:"";height:2px;width:22px;background:var(--sea)}
+.quick{gap:8px;margin-bottom:17px}
+.quick span{color:var(--soft);padding-right:6px;font-weight:bold;font-size:14px}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{padding:6px 14px;border:1px solid #a4bfba;background:#fff;border-radius:5px;font-size:14px}
+button[aria-pressed=true],button.primary{background:var(--pine);color:white;border-color:var(--pine)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b05c26;outline-offset:3px}
+.board{display:grid;grid-template-columns:minmax(312px,.86fr) minmax(0,1.73fr);border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.inputs{padding:23px 24px 21px;background:#eef4ef;border-right:1px solid var(--line)}
+form .first{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.first button{color:var(--sea);border:0;background:transparent;padding:3px;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0 0 12px}
+.row label,.row input,.row select{display:block;width:100%}
+.row label{font-size:13.5px;color:#243f4e;font-weight:600}
+input[type=number],select{padding:7px 10px;background:white;border:1px solid #afc7c0;border-radius:5px;font:17.6px/1.35 Cambria,"Microsoft YaHei",serif;font-variant-numeric:tabular-nums;height:40px}
+select{font-size:14.8px}
+input[type=range]{height:18px;margin:3px 0;padding:0;accent-color:var(--sea);cursor:pointer}
+input:disabled{color:#7c878e;background:#e0e9e5}
+.row small{color:var(--soft);font-size:12.7px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.msg{color:var(--clay);font-weight:600;font-size:13px}
+.state{font-size:13px;color:var(--soft)}
+.submit{display:flex;gap:9px;align-items:center;margin-top:8px}
+.submit button{white-space:nowrap}
+.output{padding:22px 28px;min-width:0}
+.headbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pill{color:var(--clay);font-size:13px;background:#fcf0e8;padding:2px 8px;border-radius:4px;font-weight:700}
+.numeric{display:grid;grid-template-columns:.88fr 1.26fr;gap:18px;align-items:center;margin:8px 0 17px}
+#value{font:700 clamp(54px,5.48vw,78px)/1.07 var(--num);color:var(--sea);letter-spacing:-.045em}
+#mainText,.note{font-size:14px;color:var(--soft)}
+#mainText{margin-top:3px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:81px minmax(30px,1fr) 65px;align-items:center;gap:9px;font-size:13.1px;color:var(--soft);line-height:1.65}
+.bar b{text-align:right;color:var(--ink);font:700 16.5px var(--num)}
+.track{height:9px;background:#edf1f0;position:relative}
+.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px dashed #795540}
+.fill{height:100%;background:var(--sky)}
+#bar1{background:var(--sea)}#bar2{background:#a6663c}
+#lbl1{font-weight:bold;color:var(--sea)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs button{font-size:13.4px;padding:4px 10px}
+.figure{padding:15px 0 0;border-top:1px solid var(--line)}
+#chart{width:100%;height:226px;display:block;margin:5px 0 3px}
+#chart text{font:12px "Microsoft YaHei",sans-serif}
+#chart .marker{font-weight:700;fill:var(--sea);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+figcaption{color:var(--soft);font-size:12.8px}
+.summary{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.summary div:first-child{border-right:1px solid var(--line);padding-right:15px}
+.summary div+div{padding-left:20px}
+.summary dt{font-size:13px;color:var(--soft)}
+.summary dd{font:700 23px/1.42 var(--num),"Microsoft YaHei",sans-serif}
+.summary span{font-size:13px;color:var(--soft)}
+#status{margin-top:12px;color:var(--clay);font-size:13px}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding:28px 0;border-bottom:1px solid var(--line)}
+.sub h2{margin:0 0 10px;font-size:21px}
+.sub p{margin:9px 0}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:12px 0 5px}
+.extra dt{font-size:14px;color:var(--soft)}
+.extra dd{font:700 24px/1.4 var(--num),"Microsoft YaHei",sans-serif}
+.highlight{background:var(--mist);border-left:3px solid var(--sea);padding:10px 15px;font-size:14.4px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+details{margin:16px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+summary{font-weight:bold;cursor:pointer;color:var(--sea)}
+details p{max-width:950px;font-size:15px;margin:10px 0;color:var(--soft)}
+.math{font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+footer{padding:6px 0 42px;color:var(--soft);font-size:13px}
+[hidden]{display:none!important}
+#invalid{margin:40px auto;color:var(--clay);line-height:1.8}
+@media(max-width:920px){
+.hero{grid-template-columns:1fr;gap:12px}
+.numeric{grid-template-columns:1fr;gap:13px}
+.inputs{padding:19px 16px}
+.board{grid-template-columns:minmax(282px,.78fr) minmax(0,1.22fr)}
+.output{padding:19px 18px}
+.sub{gap:20px}
+}
+@media(max-width:745px){
+header{flex-wrap:wrap;padding:15px 0}
+header nav{gap:10px 14px}
+.hero{margin:23px 0 19px}
+.board,.sub{grid-template-columns:1fr}
+.inputs{border-right:0;border-bottom:1px solid var(--line)}
+.quick span{width:100%}.quick button{padding:6px 10px}
+#chart{height:223px}
+.numeric{margin-top:10px}
+.summary{column-gap:0}
+.summary dd,.extra dd{font-size:clamp(16px,5vw,20px)}.summary dt,.extra dt{font-size:12.5px}
+.summary div+div{padding-left:12px}
+.sub{gap:24px}
+}
+@media(max-width:375px){
+.output{padding:17px 12px}.bar{grid-template-columns:76px 1fr 60px;gap:6px}.row label{font-size:12.5px}
+}
+@media print{body{background:white}.board{display:block}.inputs{border:0}.quick,header,.submit,.tabs,.links,input[type=range],.first button{display:none}.row{display:inline-block;width:46%;margin:0 2% 2px 0}.cols{display:inline}.sub{display:block}details{display:block}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M1 28h40M3 25l10-10 10-2L39 3" stroke="#00685e" stroke-width="2.6" fill="none"/><circle cx="23" cy="13" r="3.5" fill="#00685e"/><path d="M2 16h38" stroke="#a44522" stroke-dasharray="3 3"/></svg>决策与信息研究</div>
+<nav><a href="从这里开始.html">回到导读</a><a href="学会组合需要多少数据.pdf">统计篇全文 ↗</a><a href="学会组合需要多少数据.pdf#page=54">公式与证明 ↗</a></nav>
+</header>
+<main>
+<noscript>请允许浏览器执行本地脚本后再计算。下方原文和严格界均可单独阅读。</noscript>
+<section class="hero">
+<div><div class="eyebrow">样本量与选项数　/　离线计算器</div><h1>缺数据，还是缺位置？</h1></div>
+<p>假设已知真实概率时，最优组合比最佳单项多得 <b>d</b>。现在只看过去的 <b>n</b> 行数据，最多保留 <b>k</b> 个选项。相对同一个最佳单项，最坏情况下还有望拿回多少？</p>
+</section>
+<div class="quick" role="group" aria-label="选择情景">
+<span>更换情景</span>
+<button type="button" data-preset="0" aria-pressed="true">差一点到一半</button>
+<button type="button" data-preset="1" aria-pressed="false">样本少，位置多</button>
+<button type="button" data-preset="2" aria-pressed="false">样本多，位置少</button>
+<button type="button" data-preset="3" aria-pressed="false">有限样本的充分端</button>
+</div>
+<div class="board">
+<form class="inputs" id="params" novalidate>
+<div class="first"><h2>设定条件</h2><button id="reset" type="button">复原</button></div>
+<div class="cols">
+<div class="row"><label for="M">行内最大比值 M</label><input id="M" type="number" value="2" min="1.5" max="10" step="any" required></div>
+<div class="row"><label for="d">完整增益 d</label><input id="d" type="number" min=".000001" max=".02" step="any" value=".001" required></div>
+</div>
+<div class="row"><label for="N">候选总数 N</label><input id="N" type="number" min="100" max="1000000000000" value="100000000" step="1" required></div>
+<div class="row"><label for="n">样本数 n　·　完整观测</label><input id="n" type="number" min="1" max="1000000000000000" value="10000000" step="1" required>
+<input type="range" id="slideN" aria-label="在对数刻度上调节样本数" min="0" max="1500" step="1" value="700"></div>
+<div class="row"><label for="k">保留上限 k　·　含所用基准</label><input id="k" type="number" min="1" max="100000000" value="251" step="1" required>
+<input type="range" id="slideK" aria-label="在对数刻度上调节保留项数" min="0" max="800" step="1" value="240"></div>
+<div class="row"><label for="mode">真实分布与候选的关系</label>
+<select id="mode">
+<option value="bounded">剩余误差有上限</option><option value="exact">能精确混合</option><option value="all">一般任务，不限误差</option>
+</select></div>
+<div class="row"><label for="rho">剩余 KL 误差占 d 的比例上限（%）</label><input id="rho" type="number" min="0" max="10000" step="any" value="1" required>
+<small>输入 1 表示误差不超过完整增益的 1%。</small></div>
+<div id="warn" class="msg" role="alert"></div>
+<div class="submit"><button type="submit" class="primary">看结果</button><span class="state">改动参数自动重算</span></div>
+</form>
+<div class="output" id="outPanel" tabindex="-1">
+<div id="invalid" hidden>请先检查左侧或上方的参数，修正后将自动重算。</div>
+<div id="answer">
+<div class="headbar"><h2>最坏保留比例</h2><span class="pill">渐近首项</span></div>
+<div class="numeric">
+<div aria-live="polite"><div id="value">—</div><p id="mainText">正在计算</p></div>
+<div class="bars" aria-label="相同条件下更改模型假设">
+<div class="bar"><span>精确混合</span><div class="track"><div class="fill" id="bar0"></div></div><b id="num0">—</b></div>
+<div class="bar"><span id="lbl1">当前条件</span><div class="track"><div class="fill" id="bar1"></div></div><b id="num1">—</b></div>
+<div class="bar"><span>不限误差</span><div class="track"><div class="fill" id="bar2"></div></div><b id="num2">—</b></div>
+</div></div>
+<figure class="figure">
+<div class="headbar"><h3 id="plotTitle">只改变样本数</h3><div class="tabs" role="group" aria-label="选择要改变的量"><button id="byN" aria-pressed="true">样本数</button><button id="byK" aria-pressed="false">保留项数</button></div></div>
+<svg id="chart" role="img" aria-label="保留比例与样本数的关系"></svg>
+<figcaption id="caption"></figcaption>
+</figure>
+<dl class="summary">
+<div><dt>固定项数，要达到一半</dt><dd id="needN">—</dd><span id="hintN"></span></div>
+<div><dt>固定样本，要达到一半</dt><dd id="needK">—</dd><span id="hintK"></span></div>
+</dl>
+<div id="status"></div>
+</div>
+</div>
+</div>
+<section class="sub">
+<div>
+<div class="eyebrow">有限样本　/　定理四</div>
+<h2>哪些数字已经严格证明？</h2>
+<div class="highlight" id="cert">M = 2，N = 1 亿，d = 0.001。以下为一般任务的有限样本结果。</div>
+<p class="note">即使告诉学习者最佳单项并允许保留全部候选，130 万次完整观测仍可构造出最坏保留比例低于 44.9% 的任务。达到 8000 万次、可以保留至少 251 项时，存在对所有任务都保住超过 50.3% 的规则。</p>
+<p class="note">这两个界只直接对应上述参数。左端的反例需要允许一般任务，右端的通用保证也适用于满足额外限制的子类。中间的灰区没有用渐近公式填补。</p>
+<div class="links"><a href="学会组合需要多少数据.pdf#page=37">两端的区间证明 ↗</a><a href="学会组合需要多少数据.pdf#page=75">小样本失败案例 ↗</a></div>
+</div>
+<div>
+<div class="eyebrow">样本要求　/　定理七</div>
+<h2>当保留位置足够多</h2>
+<div id="more">
+<dl class="extra"><div><dt>半数样本门槛的首项</dt><dd id="abundance">—</dd></div><div><dt>相对精确混合的倍数</dt><dd id="factor">—</dd></div></dl>
+<p class="note" id="explain"></p>
+<p class="note">这相当于让 (k − 1)d 充分大。误差从零开始增加时，样本倍数最初按误差上限的平方根变化，一般任务的极限是 4 倍。</p>
+</div>
+<div class="links"><a href="学会组合需要多少数据.pdf#page=55">半数门槛的闭式 ↗</a><a href="学会组合需要多少数据.pdf#page=70">全局最优值证书 ↗</a></div>
+</div>
+</section>
+<details>
+<summary>这六个量怎么理解？</summary>
+<p>一行代表一次独立情景，能同时看见全部候选值。行与行独立同分布，列之间可以相关。M 是每一行中最大值除以最小值的上限。候选列全部为正。以对数预测为例，d 是最优混合相对最佳单个模型的平均对数评分改进，按自然对数计。</p>
+<p>ρ 是最优混合仍未解释的 KL 距离除以 d 的上限。它一般不能靠一份训练样本精确测出。因此建议比较几档假设。计算器采用给定最佳单项的基准。未给基准时要另看识别单项的代价。</p>
+<p>适用极限为 d 趋零、Nd 趋无穷、M 固定。结果给出最坏任务的期望，不提供单次保证或真实投资回报预测。输入值只是改变数学情景。</p>
+<div class="links"><a href="学会组合需要多少数据.pdf#page=5">模型定义</a><a href="学会组合需要多少数据.pdf#page=26">未给最佳项时的门槛</a></div>
+</details>
+<details>
+<summary>显示中间量和计算原理</summary>
+<p id="innerSummary" class="math"></p>
+<p>λ 表示样本识别成本，τ 衡量可保留位置。式 (58) 用 u 表示难以识别的增益比例，将其余部分分为 b 和 1 − u − b。前一块按普通权重 w 线性收回，后一块按曲线 Θ(w) 收回。</p>
+<p class="math">C = (M − 1)² / (4M)　　λ = √[2C ln(Nd) / (nd²)]　　τ = (k − 1)d / C</p>
+<p>程序先对给定 u 找到最大的可行 b，再解关于 w 的凹最大化，最后用一维凸搜索选 u。求样本门槛和位置门槛时，在这层计算外再二分。门槛显示的是连续首项交点。浮点误差和理论余项都不能通过简单取整消除。</p>
+<div class="links"><a href="学会组合需要多少数据.pdf#page=54">完整公式</a><a href="学会组合需要多少数据.pdf#page=69">数值求解与交叉检查</a></div>
+</details>
+</main>
+<footer>独立研究工作稿　·　2026.12　·　所有计算都在本地完成，不保存或发送输入。<br>本页计算的是理论情景下的首项，不用于确定真实投资头寸或采购样本数。</footer>
+<script>
+"use strict";
+/* The limit function in equation (58). Only scalar optimization.
+   Its values have no finite-sample coverage interpretation. */
+const LimitGame=(()=>{
+const C=M=>(M-1)**2/(4*M);
+const out=(value,w,u,b,tau)=>({value:Math.min(1,Math.max(0,value)),w,u,b,tau});
+function theta(M,w){
+  const x=M-1,F=x-Math.log(M);
+  return w>=1?1:(x*w+Math.log1p(-x*w/M))/F;
+}
+function half(r){
+  return r===0?1:r===Infinity ? .5 : 1-1/(1+Math.sqrt(1+.5/r));
+}
+function uCap(lam,r){
+  if(!lam)return 0;
+  if(lam>=2)return 1;
+  if(!r)return .5*lam;
+  return Math.min(1,lam*(.5+1/(1+Math.sqrt(1+2*lam/r))));
+}
+function hid(u,lam){
+  if(2*u<=lam)return 0;
+  if(u>=lam)return Infinity;
+  return (2*u-lam)**2/(4*(lam-u));
+}
+function vis(M,e,b){
+  const x=M-1,F=x-Math.log(M);
+  if(b<=0)return 0;
+  if(b>=e)return e/x;
+  const t=b*F/(x*(e-b));
+  return t<.0001 ? (e-b)/F*t*t*(.5-t*(1/3-t*(.25-.2*t))) : b/x-(e-b)*Math.log1p(t)/F;
+}
+function bMax(M,e,budget){
+  if(budget>=e/(M-1))return e;
+  if(budget<=0||!e)return 0;
+  let a=0,b=e;
+  for(let j=0;j<43;j++){
+    const t=(a+b)*.5;
+    if(vis(M,e,t)<=budget)a=t;else b=t;
+  }
+  return a;
+}
+function inner(M,tau,u,b){
+  if(!tau||u>=1)return out(0,0,u,b,tau);
+  if(tau===Infinity)return out(1-u,1,u,b,tau);
+  if(b*tau>=1)return out(1-u-.5/tau,1,u,b,tau);
+  const x=M-1,F=x-Math.log(M);
+  const a=tau*Math.max(0,1-u-b)*x*x/F;
+  const D=M+tau*b*x+a,E=tau*b*M+a;
+  const delta=(M-tau*b*x-a)**2+4*a;
+  const w=Math.min(1,Math.max(0,2*E/(D+Math.sqrt(Math.max(0,delta)))));
+  return out((1-u-b)*theta(M,w)+b*w-w*w/(2*tau),w,u,b,tau);
+}
+function solve(M,lam,tau,r){
+  if(!(M>1&&lam>=0&&tau>=0&&r>=0))throw RangeError("parameters");
+  const upper=uCap(lam,r);
+  if(upper>=1||tau===0)return out(0,0,upper,0,tau);
+  if(!r)return inner(M,tau,upper,0);
+  if(!Number.isFinite(r))return inner(M,tau,upper,1-upper);
+  function point(u){
+    const rest=Math.max(0,r-hid(u,lam));
+    return inner(M,tau,u,bMax(M,1-u,rest));
+  }
+  if(!upper||tau===Infinity)return point(upper);
+  let lo=Math.min(upper,lam/2),hi=upper;
+  let best=point(lo);
+  const take=p=>{if(p.value<best.value)best=p;return p;};
+  take(point(hi));
+  const g=(Math.sqrt(5)-1)/2;
+  let x=hi-g*(hi-lo),y=lo+g*(hi-lo),left=take(point(x)),right=take(point(y));
+  for(let j=0;j<56;j++){
+    if(left.value<right.value){
+      hi=y;y=x;right=left;x=hi-g*(hi-lo);left=take(point(x));
+    }else{
+      lo=x;x=y;left=right;y=lo+g*(hi-lo);right=take(point(y));
+    }
+  }
+  return best;
+}
+function resources({M,N,d,n,k,r}){
+  if(!(M>1&&N>=k&&k>=1&&d>0&&n>0&&N*d>1&&r>=0))throw RangeError("parameters");
+  const C0=C(M),lambda2=2*C0*Math.log(N*d)/(d*d),lam=Math.sqrt(lambda2/n),tau=(k-1)*d/C0;
+  return {C:C0,lam,tau,lambda2,sampleFloor:lambda2/half(r)**2};
+}
+function cutoffs(params){
+  const {M,r,d}=params,{C:C0,lam,tau,lambda2,sampleFloor}=resources(params);
+  const current=solve(M,lam,tau,r);
+  const topData=solve(M,0,tau,r).value,topItems=1-uCap(lam,r);
+  let needN=Infinity,needK=Infinity;
+  if(topData>.5+1e-12){
+    let a=0,b=half(r);
+    for(let j=0;j<42;j++){
+      const mid=.5*(a+b);
+      if(solve(M,mid,tau,r).value>=.5)a=mid;else b=mid;
+    }
+    needN=lambda2/(a*a);
+  }
+  if(topItems>.5+1e-12){
+    // The second resource is 1/tau. An inverse price of 2 suffices
+    // as the start of a search but double further for a steep theta.
+    let a=0,b=2;
+    while(solve(M,lam,1/b,r).value>.5&&b<1e12)b*=2;
+    for(let j=0;j<44;j++){
+      const mid=.5*(a+b);
+      if(solve(M,lam,1/mid,r).value>=.5)a=mid;else b=mid;
+    }
+    needK=a?1+C0/(d*a):Infinity;
+  }
+  return {...current,lam,tau,lambda2,sampleFloor,topData,topItems,needN,needK};
+}
+return {C,theta,half,uCap,hid,vis,inner,solve,resources,cutoffs};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LimitGame;
+
+(()=>{
+  const el=id=>document.getElementById(id);
+  const fmt=(x,digits=2)=>x.toLocaleString('zh-CN',{maximumFractionDigits:digits});
+  const perc=(x,n=2)=>(100*x).toFixed(n)+'%';
+  function short(x){
+    if(x>=1e13)return x.toExponential(2).replace('e+',' × 10^');
+    const trim=v=>String(+v.toFixed(v>=1000?1:2));
+    if(x>=1e8)return trim(x/1e8)+' 亿';
+    if(x>=1e4)return trim(x/1e4)+' 万';
+    return fmt(x,2);
+  }
+  const G=LimitGame;
+  const presets=[
+    [2,.001,1e8,1e7,251,'bounded',1],
+    [2,.001,1e8,1300000,2500,'all',1],
+    [2,.001,1e8,8e7,55,'exact',1],
+    [2,.001,1e8,8e7,251,'all',1]
+  ];
+  const fields=['M','d','N','n','k','mode','rho'];
+  let axis='n',last=null,requested=0;
+  function choose(i){
+    fields.forEach((id,j)=>{el(id).value=presets[i][j]});
+    document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.preset===i)));
+    axis=i===2?'k':'n';
+    run();
+  }
+  function invalid(s){
+    el('warn').textContent=s;last=null;
+    el('answer').hidden=true;el('invalid').hidden=false;el('more').hidden=true;el('innerSummary').textContent='输入有效参数后显示。';
+    el('cert').textContent='以下为 M = 2、N = 1 亿、d = 0.001 时的一般任务证明。';
+  }
+  function draw(){
+    if(!last)return;
+    const {params:p,q}=last;
+    const svg=el('chart');
+    const nMode=axis==='n',L=40,W=Math.max(238,svg.clientWidth),H=svg.clientHeight||226,R=W-11,T=15,B=H-33;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const cur=p[axis],ll=Math.log10(cur);
+    const bound=nMode?15:Math.log10(p.N);
+    const target=nMode?q.needN:q.needK;
+    const focus=isFinite(target)?Math.min(bound,Math.max(0,Math.log10(target))):ll;
+    let low=Math.max(0,Math.min(ll-1.35,Math.max(ll-2.7,focus-.65))),high=Math.min(bound,Math.max(ll+1.35,Math.min(ll+2.7,focus+.65)));
+    if(high-low<1.9){low=Math.max(0,high-1.9);high=Math.min(bound,low+1.9)}
+    const px=x=>L+(x-low)/(high-low)*(R-L),py=y=>B-y*(B-T);
+    const labels=nMode?'样本数':'保留项数';
+    el('byN').setAttribute('aria-pressed',String(nMode));el('byK').setAttribute('aria-pressed',String(!nMode));
+    el('plotTitle').textContent='只改变'+labels;
+    const sub=nMode?'项数为 '+fmt(p.k,0):'样本为 '+short(p.n);
+    el('caption').textContent=`${sub}。横轴为${labels}，采用对数刻度。圆点是当前值，虚线标出一半。`;
+    let parts=[];
+    const svgText=(x,y,str,anchor='start',color='#536c76',cls='')=>parts.push(`<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" class="${cls}">${str}</text>`);
+    const line=(x,y,x1,y1,color,dash='')=>parts.push(`<line x1="${x}" y1="${y}" x2="${x1}" y2="${y1}" stroke="${color}" stroke-width="1" stroke-dasharray="${dash||'none'}"/>`);
+    const path=[];
+    const count=W<345?72:114;
+    for(let i=0;i<=count;i++){
+      const x=low+(high-low)*i/count,v=10**x;
+      const y=G.solve(p.M,nMode?Math.sqrt(q.lambda2/v):q.lam,nMode?q.tau:(v-1)*p.d/G.C(p.M),p.r).value;
+      path.push(`${i?'L':'M'}${px(x).toFixed(2)},${py(y).toFixed(2)}`);
+    }
+    const d=path.join(' ');
+    parts.push(`<path d="${d}L${R},${B}L${L},${B}Z" fill="#def0e9" opacity=".76"/>`);
+    for(let v of [0,.25,.5,.75,1]){
+      line(L,py(v),R,py(v),v===.5?'#b3623d':'#d9e1df',v===.5?'5 4':'');
+      svgText(L-7,py(v)+4,perc(v,0),'end',v===.5?'#9c4522':'#4e6971');
+    }
+    let ticks=[];
+    const tickFactor=high-low>=3.3||W<385?[1]:[1,3];
+    for(let a=Math.floor(low);a<=Math.ceil(high);a++)for(let z of tickFactor){
+      const t=a+Math.log10(z);
+      if(t>=low-.001&&t<=high+.001)ticks.push([t,z*(10**a)]);
+    }
+    let prev=-1;
+    for(let [x,v] of ticks){
+      if(px(x)<prev+51)continue;
+      line(px(x),B,px(x),B+4,'#96aaa9');
+      svgText(px(x),B+21,short(v),px(x)>R-24?'end':px(x)<L+15?'start':'middle');
+      prev=px(x);
+    }
+    const xx=px(ll),yy=py(q.value),anchor=xx>R-72||xx>L+72&&yy>T+36?'end':'start';
+    line(xx,T,xx,B,'#6e978f','3 3');
+    parts.push(`<path d="${d}" fill="none" stroke="#00685e" stroke-width="3" stroke-linejoin="round"/><circle cx="${xx}" cy="${yy}" r="5.6" fill="#00685e" stroke="white" stroke-width="2"/>`);
+    const tx=xx+(anchor==='start'?11:-11),ty=yy<T+36||anchor==='start'&&yy<B-20?yy+24:yy-25;
+    svgText(tx,ty,perc(q.value),anchor,'#00685e','marker');
+    svg.innerHTML=parts.join('');
+    svg.setAttribute('aria-label',`固定${sub}，${labels}增加时的保留曲线。当前估算为${perc(q.value)}。`);
+  }
+  function run(){
+    const M=+el('M').value,N=+el('N').value,n=+el('n').value,d=+el('d').value,k=+el('k').value,mode=el('mode').value;
+    const r=mode==='bounded'?+el('rho').value/100:mode==='all'?Infinity:0;
+    el('rho').disabled=mode!=='bounded';
+    el('k').max=String(N>=1?N:1);
+    if(N>=1)el('slideK').max=Math.ceil(100*Math.log10(N));
+    if(n>0){el('slideN').value=100*Math.log10(n);el('slideN').setAttribute('aria-valuetext',fmt(n,0)+' 次');}
+    if(k>0){el('slideK').value=100*Math.log10(k);el('slideK').setAttribute('aria-valuetext',fmt(k,0)+' 项');}
+    const msg={M:'M 请填 1.5 至 10 的数值。',d:'d 请填 0.000001 至 0.02 的数值。',N:'N 请填 100 至 1 万亿之间的整数。',n:'n 请填 1 至 10¹⁵ 的整数。',k:'k 必须是 1 至候选总数 N 的整数。',rho:'请填 0 至 10,000 的百分比数值。'};
+    for(let id of fields){
+      if(!el(id).disabled&&!el(id).validity.valid)return invalid(msg[id]||'请检查输入。');
+    }
+    if(!(N*d>1))return invalid('这个渐近式需要 N × d 大于 1 并且足够大。请提高 N 或 d。');
+    el('warn').textContent='';
+    el('answer').hidden=false;el('invalid').hidden=true;el('more').hidden=false;
+    const p={M,N,d,n,k,r},q=G.cutoffs(p);
+    last={params:p,q};
+    el('value').textContent=perc(q.value);
+    const gap=100*Math.abs(q.value-.5);
+    el('mainText').textContent=gap<.005?'首项在一半附近':q.value>.5?`比一半高 ${gap.toFixed(2)} 个百分点`:`离一半差 ${gap.toFixed(2)} 个百分点`;
+    [0,r,Infinity].forEach((r0,i)=>{
+      const v=G.solve(M,q.lam,q.tau,r0).value;
+      el('bar'+i).style.width=perc(v,6);
+      el('num'+i).textContent=perc(v);
+    });
+    el('needN').textContent=Number.isFinite(q.needN)?'约 '+short(q.needN)+'次':'只加数据不足';
+    el('hintN').textContent=`样本充裕时的上限约 ${perc(q.topData,1)}`;
+    el('needK').textContent=!Number.isFinite(q.needK)?'只加位置不足':q.needK>N?'超过候选数':'约 '+short(q.needK)+'项';
+    el('hintK').textContent=`位置充裕时的上限约 ${perc(q.topItems,1)}`;
+    el('abundance').textContent='约 '+short(q.sampleFloor)+'次';
+    const factor=1/G.half(r)**2;
+    el('factor').textContent=factor.toFixed(3)+' 倍';
+    el('explain').textContent=`当前${r===0?'按精确混合计算':r===Infinity?'允许任意剩余误差':'允许的误差占增益的比例上限为 '+fmt(100*r,5)+'%'}。同样的 M、N 和 d 下，精确混合的半数样本门槛首项为 ${short(q.lambda2)}次。`;
+    el('innerSummary').textContent=`C ≈ ${G.C(M).toPrecision(5)}　λ ≈ ${q.lam.toPrecision(5)}　τ ≈ ${q.tau.toPrecision(5)}。${k===1?'只保留最佳单项，增益为零。':'一组近似最优值为 u ≈ '+q.u.toFixed(5)+'，b ≈ '+q.b.toFixed(5)+'，w ≈ '+q.w.toFixed(5)+'。'}`;
+    let msgs=[];
+    if(N*d<100||d>.01)msgs.push('参数还可能远离小增益、大字典极限。');
+    if(q.value<.00005&&k!==1)msgs.push('首项接近零，有限任务仍可能有正增益。');
+    if(q.needK>N&&Number.isFinite(q.needK))msgs.push('给出的候选总数不足以到达首项交点。');
+    el('status').textContent=msgs.join('')+'计算只给渐近趋势，不能据此认定有限样本足够。';
+    let text='以下证明限定 M = 2、N = 1 亿、d = 0.001，当前参数不完全相同。';
+    if(k===1)text='只允许保留最佳单项时，相对该单项的最优增益恒为零。';
+    else if(M===2&&N===1e8&&d===.001){
+      if(n>=8e7&&k>=251)text='当前参数符合通用充分条件。训练前的最坏期望保留比例严格超过 50.3%。';
+      else if(n<=13e5&&r===Infinity)text='当前一般任务落在已证实的不足区间。即使允许保留全部候选，也不能统一保证一半。';
+      else text='当前参数不在本页两端证明可以直接判定的范围内。请勿用上方首项代替有限样本结论。';
+    }
+    el('cert').textContent=text;
+    draw();
+  }
+  function queue(){
+    if(requested)cancelAnimationFrame(requested);
+    requested=requestAnimationFrame(()=>{requested=0;run();});
+  }
+  const buttons=document.querySelectorAll('[data-preset]');
+  buttons.forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.preset)));
+  el('params').addEventListener('input',e=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+    if(e.target.id==='slideN')el('n').value=Math.round(10**(+el('slideN').value/100));
+    if(e.target.id==='slideK')el('k').value=Math.min(+el('N').value,Math.round(10**(+el('slideK').value/100)));
+    queue();
+  });
+  for(const [slide,key] of [['slideN','n'],['slideK','k']]){
+    el(slide).addEventListener('keydown',e=>{
+      const dir=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1})[e.key];
+      if(!dir||!(+el(key).value>=1&&+el(key).value<=45))return;
+      e.preventDefault();
+      el(key).value=Math.min(+el(key).max,Math.max(1,+el(key).value+dir));
+      el(key).dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  }
+  el('params').addEventListener('submit',e=>{
+    e.preventDefault();run();
+    if(last)el('outPanel').focus();
+    else el('warn').scrollIntoView({block:'center'});
+  });
+  el('byN').addEventListener('click',()=>{axis='n';draw()});
+  el('byK').addEventListener('click',()=>{axis='k';draw()});
+  el('reset').addEventListener('click',()=>choose(0));
+  window.addEventListener('resize',draw);
+  choose(0);
+})();
+</script></body></html>

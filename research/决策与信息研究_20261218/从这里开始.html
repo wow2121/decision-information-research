@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>同样三份信号，怎样分题？ · 决策与信息研究导读</title>
+<style>
+:root{--ink:#152f40;--soft:#4e6571;--sea:#006c60;--s2:#07594e;--blue:#165679;--line:#cad6d6;--warm:#a8461c;--paper:#fcfcf9;--frost:#edf5f1;--num:"Cambria","Georgia",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{color:var(--ink);background:var(--paper);font:16px/1.76 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;margin:0}
+main,footer,.banner{width:min(1130px,91vw);margin:auto}strong{font-weight:700}h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{line-height:1.42}h1{font:700 clamp(32px,4.25vw,53px)/1.32 "STSong","SimSun",serif;letter-spacing:.02em;text-wrap:balance}h2{font-size:clamp(23px,2.43vw,31px);margin:3px 0 11px}h3{font-size:20px;margin:0 0 10px}h4{font-size:16px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--warm)}button,input,select{font:inherit;color:inherit;accent-color:var(--sea)}button,select{border:1px solid var(--line);background:#fff;cursor:pointer;border-radius:6px;min-height:39px;padding:6px 13px}
+:focus-visible{outline:3px solid #b8622b;outline-offset:3px}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"],.button{color:white;background:var(--s2);border-color:var(--s2);font-weight:700}button[aria-pressed="true"]:hover,.button:hover{background:var(--sea);color:white}.button{display:inline-flex;align-items:center;justify-content:center;padding:9px 19px;border-radius:6px;text-decoration:none}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:17px 0}
+.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:700;letter-spacing:.08em;white-space:nowrap}.brand svg{width:37px;height:30px}
+nav,.group{display:flex;align-items:center;gap:11px 20px;flex-wrap:wrap}nav a{font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}
+section{scroll-margin-top:14px}.hero{display:grid;grid-template-columns:1.36fr 1fr;gap:36px;align-items:center;padding:37px 0 31px}
+.intro{color:var(--soft);max-width:690px;line-height:1.86}.intro p+p{margin-top:6px}.kicker{display:flex;align-items:center;gap:10px;color:var(--sea);font-size:13px;font-weight:700;letter-spacing:.075em}
+.kicker i{display:inline-block;width:25px;border-top:2px solid var(--sea)}.hero .kicker{margin-bottom:10px}.hero .group{margin-top:16px;font-size:14px}.sect{border-top:1px solid var(--ink);padding:31px 0 39px}
+.heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}.heading p{font-size:14px;color:var(--soft)}.small,figcaption{color:var(--soft);font-size:14px;line-height:1.72}figcaption{margin-top:6px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 7px 30px #213e4905;padding:23px 27px}
+.nums{font-family:var(--num);font-variant-numeric:tabular-nums}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 18px}.chips button{font-variant-numeric:tabular-nums;min-width:57px;padding:6px 14px}.caption{color:var(--soft);font-size:15px}
+.columns{display:grid;gap:28px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start}
+.focus{display:grid;grid-template-columns:minmax(235px,.94fr) minmax(0,1.34fr);gap:35px;align-items:center}
+.big{font:700 74px/1 var(--num);color:var(--sea);letter-spacing:-.04em}.big small{font:600 24px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:0}.tag{display:inline-flex;align-items:center;background:var(--frost);color:var(--s2);font-size:13px;font-weight:700;border-radius:4px;padding:3px 9px}
+.accent{color:var(--sea)}.rust{color:var(--warm)}.topline{display:flex;align-items:center;gap:15px;margin-bottom:7px}
+.track{width:100%;display:block;height:auto;overflow:visible}.after{border-top:1px solid #dfe7e6;display:flex;align-items:baseline;gap:8px 22px;margin-top:16px;padding-top:13px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.after a{white-space:nowrap}.after span{flex:1 0 min(100%,440px)}
+details{margin-top:13px}summary{cursor:pointer;font-weight:650;color:var(--blue)}details p{margin:9px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(225px,.73fr) minmax(0,1.32fr);align-items:start;gap:32px;margin-top:22px}
+.control{display:flex;flex-direction:column;gap:12px;background:#edf3f2;border-radius:9px;padding:19px 20px}
+.control label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;font-size:15px;font-weight:600}.control label+input,.control label+select{margin-top:-7px}
+.control input{width:100%;height:24px;margin:0}.control output{font:700 18px/1.4 var(--num);color:var(--s2)}.control select{font-size:15px}
+.row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.medium{font:700 40px/1.15 var(--num);color:var(--sea);letter-spacing:-.014em}
+.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft)}.legend span{display:flex;align-items:center;gap:6px}.legend i{display:block;width:22px;border-top:3px solid var(--sea)}i.dash{border-top:2px dashed var(--warm)}
+.box{background:#f0f4f4;padding:15px 17px;border-left:3px solid var(--sea);margin-top:14px;color:#344e5c;font-size:15px;line-height:1.8}
+.formula{display:block;white-space:normal;font-family:var(--num);font-size:17px;background:white;border:1px solid var(--line);border-radius:6px;margin-top:8px;padding:9px 15px;overflow-wrap:anywhere}
+.experiments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.experiments .card{padding:22px 23px}.experiments .chips{margin:13px 0}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px;border-bottom:1px solid #d5dfdf}th{font-size:14px;color:var(--soft)}td:not(:first-child),th:not(:first-child){text-align:right}.kt{padding:9px 0;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}.kt select{padding:4px 9px;font-size:15px;min-height:36px}.kt label:first-child{flex:1}
+.wide{width:100%;margin:5px 0 13px;height:24px}.gains{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline}.gains strong{font:700 29px var(--num)}
+#popt{border-color:var(--sea);color:var(--s2);font-size:14px}
+.list>article{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.2fr) auto;gap:6px 25px;align-items:baseline;padding:19px 0;border-top:1px solid var(--line)}.list>article:last-child{border-bottom:1px solid var(--line)}
+.list .label{font-size:13px;margin-bottom:3px;color:var(--sea);font-weight:650}.list h3{font-size:18px;margin-bottom:4px}.list a{font-size:15px;font-weight:600}.list .paths{display:flex;gap:10px;flex-direction:column;text-align:right;justify-self:end}
+.list p{color:var(--soft);font-size:15px}.section-end{margin-top:20px}.section-end p{margin:5px 0}footer{font-size:13px;color:var(--soft);padding:16px 0 35px;border-top:1px solid var(--line)}
+.rate19 td{padding:11px 5px}.rate19 td:last-child{font:600 21px var(--num);color:var(--sea);white-space:nowrap}.rate19 sup{font-size:70%}.rate19 th{padding:8px 5px}.heading>a{font-size:14px;white-space:nowrap}@media(max-width:430px){.rate19 td:last-child{font-size:17px}.rate19 th,.rate19 td{font-size:13px}.list .paths{flex-wrap:wrap}}@media(max-width:900px){.hero,.grid,.focus{gap:20px}.grid{grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr)}.hero{grid-template-columns:1.15fr 1fr}.focus{grid-template-columns:.9fr 1.08fr}.experiments .card{padding:18px 16px}.list>article{gap:7px 17px}.control{padding:15px}.heading{align-items:start}}
+@media(max-width:740px){body{font-size:15px}.banner{align-items:start;flex-direction:column;gap:11px;padding:13px 0}nav{gap:5px 17px}.hero,.grid,.focus,.columns,.experiments,.list>article{grid-template-columns:1fr}.hero{gap:14px;padding:26px 0}.heading{display:block;margin-bottom:10px}.card,.experiments .card{padding:18px 16px;border-radius:10px}.hero .group{margin-top:13px}.big{font-size:64px}.chips{gap:6px}.chips button{padding:6px 10px;min-width:53px;font-size:14px}.sect{padding:24px 0 29px}.focus{gap:13px}.control{gap:8px}.control label+input,.control label+select{margin-top:0}.grid{margin-top:15px}.list .paths{flex-direction:row;text-align:left;gap:20px;justify-self:start}.list>article{gap:5px}.medium{font-size:35px}.small,figcaption{font-size:13.5px}.hero .group{gap:10px 15px}.after{gap:6px 14px}.topline{gap:12px}.kt{gap:6px}.kt select{padding-inline:7px}}
+@media(max-width:365px){h1{font-size:8.65vw}.experiments .card{padding:15px 12px}.brand{font-size:16px}.chip button{padding-inline:7px}.tag{font-size:12px}.card{padding:15px 12px}nav{gap:5px 12px}.kt{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.hero .group,.chips button[aria-pressed=false],.control button,.wide,.control input,#popt{display:none!important}.sect,figure,.card,.list article{break-inside:avoid}.sect{padding:12px 0}.card{box-shadow:none}.intro{font-size:14px}body{background:white}.banner{border:none}}
+</style></head><body>
+<header class="banner"><div class="brand">
+<svg viewBox="0 0 39 30" aria-hidden="true"><path d="M1 27H38M3 27V17H11V27M16 27V9H24V27M29 27V1H37V27" fill="none" stroke="#006c60" stroke-width="2.6"/><path d="M0 13.5H38" stroke="#b75024" stroke-dasharray="4 3" stroke-width="2"/></svg>决策与信息研究</div>
+<nav aria-label="主要内容"><a href="随机长度与信息损失.html">分组实验</a><a href="#people">识别人群</a><a href="把六个问题分几批问.html">六问实验</a><a href="从报价到信息结构.html#choice">反推信息</a><a href="#original">选择权</a><a href="#one">只能选一项</a><a href="#specific">精确门槛</a><a href="#change">改变假设</a><a href="#play">组合实验</a><a href="#shelf">全文与复算</a></nav></header>
+<main>
+<noscript>浏览器未启用脚本。工作稿链接仍可使用，交互计算需要允许本地脚本。</noscript>
+<div class="hero"><div>
+<div class="kicker"><i></i>信息经济学 × 统计决策 × 逆问题</div>
+<h1>同样三份信号，<br>怎样分题？</h1></div>
+<div class="intro"><p>让同一个人做三次购买决定，还是把两份材料合在一起，再单独问一次？假如最后只留一个结果位，怎样安排才能更快地认清人群差异？</p>
+<div class="group"><a class="button" href="随机长度与信息损失.html">打开分组计算器</a><a href="每个人需要回答几次.pdf#page=7">每人最少要答几道题 ↗</a></div>
+</div></div>
+<section class="card columns" id="allocate" style="margin-bottom:20px;align-items:center">
+<div><div class="kicker">分题 · 至多两类人</div>
+<h2>三份材料，能否放在一道题里？</h2>
+<p>每人可少答，每题也能缩短。研究者给定先验，知道行动菜单，看到购买决定，费用均匀抽取且不留金额。把三份独立材料分给不同题，估计整个人群的难度就变了。</p>
+<p class="box">若每人只能答一道题，哪怕这一题能用三份材料，误差也只能按 1 / log m 下降。让一部分人改答两道单份题，就能达到表中第三行。</p>
+<div class="after"><a href="只记购买会慢多少.pdf#page=3">精确速度与条件 ↗</a><a href="随机长度与信息损失.html#powers">比较两个已知候选 ↗</a></div></div>
+<div><div class="kicker">最坏期望误差的最优量级</div>
+<table class="rate19"><thead><tr><th>可用的问卷</th><th>只留购买决定</th></tr></thead>
+<tbody><tr><td>三道各一份</td><td>m<sup>−1/12</sup></td></tr><tr><td>一道两份，一道一份</td><td>m<sup>−1/9</sup></td></tr><tr><td>一组三份一题，另一组一份一题答两次</td><td>(m log m)<sup>−1/9</sup></td></tr></tbody></table>
+<p class="small" style="margin-top:10px">m 是独立受访者人数。各行都允许只上报是否全部购买，并保留问卷编号与先验。若逐题读取精确的信号和，三行都能达到 m<sup>−1/6</sup>。表中省略了常数，不能直接换算成招募人数。</p></div>
+</section>
+<div class="experiments" style="margin-bottom:31px">
+<article class="card"><div class="kicker">分题 · 至多十三类人</div><h3>同样四题、二十五份，挪一份有什么用？</h3>
+<p class="small">按容量排序的 120 种分法中，只有 22 + 1 + 1 + 1 不能保证幂次速度。要同时测出两个各需四份信号的量，最长的一题只能分给其中一个，剩下三题合起来还差一份。</p>
+<div class="after"><a href="随机长度与信息损失.html#design">动手挪一份 ↗</a><a href="每个人需要回答几次.pdf#page=7">一般分组判据 ↗</a></div></article>
+<article class="card"><div class="kicker">记录 · 两个已知候选</div><h3>少记一部分购买，能省下多少样本？</h3>
+<p class="small">同一对合成人群，每人平均看 1.01 份信号。只记买没买，819 亿人还不足以把平均误判率降至 5%。设备当场看一眼份数，只把至少两份且购买记为 1，题目先验各半时，34,796 人首次达标。</p>
+<div class="after"><a href="随机长度与信息损失.html#ticket">切换记录方式 ↗</a><a href="随机长度与信息损失.html#clock">比较总额与天数 ↗</a></div></article>
+</div>
+<div class="heading"><h2>单题购买率一样时，第二个回答有何用？</h2><a href="两个人群与一条购买记录.html">比较两个人群 ↗</a></div>
+<section class="card columns" id="people" aria-label="两个人群买不买" style="margin-bottom:22px;align-items:center">
+<div><div class="kicker">合成例子 · 五个似然比位置</div>
+<h2>两边都正好有一半人买</h2>
+<p>每个人在图上是一个点。甲群体落在线段上，乙群体落在椭圆上。只看一题，费用均匀抽取且不留金额，无论先验或信号份数怎么换，两边的购买率都相同。</p>
+<p class="box">先验各半，每题一份信号，收费在 0 至 0.25 之间均匀抽取。让同一个人答两次，甲两答相同的概率是 50.0576%，乙是 51.7842%。</p></div>
+<figure><svg viewBox="0 0 476 251" role="img" style="display:block;width:100%;height:auto;font-size:14px" aria-label="横坐标是似然比四分之一的概率，纵坐标是似然比一的概率。甲为斜线段，乙为倾斜的椭圆。">
+<g stroke="#d4dfe1" fill="none"><path d="M49 32H458 M49 74H458 M49 116H458 M49 158H458 M49 200H458 M82 25V207 M250 25V207 M418 25V207"/></g>
+<g fill="#4c6878"><text x="46" y="15">位置 1 的概率</text><text x="40" y="37" text-anchor="end">50%</text><text x="40" y="121" text-anchor="end">26%</text><text x="40" y="205" text-anchor="end">2%</text><text x="82" y="223" text-anchor="middle">22%</text><text x="250" y="223" text-anchor="middle">30%</text><text x="418" y="223" text-anchor="middle">38%</text><text x="251" y="247" text-anchor="middle">位置 1/4 的概率</text></g>
+<polyline points="418.00,130.00 417.77,134.38 417.08,138.70 415.93,142.97 414.33,147.16 412.28,151.26 409.78,155.27 406.84,159.17 403.48,162.96 399.69,166.61 395.49,170.12 390.90,173.49 385.91,176.70 380.56,179.74 374.85,182.61 368.79,185.30 362.41,187.79 355.73,190.09 348.75,192.19 341.50,194.07 334.00,195.75 326.27,197.20 318.33,198.43 310.21,199.44 301.91,200.21 293.48,200.76 284.93,201.08 276.28,201.16 267.56,201.00 258.79,200.62 250.00,200.00 241.21,199.15 232.44,198.08 223.72,196.78 215.07,195.25 206.52,193.51 198.09,191.56 189.79,189.40 181.67,187.04 173.73,184.49 166.00,181.75 158.50,178.82 151.25,175.73 144.27,172.47 137.59,169.06 131.21,165.50 125.15,161.80 119.44,157.98 114.09,154.05 109.10,150.01 104.51,145.88 100.31,141.66 96.52,137.38 93.16,133.03 90.22,128.64 87.72,124.22 85.67,119.77 84.07,115.31 82.92,110.86 82.23,106.42 82.00,102.00 82.23,97.62 82.92,93.30 84.07,89.03 85.67,84.84 87.72,80.74 90.22,76.73 93.16,72.83 96.52,69.04 100.31,65.39 104.51,61.88 109.10,58.51 114.09,55.30 119.44,52.26 125.15,49.39 131.21,46.70 137.59,44.21 144.27,41.91 151.25,39.81 158.50,37.93 166.00,36.25 173.73,34.80 181.67,33.57 189.79,32.56 198.09,31.79 206.52,31.24 215.07,30.92 223.72,30.84 232.44,31.00 241.21,31.38 250.00,32.00 258.79,32.85 267.56,33.92 276.28,35.22 284.93,36.75 293.48,38.49 301.91,40.44 310.21,42.60 318.33,44.96 326.27,47.51 334.00,50.25 341.50,53.18 348.75,56.27 355.73,59.53 362.41,62.94 368.79,66.50 374.85,70.20 380.56,74.02 385.91,77.95 390.90,81.99 395.49,86.12 399.69,90.34 403.48,94.62 406.84,98.97 409.78,103.36 412.28,107.78 414.33,112.23 415.93,116.69 417.08,121.14 417.77,125.58 418.00,130.00" stroke="#b1471b" fill="none" stroke-width="2.7"/><path d="M82 158 L418 74" stroke="#006c60" stroke-width="3"/><circle cx="250" cy="116" r="5.5" fill="#006c60" stroke="white" stroke-width="1.75"/><text x="117" y="130" font-weight="bold" fill="#006c60">甲 · 线段</text><text x="278" y="69" font-weight="bold" fill="#a8461c">乙 · 椭圆</text></svg>
+<div class="after"><a href="哪些回答必须来自同一个人.pdf#page=32">部分和的识别条件 ↗</a><a href="哪些回答必须来自同一个人.pdf#page=59">只差百万分之一 ↗</a></div></figure></section>
+<div class="experiments">
+<article class="card"><div class="kicker">改变收费 · 两个已知候选</div><h3>为什么四人够了，四十六亿人却不够？</h3>
+<p class="small">把中间位置移到 1.000001。每人答一道题，均匀抽费且不记金额时，要让平均误判率降至 5%，需超过 46 亿人。改用公开抽题和指定费用，四人就能让两边分别达标。后者要求准确决策与精细报价。</p>
+<div class="after"><a href="两个人群与一条购买记录.html">试四种记录方法 ↗</a><a href="哪些回答必须来自同一个人.pdf#page=62">复核人数下界 ↗</a></div></article>
+<article class="card"><div class="kicker">改变顺序 · 六次有噪声的购买决定</div><h3>六道题分两批问，能多猜对多少？</h3>
+<p class="small">在另一个等概率六候选例子里，一次问完的最优平均正确率为 66.64%。允许看过第一批回答再决定第二批，升至 78.13%。每问一次都允许改题，达到 81.27%。</p>
+<div class="after"><a href="把六个问题分几批问.html">自己答六道题 ↗</a><a href="不知道候选时怎样提问.pdf#page=55">查看策略和上界 ↗</a></div></article>
+</div>
+<div class="hero"><div>
+<div class="kicker">先验与记录长度</div>
+<h2>同一个问题，问几次才够？</h2></div>
+<div class="intro"><p>一个预测者知道消息来自甲还是乙，你不知道。你可以问他愿意出多少钱，把“猜结果”升级成“报概率”。让他多看几份信号，能帮你辨认消息来源吗？</p>
+<div class="group"><a class="button" href="从报价到信息结构.html#choice">自己设计一次询问</a><a href="同一个问题问几次才够.pdf#page=3">从两个候选读起 ↗</a></div>
+</div></div>
+<section class="card columns" id="ask" aria-label="两个候选的愿付额" style="margin-bottom:22px;align-items:center">
+<div><div class="kicker">一个构造例子 · 两种状态 · 已知候选</div>
+<h2>前三口价完全相同</h2>
+<p>状态 1 出现的概率固定在 1/6。看一、二、三份信号，甲乙给出的愿付额都一样。即使试遍所有份数，价差最多也只有约 0.000000113。</p>
+<p class="box">把状态 1 的概率改成一半，只看一份，价差扩大到 0.020803。把升级费定为 0.17，甲拒绝，乙购买。</p></div>
+<figure><svg viewBox="0 0 476 222" role="img" style="display:block;width:100%;height:auto;font-size:14px" aria-label="原先验下，前三次严格相等，第 14 份达到最大价差，随后下降，在第 32 份附近出现第二个峰。"><g fill="#4c6878"><path stroke="#d4dfe1" d="M43 176h423"/><text x="34" y="181" text-anchor="end">0</text><path stroke="#d4dfe1" d="M43 128.8h423"/><text x="34" y="133.8" text-anchor="end">0.4</text><path stroke="#d4dfe1" d="M43 81.6h423"/><text x="34" y="86.6" text-anchor="end">0.8</text><path stroke="#d4dfe1" d="M43 34.4h423"/><text x="34" y="39.4" text-anchor="end">1.2</text><text x="43" y="195" text-anchor="middle">1</text><text x="71.4" y="195" text-anchor="middle">4</text><text x="109.2" y="195" text-anchor="middle">8</text><text x="165.9" y="195" text-anchor="middle">14</text><text x="222.6" y="195" text-anchor="middle">20</text><text x="279.3" y="195" text-anchor="middle">26</text><text x="336" y="195" text-anchor="middle">32</text><text x="392.7" y="195" text-anchor="middle">38</text><text x="458.8" y="195" text-anchor="middle">45</text><text x="252" y="219" text-anchor="middle">每次预测看几份信号</text><text x="44" y="17">甲乙愿付额的绝对差 × 10⁷</text></g><path d="M43 176L52.5 176L61.9 176L71.4 172.5L80.8 163.4L90.3 148.7L99.7 129.9L109.2 109.4L118.6 89.5L128.1 72L137.5 58.2L147 48.7L156.4 43.7L165.9 42.8L175.3 45.4L184.8 51L194.2 58.7L203.6 67.9L213.1 77.9L222.6 88.2L232 98.5L241.5 108.3L250.9 117.5L260.4 125.9L269.8 133.5L279.3 140.2L288.7 146.1L298.2 151.2L307.6 155.6L317 144.9L326.5 114.8L336 109.7L345.4 115.8L354.8 125.8L364.3 136.3L373.8 145.7L383.2 153.4L392.7 159.5L402.1 164.1L411.6 167.6L421 170.1L430.5 171.9L439.9 173.2L449.4 174.1L458.8 174.7" fill="none" stroke="#006c60" stroke-width="2.7" stroke-linejoin="round"/><circle cx="165.9" cy="42.8" r="5" fill="#a8461c" stroke="white" stroke-width="1.5"/><text x="177.9" y="46.8" fill="#a8461c" font-weight="bold">14 份 · 全局最大</text></svg><div class="after"><a href="同一个问题问几次才够.pdf#page=5">为什么是 14 份 ↗</a><a href="同一个问题问几次才够.pdf#page=37">怎样证明严格相等 ↗</a></div></figure></section>
+<div class="experiments">
+<article class="card"><div class="kicker">看购买，反推信号</div><h3>没有价格，只知道是否愿意买</h3>
+<p class="small">在 65 个位置上，逐点二分共问 983 次。利用前两次成交档位作预估，只问 419 次就得到同一组最终档位。这是无误差模拟中的一例。</p>
+<div class="after"><a href="从报价到信息结构.html#scan">逐条查看报价 ↗</a><a href="只看买不买能还原多少信息.pdf#page=8">一般误差界 ↗</a></div></article>
+<article class="card"><div class="kicker">检验两次回答</div><h3>刚才拒绝，下一次却愿意买</h3>
+<p class="small">第一次拒绝 0.15，第二次接受 0.19。先验从 1/2 降至 10/21。给定相同试验和似然比范围，每次允许偏离 0.01 仍然矛盾，0.015 时已经有解。</p>
+<div class="after"><a href="从报价到信息结构.html#test">自己修改两次费用 ↗</a><a href="只看买不买能还原多少信息.pdf#page=37">精确边界 ↗</a></div></article>
+</div>
+<div id="original" class="hero"><div>
+<div class="kicker">选择权与样本量</div>
+<h2>多看一条数据，多一个选择值多少？</h2></div>
+<div class="intro"><p>掌握同样三份模型，一位预测者最多组合两份，另一位三份都能用。记录越多，后一位的优势就一定越小吗？</p>
+<div class="group"><a class="button" href="多一条数据与第三个选项.html">自己添加一条记录</a><a href="数据越多选择权一定越不值钱吗.pdf#page=3">从第 3 页读起 ↗</a></div></div></div>
+<section class="card columns" id="first" aria-label="第三个选项为什么会升值" style="margin-bottom:26px;align-items:center">
+<div>
+<div class="kicker">三种结果 · 完整记录 · 对数损失</div>
+<h2>第三条记录让优势增加了 <span class="rust">60.1%</span></h2>
+<p>每个模型偏爱一种结果，对应概率为 2/3，其余各为 1/6。看完两条记录，允许第三份模型参与的价值约为 0.006466。看完三条，上升到 0.010354。</p>
+<p class="box">刚好三种结果各出现一次的概率是 1/9。此时三份模型重新打平。单算这批历史，对平均值的贡献就超过了两条记录时的全部优势。</p>
+</div>
+<figure>
+<h3 style="font-size:17px">每多看一条，第三项的价值改变多少？</h3>
+<svg viewBox="0 0 476 215" role="img" style="display:block;width:100%;height:auto;font-size:15px" aria-label="前十二条记录中，第 3、6、9、12 条令优势回升，其他各条令优势缩小。"><path stroke="#d4dfe1" d="M49 34.8h425"/><text x="42" y="39.8" text-anchor="end" fill="#425d69">60%</text><path stroke="#d4dfe1" d="M49 66.9h425"/><text x="42" y="71.9" text-anchor="end" fill="#425d69">30%</text><path stroke="#617784" d="M49 99h425"/><text x="42" y="104" text-anchor="end" fill="#425d69">0%</text><path stroke="#d4dfe1" d="M49 131.1h425"/><text x="42" y="136.1" text-anchor="end" fill="#425d69">-30%</text><path stroke="#d4dfe1" d="M49 163.2h425"/><text x="42" y="168.2" text-anchor="end" fill="#425d69">-60%</text><rect x="56" width="22" height="77.94" y="99" rx="2" fill="#255f82"><title>第 1 条，-72.84%</title></rect><text x="67" y="202" text-anchor="middle" fill="#255f82">1</text><rect x="91" width="22" height="76.04" y="99" rx="2" fill="#255f82"><title>第 2 条，-71.06%</title></rect><text x="102" y="202" text-anchor="middle" fill="#255f82">2</text><rect x="126" width="22" height="64.33" y="34.67" rx="2" fill="#a8461c"><title>第 3 条，60.12%</title></rect><text x="137" y="202" text-anchor="middle" fill="#a8461c">3</text><text x="137" y="28.67" font-size="14" text-anchor="middle" fill="#a8461c">+60.1%</text><rect x="161" width="22" height="53.56" y="99" rx="2" fill="#255f82"><title>第 4 条，-50.05%</title></rect><text x="172" y="202" text-anchor="middle" fill="#255f82">4</text><rect x="196" width="22" height="66.6" y="99" rx="2" fill="#255f82"><title>第 5 条，-62.25%</title></rect><text x="207" y="202" text-anchor="middle" fill="#255f82">5</text><rect x="231" width="22" height="57.69" y="41.31" rx="2" fill="#a8461c"><title>第 6 条，53.92%</title></rect><text x="242" y="202" text-anchor="middle" fill="#a8461c">6</text><text x="242" y="35.31" font-size="14" text-anchor="middle" fill="#a8461c">+53.9%</text><rect x="266" width="22" height="46.32" y="99" rx="2" fill="#255f82"><title>第 7 条，-43.29%</title></rect><text x="277" y="202" text-anchor="middle" fill="#255f82">7</text><rect x="301" width="22" height="62.89" y="99" rx="2" fill="#255f82"><title>第 8 条，-58.78%</title></rect><text x="312" y="202" text-anchor="middle" fill="#255f82">8</text><rect x="336" width="22" height="54.86" y="44.14" rx="2" fill="#a8461c"><title>第 9 条，51.27%</title></rect><text x="347" y="202" text-anchor="middle" fill="#a8461c">9</text><text x="347" y="38.14" font-size="14" text-anchor="middle" fill="#a8461c">+51.3%</text><rect x="371" width="22" height="42.85" y="99" rx="2" fill="#255f82"><title>第 10 条，-40.04%</title></rect><text x="382" y="202" text-anchor="middle" fill="#255f82">10</text><rect x="406" width="22" height="60.86" y="99" rx="2" fill="#255f82"><title>第 11 条，-56.88%</title></rect><text x="417" y="202" text-anchor="middle" fill="#255f82">11</text><rect x="441" width="22" height="53.31" y="45.69" rx="2" fill="#a8461c"><title>第 12 条，49.82%</title></rect><text x="452" y="202" text-anchor="middle" fill="#a8461c">12</text><text x="452" y="39.69" font-size="14" text-anchor="middle" fill="#a8461c">+49.8%</text></svg>
+<figcaption>横轴为已有记录数。两人的最优风险各自都能下降，差距仍会在 3 的倍数处回升。长期看，差距趋于零。</figcaption>
+<div class="after"><a href="数据越多选择权一定越不值钱吗.pdf#page=9">所有回升时点 ↗</a><a href="数据越多选择权一定越不值钱吗.pdf#page=16">若每次有 1% 概率留空 ↗</a></div>
+</figure></section>
+<section class="experiments" aria-label="怎样进一步检验" style="margin-bottom:22px">
+<article class="card"><div class="kicker">数据和选择能否互换</div>
+<h3>多一个名额能省多少数据？</h3>
+<p class="small">换成 21 个标签。对手只能看 4 条记录，但能组合两项。仅可选一项的人需要看 43 条，换个真实概率就得看 192 条。偏离再大，即使知道真相也追不上。</p>
+<div class="after"><a href="多一条数据与第三个选项.html#t-trade">调整真实概率 ↗</a><a href="多留一个选项值多少数据.pdf#page=29">核对 39 与 188 ↗</a></div></article>
+<article class="card"><div class="kicker">风险能否分开计算</div>
+<h3>两笔之和只有 0.015，实际会怎样？</h3>
+<p class="small">在一张 131 列的表中，单独承受学习困难或名额限制，损失分别不超过 0.01 和 0.005。两种困难同时出现，最优最坏损失升到 0.041913 左右。上确界还能算得更紧。</p>
+<div class="after"><a href="多一条数据与第三个选项.html#t-fin">修改两笔预算 ↗</a><a href="学不准与选得少两笔损失能相加吗.pdf#page=90">复核 131 列表 ↗</a></div></article>
+</section>
+<div class="after" style="margin:0 0 27px"><span>若把要求改成任何状态都不超过同一条风险上限，允许中间强度也会改变所需的次数。</span><a href="多一条数据与第三个选项.html#t-ceil">比较 82、65 与 46 次 ↗</a><a href="同一条风险上限学习能有多快.pdf#page=3">原理 ↗</a></div>
+<section class="sect" id="one" style="padding-bottom:0">
+<div class="kicker">只能交付一个模型</div>
+<div class="heading"><h2>训练时表现最好的一份，交付后怎样？</h2><div class="group"><a href="一千零二十四个模型选哪一个.html">动手试两条门槛 ↗</a><a href="只能选一个模型会损失多少.pdf">单选篇 · 66 页</a></div></div>
+<p class="caption" style="margin-bottom:14px">有一张人工表，只需改一个门槛就能显著减少误报。换一张表，原来的方法可能已经最优。</p>
+</section>
+<section class="experiments" aria-label="先读正反例" style="margin-bottom:24px">
+<article class="card"><div class="kicker">A　最坏情形的有限样本证据</div>
+<h3 style="margin:4px 0 8px">出现 4 次，算不算罕见？</h3>
+<p class="small">199 个类别，2,305 次观测。只要某类出现不超过 4 次，最大似然就换掉基准。把 4 改成 2，在这张表上可把最坏平均损失降到原来的六分之一以下。</p>
+<div class="after"><a href="只能选一个模型会损失多少.pdf#page=54">第 54 页 · 列出全部概率 ↗</a><a href="只能选一个模型会损失多少.pdf#page=56">核对改法 ↗</a></div></article>
+<article class="card"><div class="kicker">B　通用规则也会输</div>
+<h3 style="margin:4px 0 8px">明明有四条记录，为什么全用更好？</h3>
+<p class="small">只有三个候选时，有一张表上用完整段的最大似然恰好最优。即使每一步都做得尽可能好，均匀抽取使用的记录长度也会让风险增至原来的 2.71 倍以上。</p>
+<div class="after"><a href="只能选一个模型会损失多少.pdf#page=58">第 58 页 · 核对五个分数 ↗</a><a href="只能选一个模型会损失多少.pdf#page=61">已有先例 ↗</a></div></article>
+</section>
+<div class="after" style="background:#e6f2ec;padding:14px 18px;border-left:3px solid var(--sea);margin:0 0 25px;gap:9px 20px;align-items:center"><b>允许组合时</b><a href="样本与选项计算器.html">试算样本量 ↗</a><a href="学会组合需要多少数据.pdf">学习成本 · 83 页</a><a href="普通最大似然损失了多少.pdf">拟合方法 · 50 页</a><a href="评分规则怎样改变学习的代价.pdf">评分规则 · 43 页</a><a href="两城逐日预测检验.html">两城逐日预测检验 ↗</a></div>
+<section class="sect" id="specific">
+<div class="heading"><div><div class="kicker">01　已知真实分布，允许组合</div><h2>保住一半增益，需要多少个选项？</h2></div>
+<p>每个状态内的概率比上限 <b>M = 2</b>　完整增益 <b>d = 0.001</b></p></div>
+<div class="card">
+<p class="small" style="margin-bottom:13px">现在允许把许多模型加权组合。相对最佳单项，最佳完整组合提高了平均对数得分。只准保留其中几项时，怎样保证至少保住一半改善？</p>
+<h3 style="font-size:16px">选择剩余误差占完整增益的比例 <i>r</i></h3>
+<div class="chips" id="cases" role="group" aria-label="剩余误差与增益之比"></div>
+<div class="focus">
+<div aria-live="polite"><div class="topline"><span class="big"><span id="certK">100</span><small> 项</small></span><span class="tag">能保证一半的最小数量</span></div>
+<p id="certText"></p></div>
+<figure><svg id="proof" class="track" role="img" aria-label="相邻两种选项数的严格上界和下界"></svg>
+<figcaption id="proofText">少一项的反例排除更小的数量。多一项的下界覆盖所有符合条件的任务。</figcaption></figure>
+</div>
+<div class="after"><span>允许对每个问题重新选列、配权。候选列数和状态数均可增长。</span><a href="保住一半增益需要多少个选项.pdf#page=21">端点证明 · 21 页</a><a href="保住一半增益需要多少个选项.pdf#page=30">中间各档 · 30 页</a></div>
+</div>
+<details><summary>如何读“完整增益”和“剩余误差”</summary>
+<p>用真实分布 P 评价候选预测 Q，误差采用 KL(P‖Q)，自然对数计量。最佳单个模型的误差减去完整混合的最小误差，就是完整增益 d。后一个误差本身为 Δ，r = Δ / d。本文假定真实分布已知。由样本估计这些量还会引入额外不确定性。</p>
+<p>每个状态的候选概率均为正，其中最大值至多为最小值的 M 倍。只对这一行的比率作限制。目标是覆盖所有满足条件的有限任务，某一道具体题完全可能只需要两个选项。以上比例衡量的是决策增益，不代表投资回报率。</p></details>
+</section>
+<section class="sect" id="change"><div class="kicker">02　渐近公式实验</div>
+<h2>若想保住八成，需要增加多少项？</h2>
+<p class="caption">调节跨度 M、增益 d、误差比例 r 和希望保留的份额。这里计算 d 趋于零时的近似值，不能靠四舍五入得到严格门槛。</p>
+<div class="grid">
+<div class="control">
+<label for="span">状态内的最大比率 M<output id="spanOut"></output></label>
+<input id="span" type="range" min="1.2" max="8" step="0.1" value="2">
+<label for="gap">完整增益 d</label>
+<select id="gap"><option>0.001</option><option>0.0005</option><option>0.0001</option><option>0.00005</option><option>0.00001</option></select>
+<label for="err">剩余误差 / 增益 r<output id="errOut"></output></label>
+<input id="err" type="range" min="0" max="100" step="0.5" value="3">
+<label for="target">目标份额<output id="targetOut"></output></label>
+<input id="target" type="range" min="15" max="95" step="1" value="50">
+<div class="row"><button type="button" id="eighty">保住 80%</button><button type="button" id="reset">恢复示例</button></div></div>
+<div><div class="row" aria-live="polite"><span class="tag">所需项数的渐近首项</span><strong id="forecast" class="medium"></strong><span class="small" id="anchor"></span></div>
+<p class="small" id="comparison"></p>
+<figure><svg id="line" role="img" class="track" aria-label="同一增益和目标下，所需项数如何随剩余误差变化"></svg>
+<figcaption id="limText"></figcaption></figure>
+</div></div>
+<details><summary>计算方法和适用边界</summary>
+<p>设 C = (M − 1)² / (4M)。先由主文式 (23) 反解默认项的系数 u。再按式 (11) 选择普通项的总权重，反求达到目标份额的 τ。下方数字是当前这一组计算的中间结果。</p>
+<div class="formula" id="mathLine"></div>
+<p>绿色曲线代表渐近首项 Cτ / d。蓝点标记当前参数。只有当 M = 2、d = 0.001、目标为一半时，图中才会出现另外核过的橙色整数。其他参数下，有限保证可能与曲线相差若干项，误差常数可依赖 M。</p>
+<div class="group"><a href="保住一半增益需要多少个选项.pdf#page=15">基本曲线</a><a href="保住一半增益需要多少个选项.pdf#page=25">代入剩余误差</a><a href="保住一半增益需要多少个选项.pdf#page=28">平方根项</a></div></details>
+</section>
+<section class="sect" id="play">
+<div class="kicker">03　两个不同的问题</div><h2>动手检验直觉</h2>
+<div class="experiments">
+<article class="card">
+<h3>丙是最佳单项，还要留它吗？</h3>
+<p class="small">晴雨各半，初始资源为 1。把两项配成组合，按终值的自然对数求平均。始终以单独持有丙作基准。</p>
+<table aria-label="晴雨下三种终值"><thead><tr><th>状态</th><th>甲</th><th>乙</th><th>丙</th></tr></thead>
+<tbody><tr><td>晴天</td><td>0.75</td><td>1.25</td><td>0.99</td></tr><tr><td>雨天</td><td>1.25</td><td>0.75</td><td>0.99</td></tr></tbody></table>
+<div class="chips"><button id="keep" aria-pressed="true">甲和丙 · 留下丙</button><button id="drop" aria-pressed="false">甲和乙 · 放弃丙</button></div>
+<div class="kt"><label for="mix" id="mixLabel">甲的权重</label><button id="popt">用最优权重</button></div>
+<input id="mix" class="wide" type="range" min="0" max="1" step="any" value="0.5" aria-labelledby="mixLabel">
+<p id="outcomes" class="small"></p><div class="gains"><span>相对完整增益</span><strong class="accent" id="share"></strong></div>
+<div class="box" id="story"></div>
+<div class="after"><a href="保住一半增益需要多少个选项.pdf#page=3">主文第 3 页 · 计算原理</a></div>
+</article>
+<article class="card">
+<h3>平均独立风险能收回多少效用？</h3>
+<p class="small">这里的终值倍数独立同分布，最大与最小之比至多为 M。已知完全分散与单独持有之间的预期对数效用差 d。</p>
+<div class="kt"><label for="poolM">终值跨度 M</label><select id="poolM"><option>2</option><option>5</option><option>10</option></select>
+<label for="poolD">缺口 d</label><select id="poolD"><option>0.005</option><option>0.02</option><option selected>0.04</option></select></div>
+<div class="kt"><label for="poolK">等权份数</label><b id="poolN">2 份</b></div>
+<input type="range" class="wide" id="poolK" min="2" max="100" step="1" value="2">
+<div class="gains"><span>可达到的两端</span><strong class="accent" id="poolValues"></strong></div>
+<svg id="poolGraph" class="track" role="img" aria-label="回收预期对数效用的区间"></svg>
+<div id="poolExplain" class="box"></div>
+<div class="after"><a href="有限消息能保住多少决策收益.pdf#page=56">专题稿 D 第 56 页 · 两端的分布</a></div>
+</article></div>
+</section>
+<section class="sect" id="shelf"><div class="kicker">04　21 篇工作稿 · 1,115 页 · 2026.12</div>
+<h2>从一个可反驳的命题读起</h2>
+<p class="caption" style="margin-bottom:16px">想研究怎样分题，可先看购买速度篇第 3 页与分组篇第 7 页。区分总体识别和有限样本效果，读曲线篇与随机总和篇。想看两个已知候选的对照，先看人群篇第 4 页或分批提问篇第 55 页。再看逆问题时，从重复询问篇第 3 页与反推信息篇第 8 页开始。理解选择权的反例，可从选择权篇第 5 页和联合风险篇第 90 页开始。关注实际预测，读方法篇第 4、40 页和两城检验。想追问一般规律，再看替代篇与联合风险篇的定理。各文采用的假设和比较基准有差别。所有页码链接都指向同目录的 PDF，浏览器若忽略定位，可按标注的页码跳转。</p>
+<div class="list">
+<article><div><div class="label">购买速度篇　44 页</div><h3>只记购买会慢多少？</h3></div>
+<p>第 3 页列出至多两类人时的完整分类。第 37–41 页用同一对已知候选计算不同分法的人数上下界。</p><div class="paths"><a href="只记购买会慢多少.pdf">阅读购买速度篇 ↗</a><a href="随机长度与信息损失.html#powers">对比三种问法</a></div></article>
+<article><div><div class="label">分组篇　52 页</div><h3>每个人需要回答几次？</h3></div>
+<p>第 7–11 页给出一般判据。研究者可给不同人不同问卷。第 38 页起讨论未知行动菜单，再用合成例子检验结论。</p><div class="paths"><a href="每个人需要回答几次.pdf">阅读分组篇 ↗</a><a href="随机长度与信息损失.html#design">检查自己的分组</a></div></article>
+<article><div><div class="label">曲线篇　49 页</div><h3>识别几种人需要几条购买曲线？</h3></div>
+<p>先比较行动价值已知和未知时的长度要求，再看隐藏长度后能否压缩成一条曲线。第 35 页起比较两种各用一位的记录。</p><div class="paths"><a href="识别几种人需要几条购买曲线.pdf">阅读曲线篇 ↗</a><a href="随机长度与信息损失.html#ticket">改记一次购买</a></div></article>
+<article><div><div class="label">随机总和篇　42 页</div><h3>只看随机总和能知道什么？</h3></div>
+<p>第 4–5 页给出尾部和成本的界线。第 31–39 页比较同一对家庭在多种记录规则下的最少户数。</p><div class="paths"><a href="只看随机总和能知道什么.pdf">阅读随机总和篇 ↗</a><a href="随机长度与信息损失.html#clock">给总额加个标记</a></div></article>
+<article><div><div class="label">人群篇　86 页</div><h3>哪些回答必须来自同一个人？</h3></div>
+<p>第 4–13 页先做已知候选的检验，第 14 页看矩阵条件。第 32 页给出部分和判据。第 59 页起量化价格精度，第 72 页转到恢复整个人群的难度。</p>
+<div class="paths"><a href="哪些回答必须来自同一个人.pdf">阅读人群篇 ↗</a><a href="两个人群与一条购买记录.html">看两个人群怎么答</a></div></article>
+<article><div><div class="label">分批提问篇　63 页</div><h3>不知道候选时怎样提问？</h3></div>
+<p>第 3–6 页交代问题和测量单位，第 51–54 页讨论改题的时机，第 55–60 页给出六问实验与复算依据。</p>
+<div class="paths"><a href="不知道候选时怎样提问.pdf">阅读分批提问篇 ↗</a><a href="把六个问题分几批问.html">把六道题拆成几批</a></div></article>
+<article><div><div class="label">重复询问篇　44 页</div><h3>同一个问题问几次才够？</h3></div>
+<p>第 3–7 页给出一组候选。第 9 页说明两、四、两次提问的条件。第 19–21 页把样本数放开至全部正整数，第 41 页讨论未知分布。</p>
+<div class="paths"><a href="同一个问题问几次才够.pdf">阅读重复询问篇 ↗</a><a href="从报价到信息结构.html#repeat">再看一份信号</a></div></article>
+<article><div><div class="label">反推信息篇　42 页</div><h3>只看买不买，能还原多少信息？</h3></div>
+<p>第 3 页的两个信号在一个先验下同价。第 8 页比较询问方式。第 35–38 页讨论哪些回答无法由同一信号解释。</p>
+<div class="paths"><a href="只看买不买能还原多少信息.pdf">阅读反推信息篇 ↗</a><a href="从报价到信息结构.html#price">五个离线实验</a></div></article>
+<article><div><div class="label">选择权篇　30 页</div><h3>数据越多，选择权一定越不值钱吗？</h3></div>
+<p>从第 5 页的计算到第 9 页的无限序列。第 16 页起检验独立留空的影响，末尾讨论有现金时的投资解释。</p>
+<div class="paths"><a href="数据越多选择权一定越不值钱吗.pdf">阅读选择权篇 ↗</a><a href="多一条数据与第三个选项.html">输入一段历史</a></div></article>
+<article><div><div class="label">替代篇　49 页</div><h3>多留一个选项值多少数据？</h3></div>
+<p>先看第 3 页的比较。式 (5) 和 (8) 讨论遗漏的后验质量与长期速度。第 29、39、40 页核对整数、不可追平的门槛与长期结果。</p>
+<div class="paths"><a href="多留一个选项值多少数据.pdf">阅读替代篇 ↗</a><a href="多一条数据与第三个选项.html#t-trade">用数据换名额</a></div></article>
+<article><div><div class="label">共同上限篇　41 页</div><h3>同一条风险上限，学习能有多快？</h3></div>
+<p>先看第 7 页的三个状态。期望损失允许在一部分状态下低于共同限额，这种余量会改变最佳规则和样本量。</p>
+<div class="paths"><a href="同一条风险上限学习能有多快.pdf">阅读共同上限篇 ↗</a><a href="多一条数据与第三个选项.html#t-ceil">比较行动强度</a></div></article>
+<article><div><div class="label">联合风险篇　100 页</div><h3>学不准与选得少，两笔损失能相加吗？</h3></div>
+<p>第 90 页的有限反例可独立读。第 9 页起研究名额扩大时的两道门槛。第 67 页起刻画第二道门槛左侧的一段。第 94 页说明目前仍有差距的范围。</p>
+<div class="paths"><a href="学不准与选得少两笔损失能相加吗.pdf">阅读联合风险篇 ↗</a><a href="多一条数据与第三个选项.html#t-fin">试算上确界</a></div></article>
+<article><div><div class="label">单选篇　66 页</div><h3>只能选一个模型，会损失多少？</h3></div>
+<p>已知的是一张概率表，未知的是实际分布。第 6 页给出一般上界，第 35 页比较直接挑最高似然，第 41 页开始是固定表的实验。</p>
+<div class="paths"><a href="只能选一个模型会损失多少.pdf">阅读单选篇 ↗</a><a href="一千零二十四个模型选哪一个.html">亲自调节门槛</a></div></article>
+<article><div><div class="label">评分篇　43 页</div><h3>评分规则怎样改变学习的代价？</h3></div>
+<p>把对数评分换成平方评分，最难的预测任务会改变吗？当学习和压缩消耗不同资源，两种代价可否分别计算再相加？</p>
+<div class="paths"><a href="评分规则怎样改变学习的代价.pdf">阅读评分篇 ↗</a><a href="评分规则怎样改变学习的代价.pdf#page=3">先看例子 ↗</a></div></article>
+<article><div><div class="label">主文　36 页</div><h3>保住一半增益，需要多少个选项？</h3></div>
+<p>允许各列相关，最佳单项可以事前占优。如何把任意大的表约化成至多六类行？真实分布偏离模型时，平方根项从何而来？</p>
+<div class="paths"><a href="保住一半增益需要多少个选项.pdf">阅读主文 ↗</a><a href="保住一半增益需要多少个选项.pdf#page=28">平方根项 · 28 页</a></div></article>
+<article><div><div class="label">统计篇　83 页</div><h3>学会组合需要多少数据？</h3></div>
+<p>真实分布未知时，先找到最好单项和学会组合需要多少样本？模型误差如何同时影响统计学习和有限选择？</p>
+<div class="paths"><a href="学会组合需要多少数据.pdf">阅读统计篇 ↗</a><a href="样本与选项计算器.html">样本与选项计算器</a></div></article>
+<article><div><div class="label">方法篇　50 页</div><h3>普通最大似然损失了多少？</h3></div>
+<p>在一类高维问题中，普通拟合达到相同最坏误差需要约 1.51 倍的样本。为何改用真实租车记录检验，两个城市的结果却相反？</p>
+<div class="paths"><a href="普通最大似然损失了多少.pdf">阅读方法篇 ↗</a><a href="两城逐日预测检验.html">查看 483 天预测</a></div></article>
+<article><div><div class="label">专题 D　69 页</div><h3>有限的消息，能保住多少决策收益？</h3></div>
+<p>互信息总预算和消息上限同时存在。比较保护一个确定分类与保护随机变量的区别。44 页起另讨论固定单价与独立风险。</p>
+<div class="paths"><a href="有限消息能保住多少决策收益.pdf">阅读专题 D ↗</a><a href="有限消息与决策收益实验.html">打开信息实验</a></div></article>
+<article><div><div class="label">专题 A　42 页</div><h3>信息很少时，它到底值多少钱？</h3></div>
+<p>先固定任务再缩小预算。两种消息应该同样频繁吗？比较局部价值、样本中未出现的概率质量和连续仓位的选择。</p>
+<div class="paths"><a href="信息很少时的决策价值.pdf">阅读专题 A ↗</a><a href="信息很少时的决策价值.pdf#page=9">抽样公式 · 9 页</a></div></article>
+<article><div><div class="label">专题 C　30 页</div><h3>有了更好的预测，为什么还要准备更多行动？</h3></div>
+<p>先选行动，再看外部预测。成本随状态上升时，为什么成对合并状态就可能让增加行动的效果停滞？</p>
+<div class="paths"><a href="预测与行动选择.pdf">阅读专题 C ↗</a><a href="预测与行动选择.pdf#page=17">信息代价 · 17 页</a></div></article>
+<article><div><div class="label">专题 B　54 页</div><h3>两种成本都打平，第三种为何分出胜负？</h3></div>
+<p>报价、等待和后续资格都可改变采购结果。怎样用足够少的成本取值检验两条规则的排序？再加一轮会怎样？</p>
+<div class="paths"><a href="策略性等待下的采购规则.pdf">阅读专题 B ↗</a><a href="两轮采购实验.html">打开两轮采购实验</a></div></article>
+</div>
+<div class="section-end"><h3>这些结论有多可靠？</h3>
+<p class="small">购买速度、分组、曲线、随机总和、人群、分批提问、重复询问、反推信息、选择权、替代、共同上限和联合风险的例子均由给定概率模型推导。方法篇还用两套 UCI 自行车租用数据检验了具体算法，真实日期存在关联。多看数据能否替代名额，取决于真实分布与候选表的关系。分组计算器用整数判定方案，临界人数取自已复核的区间。网页中的曲线、比例显示等使用浮点计算。各稿均含相邻工作和可点击出处，尚无独立同行评审或首创性认定。</p>
+<p class="small">完整压缩包中的 source 目录含说明、可编辑源稿、脚本及计算结果。进入该目录，运行 python verify_all.py --only bitrate 可以核对购买速度篇。将 bitrate 换成 blocks、lengths、random 或 panel 可分别核对分组、曲线、随机总和与人群篇。将 panel 依次换成 seek、odds、offer 可以核对分批提问、重复询问和反推信息三篇。运行 python verify_all.py --only cycle 可以核对选择权篇。改用 trade、ceiling、finite 可分别核对其余三篇。单选篇先运行 parity.py 和 occupancy.py 复核门槛和罕见类别。评分篇的程序见第 43 页。可以单独用 Python 的标准库运行 menu_cert.py 和 menu_mis.py 核查主文的全部整数，再用 menu_independent.py 对端点进行独立数值复算。统计篇的区间由 learn_cert.py 和 learn_joint_cert.py 分别核验。方法篇另附两城的逐时计数、分析方案和 field_cert.py，用来复核 483 个计分日的结果。</p>
+<p class="small"><a href="保住一半增益需要多少个选项.pdf#page=33">主要相邻结果与出处</a>　<a href="有限消息能保住多少决策收益.pdf#page=52">已经明确重合的公式</a>　<a href="普通最大似然损失了多少.pdf#page=48">估计方法和来源</a>　<a href="#specific">返回整数实验 ↑</a></p></div>
+</section>
+</main>
+<footer>独立研究工作稿　·　所有页面计算均在本地完成。导读不调用外部资源，不保存输入。</footer>
+<script>
+/* Natural logs. Limiting predictions and finite iid intervals are kept separate. */
+const Formulas = (()=>{
+ const f=x=>{
+    if(Math.abs(x)>=.0002)return x-Math.log1p(x)
+    return x*x*(.5+x*(-1/3+x*(1/4+x*(-1/5+x/6))))
+ };
+ const C=m=>(m-1)**2/(4*m);
+ const bisect=(fn,a=0,b=1)=>{
+    for(let i=0;i<65;i++){const c=(a+b)/2; if(fn(c)>0)b=c;else a=c}
+    return (a+b)/2
+ };
+ const h=(m,u)=>{
+    const x=m-1;
+    if(u>=1)return 1/x;
+    const b=(1-u)/f(x);
+    return b*f((u/x)/b)
+ };
+ const slack=(m,r)=>r===0?0:(r>=1/(m-1)?1:bisect(u=>h(m,u)-r));
+ const theta=(m,a,w)=>{
+    const x=m-1;
+    return a*w+(1-a)*(x*w+Math.log1p(-x*w/m))/f(x)
+ };
+ const deriv=(m,a,w)=>{
+    const x=m-1;
+    return a+(1-a)*x*x*(1-w)/(f(x)*(1+x*(1-w)))
+ };
+ const phase=(m,a,t)=>{
+   if(t<=0)return 0;
+   const w=a*t>=1?1:bisect(w=>w-t*deriv(m,a,w));
+   return theta(m,a,w)-w*w/(2*t);
+ };
+ function predict(m,d,r,target){
+   const a=slack(m,r);
+   let w=1,t=0;
+   if(target>=1-a/2){t=1/(2*(1-target))}
+   else{
+     w=bisect(v=>theta(m,a,v)-v*deriv(m,a,v)/2-target);
+     t=w/deriv(m,a,w)
+   }
+   return {a,w,t,first:C(m)*t/d}
+ }
+ function risk(m,d,k){
+    const x=m-1,t=Math.log(m),peak=1/t-1/x;
+    const H=q=>Math.log1p(q*x)-q*t, max=H(peak);
+    if(!(d>0&&d<=max+1e-14))throw new Error("gap outside attainable range");
+    const low=bisect(q=>H(q)-d,0,peak),high=bisect(q=>d-H(q),peak,1);
+    function proportion(q){
+      // direct nonnegative sum of H(j/k); no subtraction of the input gap
+      let a=1,val=0;
+      for(let j=0;j<=k;j++){
+        const pr=a*Math.pow(q,j)*Math.pow(1-q,k-j);
+        val+=pr*H(j/k);a*=(k-j)/(j+1)
+      }
+      return val/d
+    }
+    return {low,high,lo:proportion(low),hi:proportion(high),
+        free:(k*Math.log1p(x/k)-t)/f(x)}
+ }
+ function weather(keep,w){
+    const a=[.75,1.25],b=keep?[.99,.99]:[1.25,.75];
+    const sun=w*a[0]+(1-w)*b[0],rain=w*a[1]+(1-w)*b[1];
+    const gain=.5*(Math.log(sun/.99)+Math.log(rain/.99));
+    return {sun,rain,gain,share:gain/(-Math.log(.99))}
+ }
+ return {f,C,h,slack,theta,deriv,phase,predict,risk,weather}
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Formulas;
+
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id), S=(id,v)=>$(id).textContent=String(v),v=id=>Number($(id).value), n=(x,j=1)=>x.toLocaleString('zh-CN',{minimumFractionDigits:j,maximumFractionDigits:j}), pct=x=>n(100*x,2)+'%';
+const B=Formulas, ink='#193646',sub='#516874',sea='#006c60',rust='#a8461c',blue='#155879',grid='#d2dddd';
+const line=(x1,y1,x2,y2,c=grid,dash='',weight=1)=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${c}" stroke-width="${weight}" stroke-dasharray="${dash}"/>`;
+const txt=(x,y,t,c=sub,a='start',size=13,bold=false)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${a}" font-weight="${bold?700:400}">${t}</text>`;
+const point=(x,y,c,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="white" stroke-width="1.6"/>`;
+const put=(id,w,h,shapes,label)=>{const s=$(id);s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=shapes.join('');s.setAttribute('aria-label',label)};
+const wide=id=>Math.max(248,Math.min(760,Math.round($(id).getBoundingClientRect().width)));
+const cases=[
+ [0,78,49.7930,50.0075],[1,91,49.8106,50.0498],[3,100,49.9924,50.2244],[5,105,49.9677,50.2006],
+ [10,112,49.7742,50.0173],[20,120,49.9706,50.2370],[40,125,49.9423,50.2528],[75,126,49.9968,50.2460]
+];
+let idx=2,keep=true;
+function proof(){
+ const [err,k,l,h]=cases[idx],W=wide('proof'),sz=W<390?12:14;
+ const g=[],x=r=>9+(W-18)*(r-49.65)/.7;
+ const ref=x(50);
+ g.push(line(ref,25,ref,142,sub,'3 4',1.4),txt(ref,16,'50% 门槛',ink,'middle',sz,true));
+ for(const [right,r,level,c,label] of [[false,l,61,rust,`${k-1} 项的反例上界`],[true,h,117,sea,`${k} 项的统一下界`]]){
+    const start=right?x(r):9,end=right?W-9:x(r);
+    g.push(line(9,level,W-9,level,grid,'',1.5),line(start,level,end,level,c,'',4),point(x(r),level,c,5.7));
+    g.push(txt(6,level-12,label,c,'start',sz,true),txt(W-6,level-12,n(r,4)+'%',c,'end',sz,true));
+ }
+ for(const a of [49.7,50,50.3])g.push(txt(x(a),155,a.toFixed(1)+'%',sub,'middle',12));
+ S('certK',k);
+ const intro=err===0?'完整混合恰好等于真实分布。':(err===75?'剩余误差达到增益的 75% 或更高。':`最佳单项的 KL 误差为 ${(.001*(1+err/100)).toFixed(5)}，最优混合仍剩 ${(.001*err/100).toFixed(5)}。`);
+ S('certText',intro+`要让误差至少降低 0.00050，允许保留 ${k} 项足够，${k-1} 项就有反例。`);
+ put('proof',W,165,g,`${k-1} 项有反例低于 ${n(l,4)}%，${k} 项保证超过 ${n(h,4)}%`);
+ for(const [j,b] of Array.from($('cases').children).entries())b.setAttribute('aria-pressed',String(j===idx));
+}
+for(const [j,u] of cases.entries()){
+ const button=document.createElement('button');button.type='button';button.textContent=u[0]===75?'≥ 75%':u[0]+'%';
+ button.addEventListener('click',()=>{idx=j;proof();$('err').value=u[0];chart()});$('cases').appendChild(button)
+}
+function chart(){
+ const M=v('span'),d=v('gap'),r=v('err')/100,target=v('target')/100;
+ S('spanOut',n(M,1));S('errOut',v('err')+'%');S('targetOut',v('target')+'%');
+ const out=B.predict(M,d,r,target),base=B.predict(M,d,0,target).first,top=B.predict(M,d,100,target).first;
+ const compare=M===2&&d===.001&&target===.5,cur=cases.find(z=>z[0]===100*r||Math.abs(z[0]-r*100)<1e-8||(z[0]===75&&r>.75));
+ S('forecast',n(out.first,2)+' 项');
+ S('anchor',compare&&cur?`严格结果为 ${cur[1]} 项`:'');
+ S('comparison',`无剩余误差时约为 ${n(base,2)} 项，完全不限制误差时约为 ${n(top,2)} 项。`);
+ S('mathLine',`u ≈ ${n(out.a,5)}　普通权重 w ≈ ${n(out.w,5)}　τ ≈ ${n(out.t,5)}　C ≈ ${n(B.C(M),5)}`);
+ const W=wide('line'),H=W<420?222:230,t=18,b=38,margin=16;
+ const hi=Math.max(top,compare?126:0),lo=base;
+ const diff=hi-lo;
+ const gap=Math.max(diff*.12,.005*hi);
+ const ymax=hi+gap, ymin=Math.max(0,lo-gap);
+ const digits=ymax-ymin<5?2:(ymax-ymin<30?1:0);
+ const left=14+String(n(ymax,digits)).length*7.8;
+ const X=u=>left+(W-left-margin)*Math.sqrt(u), Y=u=>t+(H-t-b)*(ymax-u)/(ymax-ymin);
+ const g=[];
+ for(let i=0;i<=4;i++){
+    const k=ymin+(ymax-ymin)*i/4;g.push(line(left,Y(k),W-margin,Y(k)),txt(left-9,Y(k)+4,n(k,digits),sub,'end',12))
+ }
+ for(let i=0;i<=5;i++)g.push(txt(X((i/5)**2),H-18,4*i*i+'%',sub,'middle',12))
+ const path=[];
+ for(let j=0;j<=240;j++){
+   const u=(j/240)**2,z=B.predict(M,d,u,target).first;
+   path.push(`${j?'L':'M'}${X(u).toFixed(3)} ${Y(z).toFixed(3)}`)
+ }
+ g.push(`<path fill="none" stroke="${sea}" stroke-width="2.8" d="${path.join(' ')}"/>`);
+ if(compare)for(const [per,k] of cases)g.push(point(X(per/100),Y(k),rust,4.35))
+ const px=X(r),py=Y(out.first);
+ g.push(line(px,py,px,H-b,blue,'4 4',1.4),point(px,py,blue,6.5));
+ const label=v('err')+'%';
+ const spaceRight=r<.55;
+ const dy=py>H-b-26?-15:24;
+ g.push(txt(px+(spaceRight?10:-10),py+dy,label,blue,spaceRight?'start':'end',13,true))
+ put('line',W,H,g,'横轴为剩余误差比例，纵轴为所需项数渐近首项。当前为 '+n(out.first,2));
+ const critical=100*B.h(M,Math.min(1,2*(1-target)));
+ S('limText','横轴为误差比例，按平方根等距展开。纵轴为所需项数。'+(compare?'橙点是另行证明的整数。':'蓝点标出当前选择。')+(critical>100.00001?'本图只画至 100%，本组参数的渐近首项在约 '+n(critical,1)+'% 后持平。':'本目标下约从 '+n(critical,critical<1?3:1)+'% 起，渐近首项持平。'));
+}
+
+function pool(){
+ const m=v('poolM'),d=v('poolD'),k=v('poolK');
+ const o=B.risk(m,d,k);
+ S('poolN',k+' 份');S('poolValues',pct(o.lo)+' – '+pct(o.hi));
+ const width=wide('poolGraph'),X=u=>width*.047+width*.9*u,g=[];
+ for(const a of [0,.25,.5,.75,1]){g.push(line(X(a),31,X(a),65),txt(X(a),82,(100*a)+'%',sub,'middle',12))}
+ const left=X(o.lo),right=X(o.hi);
+ g.push(line(X(0),48,X(1),48,grid,'',2),line(left,48,right,48,sea,'',6),point(left,48,sea,5.2),point(right,48,sea,5.2));
+ const pos=X(o.free);
+ g.push(line(pos,24,pos,61,rust,'3 3',1.6),txt(pos,17,`仅限跨度　${pct(o.free)}`,rust,o.free>.5?'end':'start',12,true));
+ put('poolGraph',width,89,g,`恢复比例从 ${pct(o.lo)} 至 ${pct(o.hi)}，不固定缺口时下界为 ${pct(o.free)}`);
+ S('poolExplain',`最少和最多分别在高值概率约 ${pct(o.low)} 和 ${pct(o.high)} 的两点分布达到。这里看的是预期对数效用差。共同风险会破坏独立性假设。`);
+}
+function story(){
+ const w=v('mix'), z=B.weather(keep,w),q=keep ? .0198/.1248 : .5;
+ $('keep').setAttribute('aria-pressed',String(keep));$('drop').setAttribute('aria-pressed',String(!keep));
+ S('mixLabel',`甲 ${pct(w)}　${keep?'丙':'乙'} ${pct(1-w)}`);
+ S('outcomes',`晴天终值 ${n(z.sun,4)}，雨天终值 ${n(z.rain,4)}。`);
+ S('share',pct(z.share));$('share').className=z.share<0?'rust':'accent';
+ S('story',(z.share<0?'负数表示比单独持有丙还差。':'')+(keep?`想留下丙，甲的最佳权重约为 ${pct(q)}，最多收回 ${pct(B.weather(true,q).share)}。`:'甲和乙各一半能让两种天气的终值均为 1，拿到全部增益。'));
+}
+for(const id of ['span','gap','err','target'])$(id).addEventListener('input',chart);
+for(const id of ['poolM','poolD','poolK'])$(id).addEventListener('input',pool);
+$('eighty').onclick=()=>{$('target').value='80';chart()};
+$('reset').onclick=()=>{for(const [id,q] of Object.entries({span:2,gap:.001,err:3,target:50}))$(id).value=q;idx=2;proof();chart()};
+$('popt').onclick=()=>{$('mix').value=keep ? .0198/.1248 : .5;story()};
+$('mix').oninput=story;
+$('drop').onclick=()=>{keep=false;$('mix').value=.5;story()};
+$('keep').onclick=()=>{keep=true;$('mix').value=.5;story()};
+function draw(){proof();chart();pool();story()}
+let job=0;
+window.addEventListener('resize',()=>{cancelAnimationFrame(job);job=requestAnimationFrame(draw)});
+draw()
+})();
+
+</script></body></html>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;object-src 'none';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>多一条数据与第三个选项 · 决策与信息研究</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f42;--muted:#4d6473;--line:#d2dfdf;--blue:#235b80;--pale:#ebf3f4;--sea:#006c60;--sea2:#075951;--orange:#a9431c;--sand:#faf2e9;--bg:#f4f7f6;--violet:#555394}
+body{margin:0;font:16px/1.76 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--orange)}p,h1,h2,h3,figure{margin:0}strong{font-weight:680}
+button,input,select{font:inherit;color:inherit;accent-color:var(--sea);font-variant-numeric:tabular-nums}
+button,select,input[type=number]{border:1px solid #bdcecf;border-radius:7px;background:white;min-height:40px;padding:5px 13px}
+button,select,summary{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--sea);background:#f4fbf9}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #b85b2d;outline-offset:3px}input[type=range]{display:block;margin:5px 0 0;width:100%;height:26px;cursor:pointer}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--sea2);border-color:var(--sea2);color:white;font-weight:bold}
+button.active,button.active:hover{background:var(--pale);border-color:var(--sea);color:var(--sea2);font-weight:bold}
+[hidden]{display:none!important}.shell{width:min(1160px,92%);margin:0 auto}.header{background:white;border-bottom:1px solid var(--line)}
+.bar,.row,.between,.tools,.pager,.leg,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,.between{justify-content:space-between}.bar{padding:17px 0 14px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:720;letter-spacing:.05em;color:var(--ink);text-decoration:none}.logo svg{width:34px;height:29px}.small,.links,figcaption,.foot{font-size:14px;color:var(--muted)}
+.tools,.leg,.links{font-size:14px}.tools{gap:7px}.tools button,.tools select{min-height:35px;padding:4px 11px}
+#tabs{display:flex;gap:35px}#tabs button{padding:11px 0 13px;border:0;border-radius:0;background:none;color:var(--muted);font-weight:630;position:relative;letter-spacing:.01em}
+#tabs button[aria-selected=true]{color:var(--sea)}#tabs button[aria-selected=true]:after{position:absolute;content:'';left:0;right:0;bottom:-1px;border-bottom:3px solid var(--sea)}
+#tabs small{font-size:12px;margin-right:8px;opacity:.8}.titlebox{padding:28px 0 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}.titlebox>div{max-width:888px}
+h1{font-size:clamp(26px,3.05vw,36px);line-height:1.39;letter-spacing:-.03em;margin:0 0 8px;font-weight:730}h2{font-size:21px;line-height:1.52;letter-spacing:-.022em}h3{font-size:16px;line-height:1.65}
+.titlebox p{color:var(--muted)}.titlebox>a{white-space:nowrap;font-size:14px;flex-shrink:0}
+.mainGrid{display:grid;grid-template-columns:minmax(275px,.86fr) minmax(0,2fr);gap:19px;align-items:stretch}
+.card{background:white;padding:24px 27px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.stack{display:grid;gap:19px}.section{margin-top:19px}.controls label,.label{display:block;font-size:14px;font-weight:700}
+.controls{display:flex;flex-direction:column;gap:15px}.controls h2{font-size:18px}.control{border-top:1px solid var(--line);padding-top:13px}.control p{font-size:13px;color:var(--muted);line-height:1.68;margin-top:4px}
+.controls select{width:100%;margin:6px 0 0}.bound{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:8px}.chips button{font-size:14px;padding:5px 11px;min-height:36px;flex:1 0 auto}
+output{font-size:16px;font-weight:700;color:var(--sea)}.pager{gap:6px;margin:7px 0 3px}.pager button{font-size:16px;min-width:43px;padding:3px 10px}.pager input{width:95px;flex:1;text-align:center;padding:3px 6px}
+.data{display:grid;grid-template-columns:1.05fr 1.05fr .97fr;gap:14px;margin-bottom:21px}
+.data>div{min-width:0;padding-left:17px;border-left:1px solid var(--line)}.data>div:first-child{border:0;padding-left:0}
+.data span,.big span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.data b,.big b{display:block;font:680 clamp(22px,2.35vw,30px)/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:-.027em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+.data b.up,.up{color:var(--orange)}.data b.down,.down{color:var(--blue)}.data b.good,.good{color:var(--sea)}
+.big b{font-size:32px}.big b small{font:600 15px "Microsoft YaHei",sans-serif;letter-spacing:0;color:var(--muted);margin-left:5px}
+.chartTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0}.chart>svg{width:100%;height:auto;display:block;overflow:visible}.chart svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;fill:var(--muted);font-size:12px}
+.chart text.strong{font-weight:bold;fill:var(--ink)}.chart svg .click{cursor:pointer}.chart .click:hover{opacity:.13}
+.leg{gap:13px;font-size:13px;color:var(--muted)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:baseline;margin-right:5px}
+.call{background:#eaf4f1;color:#18564f;padding:13px 17px;border-radius:8px;font-size:15px;margin-top:14px}.call.warm{background:var(--sand);color:#8d3f1d}.call.flat{background:var(--pale);color:var(--ink)}
+.links{gap:12px 25px;margin-top:17px}.call a{color:inherit}.line{height:1px;background:var(--line);margin:16px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}.split>.pane+ .pane{padding-left:25px;border-left:1px solid var(--line)}.pane{min-width:0}.pane p{margin:8px 0}.pane input[type=number]{width:134px;max-width:100%}
+.control .row label{display:inline}.section h2{margin-bottom:9px}.history{min-height:39px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0}
+.history span{line-height:32px;min-width:32px;text-align:center;color:white;background:var(--blue);border-radius:5px;font-weight:bold;font-size:14px}.history span:nth-of-type(n+1)[data-tag=B]{background:var(--sea)}.history span[data-tag=C]{background:var(--violet)}
+.details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.details summary{font-size:15px;font-weight:650;color:var(--sea)}.details p{margin:10px 0;color:var(--muted);font-size:14px}
+.list{display:grid;gap:12px;margin:16px 0}.rate{display:grid;grid-template-columns:104px 1fr minmax(66px,auto);align-items:center;gap:12px;font-size:14px;font-weight:570}
+.rate .meter{height:18px;background:#edf2f4;border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.rate b{font-family:"Segoe UI",sans-serif;text-align:right;font-size:16px;white-space:nowrap}.rate.sel{color:var(--sea)}
+.tableWrap{max-width:100%;overflow:auto;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 7px 9px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:570;background:var(--bg)}
+td:first-child,th:first-child{text-align:left}tr.selected td{background:#eaf4f1;font-weight:bold;color:var(--sea2)}td button{min-height:31px;padding:2px 10px}td strong{font-size:15px}caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:5px}
+.flex1{flex:1}.foot{margin-top:30px;border-top:1px solid var(--line);padding:22px 0 30px}.foot p{max-width:810px}#reset{border:0;background:none;color:var(--sea);font-weight:600;min-height:29px;padding:2px 0}
+.eyebrow{font-size:13px;color:var(--sea);font-weight:700}.mono{font-variant-numeric:tabular-nums;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.subbox{padding:14px 17px;background:var(--bg);border-radius:9px}.subbox .big b{font-size:25px}.label+input[type=number]{width:100%}
+@media(max-width:930px){.mainGrid{grid-template-columns:minmax(235px,.91fr) minmax(0,1.9fr);gap:13px}.card{padding:19px}.rate{grid-template-columns:84px 1fr auto;gap:8px}#tabs{gap:20px}.data{gap:9px}.data>div{padding-left:8px}.data b{font-size:21px}.titlebox{display:block}.titlebox>a{display:inline-block;margin-top:8px}.split{gap:16px}.split>.pane+.pane{padding-left:17px}}
+@media(max-width:730px){.shell{width:min(93%,580px)}.mainGrid,.split{grid-template-columns:1fr}.mainGrid{gap:12px}.split>.pane+.pane{border:0;border-top:1px solid var(--line);padding:16px 0 0}.bar{padding:12px 0 9px}.logo{font-size:14px;gap:6px}.logo svg{width:28px}.titlebox{padding:18px 0 12px}.titlebox p{font-size:14px}.titlebox>a{margin-top:2px}.card{padding:16px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}.controls>.between,.controls>.small,.controls>.wide,.controls>.call{grid-column:1/-1}.control{padding-top:9px}.chips button{padding:4px 7px;font-size:13px}.pager button{min-width:35px;padding:4px 7px}.pager input{min-width:43px}.controls h2{font-size:16px}.controls .small{font-size:13px}.data{grid-template-columns:1fr 1fr;gap:12px}.data>div:last-child{grid-column:1/-1;padding-left:0;display:flex;align-items:center;gap:12px;border:none}.data>div:last-child span{margin:0}.data b{font-size:23px}.section{margin-top:13px}.rate{font-size:13px;grid-template-columns:minmax(65px,auto) 1fr auto}.rate b{font-size:14px}#tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#tabs button{font-size:14px;text-align:left;padding:7px 0 9px}#tabs small{margin-right:5px}#tabs button[aria-selected=true]:after{bottom:2px}.controls .chips{margin-top:4px;gap:5px}h2{font-size:19px}.small,figcaption{font-size:13px}table{font-size:13px}}
+@media(max-width:405px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.data b{font-size:19px}#tabs button{font-size:13px}.card{padding:14px}.pager{gap:4px}.pager button{min-width:31px}.bar{gap:4px}.header .small{font-size:12px}.inputs label{font-size:12px}.tools button{padding:3px 8px}.chips button{font-weight:600}input,select{max-width:100%}}
+@media(max-width:940px){#trade .tableWrap td,#trade .tableWrap th{padding:7px 5px}#crossings td:nth-child(2){white-space:normal;font-size:13px}#crossings td span{white-space:nowrap;display:inline-block}#trade .tableWrap td:first-child{white-space:normal}}@media(max-width:365px){#crossings td span{font-size:12px}#trade .tableWrap td{padding-left:3px;padding-right:3px}#trade .tableWrap th{font-size:12px}}@media print{.shell{width:100%}body{background:white}.card{break-inside:avoid}button,input,select,.tools,.links,#tabs{display:none!important}.mainGrid{display:block}.chart{max-width:670px}.card+.card{margin-top:12px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="shell">
+<div class="bar">
+<a class="logo" href="从这里开始.html"><svg aria-hidden="true" viewBox="0 0 34 29"><path stroke="#225d80" stroke-width="3.5" fill="none" d="M1 12h32"/><path fill="#206288" d="M3 14h5v8H3zm8 0h5v13h-5zM27 14h5v7h-5z"/><path fill="#b74a21" d="M19 1h5v10h-5z"/></svg>决策与信息研究</a>
+<div class="row small"><a href="从这里开始.html">阅读指南</a><button id="reset" type="button">重置本页</button></div>
+</div>
+<nav id="tabs" aria-label="四个实验" role="tablist">
+<button role="tab" id="t-cycle" aria-controls="cycle" aria-selected="true"><small>01</small>第三个选项</button>
+<button role="tab" id="t-trade" aria-controls="trade" aria-selected="false" tabindex="-1"><small>02</small>用数据换名额</button>
+<button role="tab" id="t-ceil" aria-controls="ceil" aria-selected="false" tabindex="-1"><small>03</small>达到风险上限</button>
+<button role="tab" id="t-fin" aria-controls="fin" aria-selected="false" tabindex="-1"><small>04</small>两笔风险预算</button>
+</nav>
+</div>
+</header>
+<main class="shell">
+<noscript>本地交互实验需要浏览器启用 JavaScript。也可直接阅读同目录的四篇工作稿。</noscript>
+<section id="cycle" role="tabpanel" aria-labelledby="t-cycle">
+<div class="titlebox"><div><h1>多一条数据，第三个选项更值钱吗？</h1>
+<p>三种模型中只有一个为真。用已有记录预测下一次结果。比较能混合三个模型与最多用两个时，最优的最坏损失相差多少。</p></div>
+<a href="数据越多选择权一定越不值钱吗.pdf#page=3">读图与证明 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls">
+<div class="between"><h2>改变实验条件</h2><span class="eyebrow">三种结果</span></div>
+<div class="control"><label for="n">第几次记录</label>
+<div class="pager"><button id="prev" aria-label="上一次">−</button><input type="number" id="n" min="1" max="390" value="3"><button id="next" aria-label="下一次">＋</button></div>
+<div id="jump" class="chips"><button data-n="2">2</button><button data-n="3">3</button><button data-n="6">6</button><button data-n="18">18</button></div>
+</div>
+<div class="control"><label id="m-label">主结果与其他结果的概率比</label>
+<div id="m" role="group" aria-labelledby="m-label" class="chips"><button data-m="2">2</button><button data-m="4">4</button><button data-m="10">10</button><button data-m="100">100</button></div>
+<p id="model-desc"></p></div>
+<div class="control wide">
+<div class="between"><label for="eps">每次独立留空的概率</label><output id="eps-out" for="eps"></output></div>
+<input type="range" id="eps" min="0" max="120" step="1" value="0">
+<div class="bound"><span>0%</span><span>6%</span><span>12%</span></div>
+<div id="eps-picks" class="chips"><button data-e="0">完整</button><button data-e="1">0.1%</button><button data-e="10">1%</button><button data-e="50">5%</button></div>
+<p id="eps-note"></p>
+</div>
+<div class="subbox wide"><div class="big"><span id="last-label">最后一次严格回升</span><b id="last"></b></div>
+<div class="tools"><button id="last-jump" hidden>跳到那一次</button><button id="last-next" hidden>再看三次之后</button></div></div>
+</aside>
+<article class="card">
+<div class="data" aria-live="polite"><div><span id="from-n"></span><b id="from-v"></b></div><div><span id="to-n"></span><b id="to-v"></b></div><div><span>这一次的相对变化</span><b id="diff"></b></div></div>
+<div class="chartTop"><h3 id="mode-name">每增加一次记录，价值变了多少</h3>
+<div class="tools" id="mode"><button data-mode="ratio">变化率</button><button data-mode="value">价值</button></div></div>
+<div id="cycle-plot" class="chart"></div>
+<div class="between"><div class="leg"><span><i style="background:var(--orange)"></i>回升</span><span><i style="background:var(--blue)"></i>下降</span></div>
+<span class="small" id="c-axis">横轴为尝试次数，点图可切换</span></div>
+<div id="cycle-reason" class="call"></div>
+<div class="links"><a href="数据越多选择权一定越不值钱吗.pdf#page=5">第 3 次为什么会回升</a><a href="数据越多选择权一定越不值钱吗.pdf#page=9">完整记录的所有回升时点</a><a href="数据越多选择权一定越不值钱吗.pdf#page=16">留空的影响</a></div>
+</article>
+</div>
+<article class="card section">
+<h2>自己试一段观测记录</h2>
+<div class="split">
+<div class="pane">
+<p class="small">在结果 A、B、C 中任选，改变这段历史。三种模型事前等可能。这里单独看已经收到的有效记录，最多 12 条。</p>
+<div class="tools" id="add-history"><button data-add="A">＋ A</button><button data-add="B">＋ B</button><button data-add="C">＋ C</button><button id="undo">撤回</button><button id="clear">清空</button></div>
+<div id="history" class="history" aria-label="手动选择的记录"></div>
+<div class="tools" id="samples"><button data-s="ABC">三种各一次</button><button data-s="ABA">有结果重复</button><button data-s="AAA">全都相同</button></div>
+</div>
+<div class="pane">
+<h3>这段历史下，各模型为真的概率</h3><div id="posterior" class="list"></div><p class="small" id="history-info"></p>
+</div>
+</div>
+<details class="details"><summary>价值怎么定义，为什么回升不代表数据有害</summary>
+<p>这里的价值是两个最优最坏风险之差 V = J₂ − J₃，损失用预测下一次完整结果的对数损失度量，取自然对数。两种规则都能忽略新增信息，因此各自的最优风险不会增加。两者下降幅度可以不同，差值也就可能上升。</p>
+<p>上图在看到记录之前取平均。下方的手动实验只看给定历史的条件损失。独立留空只影响既往记录，预测目标完整。空记录率为正的最后一次回升取自论文的严格区间检验。动态图用双精度枚举计数与二项分布，极小值使用科学计数。</p></details>
+</article>
+</section>
+<section id="trade" role="tabpanel" aria-labelledby="t-trade" hidden>
+<div class="titlebox"><div><h1>多留一个名额，相当于多看多少条记录？</h1><p>每次从 21 个标签中划去 4 个。有一个特殊标签比其他标签更容易留下。用记录预测下一次会划掉哪些标签。</p></div>
+<a href="多留一个选项值多少数据.pdf#page=22">读模型与证明 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls">
+<div class="between"><h2>同一张表上的追赶</h2></div>
+<div class="control wide"><label for="truth">特殊标签真实保留概率 p</label><select id="truth"><option value="full">17/19 ≈ 89.47%　真模型在表内</option><option value="soft">86.285%　真分布偏离单列</option></select><p>候选模型都将这一概率设为 17/19，区别在于哪个标签特殊。</p></div>
+<div class="subbox wide"><div class="big"><span>只用一个模型需要额外观测</span><b id="extra"></b></div><p id="tr-meaning" class="small"></p></div>
+<div class="control wide"><h3>追赶目标固定</h3><p>允许用两个模型的人只看 4 条。另一方只能用一个模型，可以再给数据。损失越低越好。</p></div>
+</aside>
+<article class="card">
+<h2>差一条能不能达到同样的风险</h2>
+<div id="cost-rows" class="list"></div>
+<div class="tableWrap"><table><caption>各方案的最优最坏风险，方括号内为严格包围区间</caption>
+<thead><tr><th>方案</th><th>损失范围</th><th>比较</th></tr></thead><tbody id="crossings"></tbody></table></div>
+<div id="tr-verdict" class="call"></div>
+<div class="links"><a href="多留一个选项值多少数据.pdf#page=29">整数门槛</a><a href="多留一个选项值多少数据.pdf#page=39">无法替代的边界</a><a href="多留一个选项值多少数据.pdf#page=40">长期为何需要 17 条</a></div>
+</article></div>
+<article class="card section">
+<div class="between"><h2>在同一个例子里，改用更多模型</h2><span class="small">下图沿用上方选择的真实概率</span></div>
+<div class="split">
+<div class="pane"><label class="label" for="tr-n">已看记录数</label><select id="tr-n"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
+<div class="between"><label class="label" for="tr-k">最多可用模型数</label><output id="tk-out" for="tr-k"></output></div><input type="range" min="1" max="21" value="2" id="tr-k"><div class="bound"><span>1</span><span>11</span><span>21</span></div>
+<div id="tr-risk" class="list"></div><p class="small" id="tr-ratio"></p></div>
+<div class="pane"><h3>总损失怎样随名额数下降</h3><div class="chart" id="tr-plot"></div>
+<p class="small" id="tr-plot-desc"></p></div>
+</div>
+<details class="details"><summary>把 p 连续调低，什么时候再多的数据也追不上</summary>
+<div class="between"><label for="free-p">调整特殊标签保留概率</label><output id="free-out" for="free-p"></output></div>
+<input id="free-p" type="range" min="80953" max="89473" value="83722" step="1"><div class="bound"><span>80.953%</span><span>89.473%</span></div>
+<div id="free-result" class="call"></div>
+<p>这一比较单独改变真实概率。临界 p 约为 0.83721164。若一个模型即使知道真相也追不上目标，追加有限数据就无济于事。临界处的极限恰好相等，但任何有限记录仍有犯错可能。滑块只判断能否追平，精确条数仅对上方两个案例求出。</p>
+</details>
+</article>
+</section>
+<section id="ceil" role="tabpanel" aria-labelledby="t-ceil" hidden>
+<div class="titlebox"><div><h1>达到同一条风险上限，最少要看多少次？</h1><p>状态未知，三种状态下观测成功率分别为 55%、50% 和 90%。改变可以采取的行动，比较把各状态下的期望损失同时压到 1 + d 所需的次数。</p></div><a href="同一条风险上限学习能有多快.pdf#page=3">读图与证明 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls">
+<div class="between"><h2>改变目标和行动</h2></div>
+<div class="control wide"><label for="tol">允许高于 1 的差额 d</label>
+<select id="tol"><option value="1">0.1</option><option value="2">0.01</option><option value="3">0.001</option><option value="4">0.0001</option><option value="6" selected>0.000001</option><option value="9">0.000000001</option><option value="12">0.000000000001</option></select>
+<p id="limit-label"></p></div>
+<div class="control wide"><span class="label">状态 0 的损失曲线</span><div id="power" role="group" aria-label="状态 0 的损失曲线" class="chips"><button data-r="2">1 + x²</button><button data-r="4">1 + x⁴</button></div><p>行动 A 的强度 x 介于 0 和 1 之间。相同强度下，四次方增加的成本更低或相等。</p></div>
+<div class="control wide"><label for="levels">可以选的强度</label><select id="levels"><option value="1">只有 0 和 1</option><option value="4">每隔 1/4 一档</option><option value="16">每隔 1/16 一档</option><option value="0" selected>任意连续强度</option></select><p>允许在行动和强度之间随机选择。给端点增加抽签机会仍有别于直接使用中等强度。</p></div>
+</aside>
+<article class="card">
+<div class="data" aria-live="polite"><div><span>只允许端点</span><b id="ce-baseline"></b></div><div><span>所选条件下最少次数</span><b class="good" id="ce-n"></b></div><div><span>少看多少次</span><b id="ce-saved"></b></div></div>
+<h3>达到目标所需的最少次数</h3><div id="ce-bars" class="list"></div>
+<div id="ce-verdict" class="call"></div>
+<div class="links"><a href="同一条风险上限学习能有多快.pdf#page=7">三种状态</a><a href="同一条风险上限学习能有多快.pdf#page=36">有限样本的最优规则</a><a href="同一条风险上限学习能有多快.pdf#page=38">49 组精确结果</a></div>
+</article></div>
+<article class="card section">
+<div class="split">
+<div class="pane">
+<h2>共同上限怎样改变决策</h2><div class="tableWrap"><table>
+<caption>每种状态的损失，三列分别对应三个观测成功率</caption>
+<thead><tr><th>行动</th><th>状态 0</th><th>状态 1</th><th>状态 2</th></tr></thead>
+<tbody><tr><td>A(x)</td><td id="ce-cost"></td><td>1 − x</td><td>2</td></tr><tr><td>B</td><td>1</td><td>2</td><td>1</td></tr></tbody></table></div>
+<p class="small">在状态 1，可以把损失压到 1 以下。这样偶尔误选行动 B 后，平均损失仍可能达标。状态 0 的代价决定这种做法有多贵。</p>
+</div>
+<div class="pane"><h2>为什么再少一次就不行</h2><p id="ce-how"></p><div id="ce-margin" class="small"></div><p class="small">这里的余量是论文式 (26) 的最优目标减去 1 − d。正数表示可达标，负数表示即使最优规则也不能达标。余量和风险差额是不同的数。</p></div>
+</div>
+<details class="details"><summary>查看当前目标下的完整对照表</summary><div class="tableWrap"><table><thead><tr><th>状态 0</th><th>端点</th><th>1/4</th><th>1/16</th><th>连续</th></tr></thead><tbody id="ce-table"></tbody></table></div>
+<p>只用端点时，两条损失曲线在可用强度上完全相同。每个目标计算 7 种不同情况，7 个目标共 49 组。改变选择后，高亮所在行。</p></details>
+</article></section>
+<section id="fin" role="tabpanel" aria-labelledby="t-fin" hidden>
+<div class="titlebox"><div><h1>学不准与选得少，两笔损失能相加吗？</h1>
+<p>在同一结果上，各候选模型给出的最大概率不超过最小概率的 M 倍。限制最后只能交付一个模型，检查两笔单独的风险预算对总损失究竟保证了什么。</p></div><a href="学不准与选得少两笔损失能相加吗.pdf#page=3">读图与证明 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls">
+<div class="between"><h2>给定两笔风险预算</h2></div>
+<div class="control wide"><span class="label">概率比上限 M</span>
+<div id="fm" class="chips" role="group" aria-label="概率比上限"><button data-fm="1.5">1.5</button><button data-fm="2">2</button><button data-fm="4">4</button><button data-fm="10">10</button></div></div>
+<div class="control wide"><div class="between"><label for="ell">可任意组合时的预算 ℓ</label><output for="ell" id="ell-out"></output></div><input type="range" id="ell" min="0" max="800" step="1" value="100"><div class="bound"><span>0</span><span>0.08</span></div></div>
+<div class="control wide"><div class="between"><label for="known">已知真相时的预算 z</label><output for="known" id="z-out"></output></div><input type="range" id="known" min="0" max="800" step="1" value="50"><div class="bound"><span>0</span><span>0.08</span></div></div>
+<div class="tools wide" id="finite-presets"><button data-id="0">131 列例子</button><button data-id="1">只改第二笔</button><button data-id="2">零偏差</button></div>
+</aside>
+<article class="card">
+<div class="data" aria-live="polite"><div><span>直接相加 ℓ + z</span><b id="naive"></b></div><div><span>最坏总损失的上确界</span><b id="phi"></b></div><div><span>上确界 ÷ 两笔之和</span><b id="phi-factor"></b></div></div>
+<div id="fin-bars" class="list"></div>
+<div id="fin-verdict" class="call"></div>
+<p id="fin-tip" class="small"></p>
+<div class="links"><a href="学不准与选得少两笔损失能相加吗.pdf#page=42">单项精确公式</a><a href="学不准与选得少两笔损失能相加吗.pdf#page=90">131 列反例</a><a href="学不准与选得少两笔损失能相加吗.pdf#page=92">两组严格数值界</a></div>
+</article>
+</div>
+<article class="card section">
+<h2>允许的名额越来越多，会怎样？</h2>
+<p class="small">这部分单独固定 M = 2、已知真相时零损失。让预算 ℓ 趋近于零，名额 k 随之变化。横轴 λ 是 kℓ 的极限，纵轴是最坏总风险与学习预算之比的极限。</p>
+<div class="split section">
+<div class="pane"><div class="between"><label class="label" for="lambda">选择 λ</label><output for="lambda" id="lambda-out"></output></div>
+<input type="range" id="lambda" min="300" max="1000" step="1" value="500">
+<div class="bound"><span>0.0300</span><span>0.1000</span></div>
+<div class="tools" id="lambda-cases"><button data-x="0.035">0.035</button><button data-x="0.05">0.05</button><button data-x="0.06">0.06</button><button data-x="25/402">25/402</button><button data-x="0.1">0.10</button></div>
+<div id="phase-info" class="call"></div><p id="phase-note" class="small"></p></div>
+<div class="pane"><div class="between"><h3>最坏总风险的倍数</h3><div class="tools" id="phase-view"><button data-zoom="0">全图</button><button data-zoom="1">放大橙色区间</button></div></div><div id="phase-plot" class="chart"></div>
+<div class="leg"><span><i style="background:var(--sea)"></i>精确公式或已核验的点</span><span><i style="background:var(--orange)"></i>已证明的范围</span></div><p id="phase-desc" class="small"></p>
+</div></div>
+<div class="links"><a href="学不准与选得少两笔损失能相加吗.pdf#page=9">两道门槛</a><a href="学不准与选得少两笔损失能相加吗.pdf#page=67">为什么是 19、20 项</a><a href="学不准与选得少两笔损失能相加吗.pdf#page=94">未解区间的放大图</a></div>
+</article></section>
+<footer class="foot between"><p>所有例子都是给定概率模型下的计算。交互读数作了舍入，精确界和适用条件见各篇正文。页面离线运行，不发送或保存输入。</p><a href="从这里开始.html">回到研究目录</a></footer>
+</main>
+<script>
+/* All the functions here are deterministic and consume local inputs only. */
+const StudyMath=(()=>{
+  'use strict';
+  const log=Math.log, exp=Math.exp;
+  const partial=[0];
+  for(let j=1;j<=480;j++)partial[j]=partial[j-1]+log(j);
+  function d(x,y){
+    if(x===0)return y;
+    const t=(x-y)/y;
+    if(Math.abs(t)>.025)return x*log(x/y)-(x-y);
+    let b=0;
+    for(let j=16;j>=2;j--)b=1/(j*(j-1))-t*b;
+    return y*t*t*b;
+  }
+  const binary=(p,q)=>d(p,q)+d(1-p,1-q);
+  // E KL for an effect on a single posterior coordinate. Relative changes
+  // can be much smaller than the spacing of floating point numbers near 1.
+  function f(x){
+    if(Math.abs(x)>.02)return (1+x)*Math.log1p(x)-x;
+    let b=0;
+    for(let j=14;j>=2;j--)b=1/(j*(j-1))-x*b;
+    return x*x*b;
+  }
+  function miss(M,u){
+    const b=1/(M+2),x=(M-1)*u;
+    return b*f(x)+(1-b)*f(-x/(M+1));
+  }
+  function posterior(M,c){
+    const top=Math.max(...c);
+    const r=c.map(k=>M**(k-top)),y=r.reduce((a,b)=>a+b);
+    const p=r.map(t=>t/y),cost=miss(M,Math.min(...p));
+    return {p,cost};
+  }
+  const cache=new Map();
+  function pure(M,n){
+    if(!Number.isInteger(n)||n<0||n>480||M<2||M>100)throw Error('range');
+    if(!cache.has(M))cache.set(M,[]);
+    const memo=cache.get(M);
+    if(memo[n]!==undefined)return memo[n];
+    let tot=0,bal=0,cut=partial[n]-n*log(M+2)-log(3),logm=log(M);
+    for(let i=0;3*i<=n;i++){
+      for(let j=i;j*2<=n-i;j++){
+        const k=n-i-j,N=i===k?1:(i===j||j===k?3:6);
+        const v=exp((i-k)*logm),u=exp((j-k)*logm);
+        const p=v+u+1;
+        const prob=N*p*exp(cut-partial[i]-partial[j]-partial[k]+k*logm);
+        const term=prob*miss(M,v/p);
+        if(i===k)bal+=term;
+        tot+=term;
+      }
+    }
+    memo[n]={v:tot,bal};return memo[n];
+  }
+  // Visible nulls are independent of the state. The next target is intact.
+  function curve(M,n,eps=0){
+    if(eps===0)return pure(M,n);
+    if(eps===1)return pure(M,0);
+    if(!(eps>0&&eps<1))throw Error('eps');
+    let v=0,bal=0;
+    for(let j=0;j<=n;j++){
+      const p=exp(partial[n]-partial[j]-partial[n-j]+j*log(eps)+(n-j)*Math.log1p(-eps));
+      if(!p)continue;
+      const t=pure(M,n-j);
+      v+=p*t.v;bal+=p*t.bal;
+    }
+    return {v,bal};
+  }
+  function sequence(M,start,end,eps=0){
+    let prev=curve(M,start-1,eps).v;const a=[];
+    for(let t=start;t<=end;t++){
+      const {v,bal}=curve(M,t,eps);
+      a.push({t,prev,v,bal,change:v/prev-1});
+      prev=v;
+    }
+    return a;
+  }
+  function last(thresholds,eps){
+    if(eps===0)return Infinity;
+    let t=0;
+    for(const [n,lo,hi] of thresholds){
+      if(eps<+lo)t=n;
+      else if(eps>=+hi)return t;
+      else throw Error('threshold precision');
+    }
+    throw Error('beyond certified table');
+  }
+  function gap(p,L0,psi){
+    const w=17/21;
+    return p*log(2)-L0-psi*(p-w)*((p/w)**4-1);
+  }
+  function bisect(a,b,fun){
+    for(let i=0;i<62;i++){
+      const c=(a+b)/2;
+      if(c===a||c===b)break;
+      if(fun(c)<0)a=c; else b=c;
+    }
+    return (a+b)/2;
+  }
+  function envelope(M,ell,z){
+    if(!(M>=1.5&&M<=10&&ell>=0&&z>=0))throw Error('budgets');
+    const wh=1/(1+Math.sqrt(M)),wb=1/log(M)-1/(M-1);
+    const q=w=>M*w/(1+(M-1)*w);
+    const A=w=>binary(q(w),w),B=w=>binary(w,q(w));
+    const cap=A(wh);
+    function result(name,w,p){
+      const a=binary(p,w),b=B(w);
+      return {name,w,p,q:q(w),a,b,k:binary(p,q(w)),v:a+b};
+    }
+    if(ell===0){
+      if(z===0)return {name:'zero',w:1,p:1,q:1,a:0,b:0,k:0,v:0};
+      const w=z>=B(wb)?wb:bisect(wb,1,t=>z-B(t));
+      return result('known',w,w);
+    }
+    if(ell>=cap)return result('cap',wh,q(wh));
+    const wr=bisect(wh,1,w=>ell-A(w));
+    if(ell>=A(wb)||z===0)return result('exact',wr,q(wr));
+    const p=w=>A(w)<=ell?q(w):bisect(w,q(w),r=>binary(r,w)-ell);
+    if(binary(p(wb),q(wb))<=z)return result('slack',wb,p(wb));
+    const w=bisect(wb,wr,w=>z-binary(p(w),q(w)));
+    return result('both',w,p(w));
+  }
+  function coeff(w,quad){
+    let a=0,b=0,au=0,bu=0;
+    for(const [v,c] of quad){
+      let t=1+w*v,h=c*Math.log1p(v)/(t*t),g=c*v/((1+v)*t);
+      a+=h;b+=g;au-=2*v*h/t;bu-=v*g/t;
+    }
+    const G=b-a*bu/au;
+    return {a,b,G,x:a*exp(G)/4};
+  }
+  function phase(x,ref){
+    const W=1/(16*x);
+    if(x<=ref.left)return {kind:'first',lo:ref.c,hi:ref.c,eta:0};
+    if(x>=.0625)return {kind:'last',lo:1+W,hi:1+W,eta:1};
+    if(x<=ref.right){
+      const w=x<=ref.a?1:bisect(2/3,1,w=>x-coeff(w,ref.quad).x);
+      const {a,b,G}=coeff(w,ref.quad);
+      const g=w===1?log(x/ref.left):G;
+      const eta=Math.expm1(g)*4;
+      const v=1+(b-g)/a+W*eta;
+      return {kind:'pair',lo:v,hi:v,eta,q:.5+.5*Math.sqrt(Math.max(0,1-2*eta))};
+    }
+    if(x===25/402)return {kind:'point',lo:ref.anchors[1][1],hi:ref.anchors[1][1]};
+    const j=W<=1.005?0:1;
+    const [u,r,s]=ref.anchors[j],[v,q,h]=ref.anchors[j+1];
+    const lo=r+(W-u)*(q-r)/(v-u);
+    const hi=Math.max(lo,Math.min(r+s*(W-u),q+h*(W-v)));
+    return {kind:'band',lo,hi};
+  }
+  return {d,binary,miss,posterior,pure,curve,sequence,last,gap,envelope,phase};
+})();
+if(typeof module!=='undefined')module.exports=StudyMath;
+
+const DATA={"cut":[[3,"0.093013990167317","0.093013990167318"],[6,"0.052813976562251","0.052813976562252"],[9,"0.037121276674264","0.037121276674265"],[12,"0.028688724595743","0.028688724595744"],[15,"0.023404546911202","0.023404546911203"],[18,"0.019775840813096","0.019775840813097"],[21,"0.017127084545346","0.017127084545347"],[24,"0.015107187438271","0.015107187438272"],[27,"0.013515275145688","0.013515275145689"],[30,"0.012227980542853","0.012227980542854"],[33,"0.011165290076484","0.011165290076485"],[36,"0.010273008795259","0.010273008795260"],[39,"0.009513109033501","0.009513109033502"],[42,"0.008858112084585","0.008858112084586"],[45,"0.008287663013798","0.008287663013799"],[48,"0.007786359989372","0.007786359989373"],[51,"0.007342332473176","0.007342332473177"],[54,"0.006946283017991","0.006946283017992"],[57,"0.006590825269695","0.006590825269696"],[60,"0.006270016508303","0.006270016508304"],[63,"0.005979021101133","0.005979021101134"],[66,"0.005713863976140","0.005713863976141"],[69,"0.005471247205628","0.005471247205629"],[72,"0.005248411612105","0.005248411612106"],[75,"0.005043031002866","0.005043031002867"],[78,"0.004853130393150","0.004853130393151"],[81,"0.004677022098362","0.004677022098363"],[84,"0.004513255297994","0.004513255297995"],[87,"0.004360575869105","0.004360575869106"],[90,"0.004217894128874","0.004217894128875"],[93,"0.004084258726321","0.004084258726322"],[96,"0.003958835357208","0.003958835357209"],[99,"0.003840889293280","0.003840889293281"],[102,"0.003729770951223","0.003729770951224"],[105,"0.003624903901507","0.003624903901508"],[108,"0.003525774848880","0.003525774848881"],[111,"0.003431925216264","0.003431925216265"],[114,"0.003342944040386","0.003342944040387"],[117,"0.003258461946606","0.003258461946607"],[120,"0.003178146016337","0.003178146016338"],[123,"0.003101695396476","0.003101695396477"],[126,"0.003028837528611","0.003028837528612"],[129,"0.002959324898238","0.002959324898239"],[132,"0.002892932222217","0.002892932222218"],[135,"0.002829454007001","0.002829454007002"],[138,"0.002768702421865","0.002768702421866"],[141,"0.002710505440687","0.002710505440688"],[144,"0.002654705213537","0.002654705213538"],[147,"0.002601156635585","0.002601156635586"],[150,"0.002549726085965","0.002549726085966"],[153,"0.002500290313513","0.002500290313514"],[156,"0.002452735449800","0.002452735449801"],[159,"0.002406956132797","0.002406956132798"],[162,"0.002362854726978","0.002362854726979"],[165,"0.002320340627690","0.002320340627691"],[168,"0.002279329639370","0.002279329639371"],[171,"0.002239743418604","0.002239743418605"],[174,"0.002201508974279","0.002201508974280"],[177,"0.002164558218116","0.002164558218117"],[180,"0.002128827559755","0.002128827559756"],[183,"0.002094257541321","0.002094257541322"],[186,"0.002060792507056","0.002060792507057"],[189,"0.002028380304143","0.002028380304144"],[192,"0.001996972011351","0.001996972011352"],[195,"0.001966521692524","0.001966521692525"],[198,"0.001936986172291","0.001936986172292"],[201,"0.001908324831707","0.001908324831708"],[204,"0.001880499421786","0.001880499421787"],[207,"0.001853473893120","0.001853473893121"],[210,"0.001827214239984","0.001827214239985"],[213,"0.001801688357528","0.001801688357529"],[216,"0.001776865910768","0.001776865910769"],[219,"0.001752718214276","0.001752718214277"],[222,"0.001729218121545","0.001729218121546"],[225,"0.001706339923146","0.001706339923147"],[228,"0.001684059252868","0.001684059252869"],[231,"0.001662353001115","0.001662353001116"],[234,"0.001641199234926","0.001641199234927"],[237,"0.001620577124022","0.001620577124023"],[240,"0.001600466872364","0.001600466872365"],[243,"0.001580849654747","0.001580849654748"],[246,"0.001561707557999","0.001561707558000"],[249,"0.001543023526408","0.001543023526409"],[252,"0.001524781311020","0.001524781311021"],[255,"0.001506965422489","0.001506965422490"],[258,"0.001489561087201","0.001489561087202"],[261,"0.001472554206401","0.001472554206402"],[264,"0.001455931318093","0.001455931318094"],[267,"0.001439679561489","0.001439679561490"],[270,"0.001423786643815","0.001423786643816"],[273,"0.001408240809292","0.001408240809293"],[276,"0.001393030810131","0.001393030810132"],[279,"0.001378145879383","0.001378145879384"],[282,"0.001363575705515","0.001363575705516"],[285,"0.001349310408584","0.001349310408585"],[288,"0.001335340517884","0.001335340517885"],[291,"0.001321656950979","0.001321656950980"],[294,"0.001308250994002","0.001308250994003"],[297,"0.001295114283149","0.001295114283150"],[300,"0.001282238787272","0.001282238787273"],[303,"0.001269616791503","0.001269616791504"],[306,"0.001257240881834","0.001257240881835"],[309,"0.001245103930597","0.001245103930598"],[312,"0.001233199082763","0.001233199082764"],[315,"0.001221519743040","0.001221519743041"],[318,"0.001210059563675","0.001210059563676"],[321,"0.001198812432956","0.001198812432957"],[324,"0.001187772464338","0.001187772464339"],[327,"0.001176933986168","0.001176933986169"],[330,"0.001166291531964","0.001166291531965"],[333,"0.001155839831229","0.001155839831230"],[336,"0.001145573800735","0.001145573800736"],[339,"0.001135488536285","0.001135488536286"],[342,"0.001125579304900","0.001125579304901"],[345,"0.001115841537405","0.001115841537406"],[348,"0.001106270821410","0.001106270821411"],[351,"0.001096862894640","0.001096862894641"],[354,"0.001087613638603","0.001087613638604"],[357,"0.001078519072578","0.001078519072579"],[360,"0.001069575347903","0.001069575347904"],[363,"0.001060778742545","0.001060778742546"],[366,"0.001052125655928","0.001052125655929"],[369,"0.001043612604026","0.001043612604027"],[372,"0.001035236214681","0.001035236214682"],[375,"0.001026993223150","0.001026993223151"],[378,"0.001018880467860","0.001018880467861"],[381,"0.001010894886366","0.001010894886367"],[384,"0.001003033511496","0.001003033511497"],[387,"0.000995293467674","0.000995293467675"],[390,"0.000987671967412","0.000987671967413"],[393,"0.000980166307963","0.000980166307964"],[396,"0.000972773868126","0.000972773868127"],[399,"0.000965492105192","0.000965492105193"],[402,"0.000958318552028","0.000958318552029"],[405,"0.000951250814291","0.000951250814292"],[408,"0.000944286567761","0.000944286567762"],[411,"0.000937423555793","0.000937423555794"],[414,"0.000930659586881","0.000930659586882"],[417,"0.000923992532321","0.000923992532322"],[420,"0.000917420323981","0.000917420323982"],[423,"0.000910940952158","0.000910940952159"],[426,"0.000904552463532","0.000904552463533"],[429,"0.000898252959199","0.000898252959200"],[432,"0.000892040592793","0.000892040592794"],[435,"0.000885913568680","0.000885913568681"],[438,"0.000879870140226","0.000879870140227"],[441,"0.000873908608140","0.000873908608141"],[444,"0.000868027318875","0.000868027318876"],[447,"0.000862224663105","0.000862224663106"],[450,"0.000856499074255","0.000856499074256"],[453,"0.000850849027089","0.000850849027090"],[456,"0.000845273036355","0.000845273036356"],[459,"0.000839769655487","0.000839769655488"],[462,"0.000834337475349","0.000834337475350"],[465,"0.000828975123035","0.000828975123036"],[468,"0.000823681260712","0.000823681260713"],[471,"0.000818454584505","0.000818454584506"],[474,"0.000813293823429","0.000813293823430"],[477,"0.000808197738355","0.000808197738356"],[480,"0.000803165121024","0.000803165121025"],[483,"0.000798194793084","0.000798194793085"],[486,"0.000793285605176","0.000793285605177"],[489,"0.000788436436045","0.000788436436046"],[492,"0.000783646191689","0.000783646191690"],[495,"0.000778913804533","0.000778913804534"],[498,"0.000774238232636","0.000774238232637"],[501,"0.000769618458928","0.000769618458929"],[504,"0.000765053490472","0.000765053490473"],[507,"0.000760542357751","0.000760542357752"],[510,"0.000756084113981","0.000756084113982"],[513,"0.000751677834454","0.000751677834455"],[516,"0.000747322615890","0.000747322615891"],[519,"0.000743017575826","0.000743017575827"],[522,"0.000738761852018","0.000738761852019"],[525,"0.000734554601864","0.000734554601865"],[528,"0.000730395001851","0.000730395001852"],[531,"0.000726282247013","0.000726282247014"],[534,"0.000722215550414","0.000722215550415"],[537,"0.000718194142649","0.000718194142650"],[540,"0.000714217271354","0.000714217271355"],[543,"0.000710284200737","0.000710284200738"],[546,"0.000706394211128","0.000706394211129"],[549,"0.000702546598535","0.000702546598536"],[552,"0.000698740674226","0.000698740674227"],[555,"0.000694975764308","0.000694975764309"],[558,"0.000691251209341","0.000691251209342"],[561,"0.000687566363942","0.000687566363943"],[564,"0.000683920596419","0.000683920596420"],[567,"0.000680313288409","0.000680313288410"],[570,"0.000676743834525","0.000676743834526"],[573,"0.000673211642021","0.000673211642022"],[576,"0.000669716130463","0.000669716130464"],[579,"0.000666256731409","0.000666256731410"],[582,"0.000662832888104","0.000662832888105"],[585,"0.000659444055178","0.000659444055179"],[588,"0.000656089698358","0.000656089698359"],[591,"0.000652769294188","0.000652769294189"],[594,"0.000649482329754","0.000649482329755"],[597,"0.000646228302425","0.000646228302426"],[600,"0.000643006719591","0.000643006719592"],[603,"0.000639817098416","0.000639817098417"],[606,"0.000636658965599","0.000636658965600"],[609,"0.000633531857137","0.000633531857138"],[612,"0.000630435318102","0.000630435318103"],[615,"0.000627368902413","0.000627368902414"],[618,"0.000624332172631","0.000624332172632"],[621,"0.000621324699742","0.000621324699743"],[624,"0.000618346062962","0.000618346062963"],[627,"0.000615395849536","0.000615395849537"],[630,"0.000612473654549","0.000612473654550"],[633,"0.000609579080744","0.000609579080745"],[636,"0.000606711738335","0.000606711738336"],[639,"0.000603871244837","0.000603871244838"],[642,"0.000601057224896","0.000601057224897"],[645,"0.000598269310120","0.000598269310121"],[648,"0.000595507138924","0.000595507138925"],[651,"0.000592770356368","0.000592770356369"],[654,"0.000590058614007","0.000590058614008"],[657,"0.000587371569743","0.000587371569744"],[660,"0.000584708887684","0.000584708887685"],[663,"0.000582070237998","0.000582070237999"],[666,"0.000579455296784","0.000579455296785"],[669,"0.000576863745932","0.000576863745933"],[672,"0.000574295272999","0.000574295273000"],[675,"0.000571749571084","0.000571749571085"],[678,"0.000569226338702","0.000569226338703"],[681,"0.000566725279667","0.000566725279668"],[684,"0.000564246102975","0.000564246102976"],[687,"0.000561788522694","0.000561788522695"],[690,"0.000559352257852","0.000559352257853"],[693,"0.000556937032327","0.000556937032328"],[696,"0.000554542574750","0.000554542574751"],[699,"0.000552168618396","0.000552168618397"],[702,"0.000549814901088","0.000549814901089"],[705,"0.000547481165104","0.000547481165105"],[708,"0.000545167157074","0.000545167157075"],[711,"0.000542872627897","0.000542872627898"],[714,"0.000540597332649","0.000540597332650"],[717,"0.000538341030493","0.000538341030494"],[720,"0.000536103484597","0.000536103484598"],[723,"0.000533884462050","0.000533884462051"],[726,"0.000531683733782","0.000531683733783"],[729,"0.000529501074484","0.000529501074485"],[732,"0.000527336262532","0.000527336262533"],[735,"0.000525189079913","0.000525189079914"],[738,"0.000523059312147","0.000523059312148"],[741,"0.000520946748224","0.000520946748225"],[744,"0.000518851180524","0.000518851180525"],[747,"0.000516772404759","0.000516772404760"],[750,"0.000514710219899","0.000514710219900"],[753,"0.000512664428112","0.000512664428113"],[756,"0.000510634834698","0.000510634834699"],[759,"0.000508621248027","0.000508621248028"],[762,"0.000506623479483","0.000506623479484"],[765,"0.000504641343399","0.000504641343400"],[768,"0.000502674657003","0.000502674657004"],[771,"0.000500723240362","0.000500723240363"],[774,"0.000498786916326","0.000498786916327"],[777,"0.000496865510474","0.000496865510475"],[780,"0.000494958851064","0.000494958851065"],[783,"0.000493066768978","0.000493066768979"],[786,"0.000491189097676","0.000491189097677"],[789,"0.000489325673144","0.000489325673145"],[792,"0.000487476333849","0.000487476333850"],[795,"0.000485640920689","0.000485640920690"],[798,"0.000483819276950","0.000483819276951"],[801,"0.000482011248262","0.000482011248263"],[804,"0.000480216682551","0.000480216682552"],[807,"0.000478435430003","0.000478435430004"],[810,"0.000476667343015","0.000476667343016"],[813,"0.000474912276161","0.000474912276162"],[816,"0.000473170086147","0.000473170086148"],[819,"0.000471440631775","0.000471440631776"],[822,"0.000469723773904","0.000469723773905"],[825,"0.000468019375411","0.000468019375412"],[828,"0.000466327301158","0.000466327301159"],[831,"0.000464647417954","0.000464647417955"],[834,"0.000462979594519","0.000462979594520"],[837,"0.000461323701453","0.000461323701454"],[840,"0.000459679611198","0.000459679611199"],[843,"0.000458047198012","0.000458047198013"],[846,"0.000456426337929","0.000456426337930"],[849,"0.000454816908734","0.000454816908735"],[852,"0.000453218789928","0.000453218789929"],[855,"0.000451631862702","0.000451631862703"],[858,"0.000450056009903","0.000450056009904"],[861,"0.000448491116008","0.000448491116009"],[864,"0.000446937067096","0.000446937067097"],[867,"0.000445393750820","0.000445393750821"],[870,"0.000443861056377","0.000443861056378"],[873,"0.000442338874486","0.000442338874487"],[876,"0.000440827097360","0.000440827097361"],[879,"0.000439325618680","0.000439325618681"],[882,"0.000437834333571","0.000437834333572"],[885,"0.000436353138576","0.000436353138577"],[888,"0.000434881931635","0.000434881931636"],[891,"0.000433420612059","0.000433420612060"],[894,"0.000431969080507","0.000431969080508"],[897,"0.000430527238966","0.000430527238967"],[900,"0.000429094990727","0.000429094990728"],[903,"0.000427672240363","0.000427672240364"],[906,"0.000426258893707","0.000426258893708"],[909,"0.000424854857837","0.000424854857838"],[912,"0.000423460041047","0.000423460041048"],[915,"0.000422074352833","0.000422074352834"],[918,"0.000420697703873","0.000420697703874"],[921,"0.000419330006004","0.000419330006005"],[924,"0.000417971172208","0.000417971172209"],[927,"0.000416621116590","0.000416621116591"],[930,"0.000415279754363","0.000415279754364"],[933,"0.000413947001826","0.000413947001827"],[936,"0.000412622776350","0.000412622776351"],[939,"0.000411306996361","0.000411306996362"],[942,"0.000409999581321","0.000409999581322"],[945,"0.000408700451713","0.000408700451714"],[948,"0.000407409529025","0.000407409529026"],[951,"0.000406126735734","0.000406126735735"],[954,"0.000404851995290","0.000404851995291"],[957,"0.000403585232101","0.000403585232102"],[960,"0.000402326371519","0.000402326371520"],[963,"0.000401075339822","0.000401075339823"],[966,"0.000399832064206","0.000399832064207"],[969,"0.000398596472764","0.000398596472765"],[972,"0.000397368494475","0.000397368494476"],[975,"0.000396148059193","0.000396148059194"],[978,"0.000394935097629","0.000394935097630"],[981,"0.000393729541341","0.000393729541342"],[984,"0.000392531322720","0.000392531322721"],[987,"0.000391340374977","0.000391340374978"],[990,"0.000390156632131","0.000390156632132"],[993,"0.000388980028999","0.000388980029000"],[996,"0.000387810501178","0.000387810501179"],[999,"0.000386647985042","0.000386647985043"],[1002,"0.000385492417722","0.000385492417723"],[1005,"0.000384343737100","0.000384343737101"],[1008,"0.000383201881795","0.000383201881796"],[1011,"0.000382066791155","0.000382066791156"],[1014,"0.000380938405244","0.000380938405245"],[1017,"0.000379816664830","0.000379816664831"],[1020,"0.000378701511380","0.000378701511381"],[1023,"0.000377592887044","0.000377592887045"],[1026,"0.000376490734648","0.000376490734649"],[1029,"0.000375394997683","0.000375394997684"],[1032,"0.000374305620298","0.000374305620299"],[1035,"0.000373222547286","0.000373222547287"],[1038,"0.000372145724079","0.000372145724080"],[1041,"0.000371075096736","0.000371075096737"],[1044,"0.000370010611935","0.000370010611936"],[1047,"0.000368952216964","0.000368952216965"],[1050,"0.000367899859713","0.000367899859714"],[1053,"0.000366853488665","0.000366853488666"],[1056,"0.000365813052887","0.000365813052888"],[1059,"0.000364778502021","0.000364778502022"],[1062,"0.000363749786279","0.000363749786280"],[1065,"0.000362726856432","0.000362726856433"],[1068,"0.000361709663803","0.000361709663804"],[1071,"0.000360698160262","0.000360698160263"],[1074,"0.000359692298212","0.000359692298213"],[1077,"0.000358692030587","0.000358692030588"],[1080,"0.000357697310845","0.000357697310846"],[1083,"0.000356708092957","0.000356708092958"],[1086,"0.000355724331401","0.000355724331402"],[1089,"0.000354745981157","0.000354745981158"],[1092,"0.000353772997700","0.000353772997701"],[1095,"0.000352805336990","0.000352805336991"],[1098,"0.000351842955469","0.000351842955470"],[1101,"0.000350885810051","0.000350885810052"],[1104,"0.000349933858122","0.000349933858123"],[1107,"0.000348987057523","0.000348987057524"],[1110,"0.000348045366555","0.000348045366556"],[1113,"0.000347108743966","0.000347108743967"],[1116,"0.000346177148947","0.000346177148948"],[1119,"0.000345250541126","0.000345250541127"],[1122,"0.000344328880562","0.000344328880563"],[1125,"0.000343412127739","0.000343412127740"],[1128,"0.000342500243561","0.000342500243562"],[1131,"0.000341593189347","0.000341593189348"],[1134,"0.000340690926825","0.000340690926826"],[1137,"0.000339793418123","0.000339793418124"],[1140,"0.000338900625771","0.000338900625772"],[1143,"0.000338012512689","0.000338012512690"],[1146,"0.000337129042186","0.000337129042187"],[1149,"0.000336250177955","0.000336250177956"],[1152,"0.000335375884063","0.000335375884064"],[1155,"0.000334506124952","0.000334506124953"],[1158,"0.000333640865432","0.000333640865433"],[1161,"0.000332780070677","0.000332780070678"],[1164,"0.000331923706217","0.000331923706218"],[1167,"0.000331071737937","0.000331071737938"],[1170,"0.000330224132072","0.000330224132073"],[1173,"0.000329380855202","0.000329380855203"],[1176,"0.000328541874246","0.000328541874247"],[1179,"0.000327707156461","0.000327707156462"],[1182,"0.000326876669435","0.000326876669436"],[1185,"0.000326050381084","0.000326050381085"],[1188,"0.000325228259647","0.000325228259648"],[1191,"0.000324410273683","0.000324410273684"],[1194,"0.000323596392067","0.000323596392068"],[1197,"0.000322786583984","0.000322786583985"],[1200,"0.000321980818929","0.000321980818930"],[1203,"0.000321179066699","0.000321179066700"]],"lim":{"2":1.016399161875785,"4":1.449683319160975,"10":3.334877701956695,"100":12.502879656219475},"tr":{"soft":{"rows":[[[1,["0.041942624332","0.041942624333"],["0.009998048496","0.009998048497"],["0.004979725753","0.004979725754"]],[2,["0.022872989987","0.022872989988"],["0.009998048496","0.009998048497"],["0.001901125450","0.001901125451"]],[3,["0.017668692680","0.017668692681"],["0.009998048496","0.009998048497"],["0.001116987927","0.001116987928"]],[4,["0.015279227037","0.015279227038"],["0.009998048496","0.009998048497"],["0.000763899943","0.000763899944"]],[5,["0.013908545590","0.013908545591"],["0.009998048496","0.009998048497"],["0.000563392450","0.000563392451"]],[6,["0.013019704307","0.013019704308"],["0.009998048496","0.009998048497"],["0.000434190912","0.000434190913"]],[7,["0.012396628088","0.012396628089"],["0.009998048496","0.009998048497"],["0.000344014751","0.000344014752"]],[8,["0.011935625944","0.011935625945"],["0.009998048496","0.009998048497"],["0.000277507398","0.000277507399"]],[9,["0.011580738533","0.011580738534"],["0.009998048496","0.009998048497"],["0.000226433264","0.000226433265"]],[10,["0.011299108687","0.011299108688"],["0.009998048496","0.009998048497"],["0.000185979761","0.000185979762"]],[11,["0.011070175165","0.011070175166"],["0.009998048496","0.009998048497"],["0.000153146571","0.000153146572"]],[12,["0.010880413009","0.010880413010"],["0.009998048496","0.009998048497"],["0.000125966097","0.000125966098"]],[13,["0.010720560903","0.010720560904"],["0.009998048496","0.009998048497"],["0.000103094385","0.000103094386"]],[14,["0.010584063807","0.010584063808"],["0.009998048496","0.009998048497"],["0.000083582198","0.000083582199"]],[15,["0.010466151746","0.010466151747"],["0.009998048496","0.009998048497"],["0.000066740031","0.000066740032"]],[16,["0.010363270900","0.010363270901"],["0.009998048496","0.009998048497"],["0.000052054972","0.000052054973"]],[17,["0.010272719243","0.010272719244"],["0.009998048496","0.009998048497"],["0.000039137568","0.000039137569"]],[18,["0.010192405765","0.010192405766"],["0.009998048496","0.009998048497"],["0.000027686790","0.000027686791"]],[19,["0.010120687000","0.010120687001"],["0.009998048496","0.009998048497"],["0.000017466290","0.000017466291"]],[20,["0.010056253371","0.010056253372"],["0.009998048496","0.009998048497"],["0.000008287910","0.000008287911"]],[21,["0.009998048496","0.009998048497"],["0.009998048496","0.009998048497"],["0.000000000000","0.000000000000"]]],[[1,["0.041820880503","0.041820880504"],["0.009989552474","0.009989552475"],["0.004979725753","0.004979725754"]],[2,["0.022765400641","0.022765400642"],["0.009989552474","0.009989552475"],["0.001901125450","0.001901125451"]],[3,["0.017565612415","0.017565612416"],["0.009989552474","0.009989552475"],["0.001116987927","0.001116987928"]],[4,["0.015178268814","0.015178268815"],["0.009989552474","0.009989552475"],["0.000763899943","0.000763899944"]],[5,["0.013808815197","0.013808815198"],["0.009989552474","0.009989552475"],["0.000563392450","0.000563392451"]],[6,["0.012920773667","0.012920773668"],["0.009989552474","0.009989552475"],["0.000434190912","0.000434190913"]],[7,["0.012298259608","0.012298259609"],["0.009989552474","0.009989552475"],["0.000344014751","0.000344014752"]],[8,["0.011837674166","0.011837674167"],["0.009989552474","0.009989552475"],["0.000277507398","0.000277507399"]],[9,["0.011483107972","0.011483107973"],["0.009989552474","0.009989552475"],["0.000226433264","0.000226433265"]],[10,["0.011201733294","0.011201733295"],["0.009989552474","0.009989552475"],["0.000185979761","0.000185979762"]],[11,["0.010973007361","0.010973007362"],["0.009989552474","0.009989552475"],["0.000153146571","0.000153146572"]],[12,["0.010783417386","0.010783417387"],["0.009989552474","0.009989552475"],["0.000125966097","0.000125966098"]],[13,["0.010623710399","0.010623710400"],["0.009989552474","0.009989552475"],["0.000103094385","0.000103094386"]],[14,["0.010487337275","0.010487337276"],["0.009989552474","0.009989552475"],["0.000083582198","0.000083582199"]],[15,["0.010369532346","0.010369532347"],["0.009989552474","0.009989552475"],["0.000066740031","0.000066740032"]],[16,["0.010266745006","0.010266745007"],["0.009989552474","0.009989552475"],["0.000052054972","0.000052054973"]],[17,["0.010176275672","0.010176275673"],["0.009989552474","0.009989552475"],["0.000039137568","0.000039137569"]],[18,["0.010121665394","0.010121665395"],["0.009989552474","0.009989552475"],["0.000027686790","0.000027686791"]],[19,["0.010072907997","0.010072907998"],["0.009989552474","0.009989552475"],["0.000017466290","0.000017466291"]],[20,["0.010029110414","0.010029110415"],["0.009989552474","0.009989552475"],["0.000008287910","0.000008287911"]],[21,["0.009989552474","0.009989552475"],["0.009989552474","0.009989552475"],["0.000000000000","0.000000000000"]]],[[1,["0.041691116977","0.041691116978"],["0.009980913595","0.009980913596"],["0.004979725753","0.004979725754"]],[2,["0.022650724004","0.022650724005"],["0.009980913595","0.009980913596"],["0.001901125450","0.001901125451"]],[3,["0.017455741890","0.017455741891"],["0.009980913595","0.009980913596"],["0.001116987927","0.001116987928"]],[4,["0.015070660117","0.015070660118"],["0.009980913595","0.009980913596"],["0.000763899943","0.000763899944"]],[5,["0.013702515210","0.013702515211"],["0.009980913595","0.009980913596"],["0.000563392450","0.000563392451"]],[6,["0.012815326118","0.012815326119"],["0.009980913595","0.009980913596"],["0.000434190912","0.000434190913"]],[7,["0.012193411249","0.012193411250"],["0.009980913595","0.009980913596"],["0.000344014751","0.000344014752"]],[8,["0.011733269960","0.011733269961"],["0.009980913595","0.009980913596"],["0.000277507398","0.000277507399"]],[9,["0.011379046141","0.011379046142"],["0.009980913595","0.009980913596"],["0.000226433264","0.000226433265"]],[10,["0.011097943441","0.011097943442"],["0.009980913595","0.009980913596"],["0.000185979761","0.000185979762"]],[11,["0.010869438772","0.010869438773"],["0.009980913595","0.009980913596"],["0.000153146571","0.000153146572"]],[12,["0.010680032320","0.010680032321"],["0.009980913595","0.009980913596"],["0.000125966097","0.000125966098"]],[13,["0.010520480011","0.010520480012"],["0.009980913595","0.009980913596"],["0.000103094385","0.000103094386"]],[14,["0.010398507608","0.010398507609"],["0.009980913595","0.009980913596"],["0.000083582198","0.000083582199"]],[15,["0.010308269078","0.010308269079"],["0.009980913595","0.009980913596"],["0.000066740031","0.000066740032"]],[16,["0.010233772289","0.010233772290"],["0.009980913595","0.009980913596"],["0.000052054972","0.000052054973"]],[17,["0.010168545084","0.010168545085"],["0.009980913595","0.009980913596"],["0.000039137568","0.000039137569"]],[18,["0.010110709962","0.010110709963"],["0.009980913595","0.009980913596"],["0.000027686790","0.000027686791"]],[19,["0.010059237338","0.010059237339"],["0.009980913595","0.009980913596"],["0.000017466290","0.000017466291"]],[20,["0.010014896845","0.010014896846"],["0.009980913595","0.009980913596"],["0.000008287910","0.000008287911"]],[21,["0.009980913595","0.009980913596"],["0.009980913595","0.009980913596"],["0.000000000000","0.000000000000"]]],[[1,["0.041552805471","0.041552805472"],["0.009972130342","0.009972130343"],["0.004979725753","0.004979725754"]],[2,["0.022528493212","0.022528493213"],["0.009972130342","0.009972130343"],["0.001901125450","0.001901125451"]],[3,["0.017338633805","0.017338633806"],["0.009972130342","0.009972130343"],["0.001116987927","0.001116987928"]],[4,["0.014955962856","0.014955962857"],["0.009972130342","0.009972130343"],["0.000763899943","0.000763899944"]],[5,["0.013589212869","0.013589212870"],["0.009972130342","0.009972130343"],["0.000563392450","0.000563392451"]],[6,["0.012702932365","0.012702932366"],["0.009972130342","0.009972130343"],["0.000434190912","0.000434190913"]],[7,["0.012081656158","0.012081656159"],["0.009972130342","0.009972130343"],["0.000344014751","0.000344014752"]],[8,["0.011621988279","0.011621988280"],["0.009972130342","0.009972130343"],["0.000277507398","0.000277507399"]],[9,["0.011268129390","0.011268129391"],["0.009972130342","0.009972130343"],["0.000226433264","0.000226433265"]],[10,["0.010989928934","0.010989928935"],["0.009972130342","0.009972130343"],["0.000185979761","0.000185979762"]],[11,["0.010775093395","0.010775093396"],["0.009972130342","0.009972130343"],["0.000153146571","0.000153146572"]],[12,["0.010613703720","0.010613703721"],["0.009972130342","0.009972130343"],["0.000125966097","0.000125966098"]],[13,["0.010488483338","0.010488483339"],["0.009972130342","0.009972130343"],["0.000103094385","0.000103094386"]],[14,["0.010384749065","0.010384749066"],["0.009972130342","0.009972130343"],["0.000083582198","0.000083582199"]],[15,["0.010295576967","0.010295576968"],["0.009972130342","0.009972130343"],["0.000066740031","0.000066740032"]],[16,["0.010217809889","0.010217809890"],["0.009972130342","0.009972130343"],["0.000052054972","0.000052054973"]],[17,["0.010149427754","0.010149427755"],["0.009972130342","0.009972130343"],["0.000039137568","0.000039137569"]],[18,["0.010089625688","0.010089625689"],["0.009972130342","0.009972130343"],["0.000027686790","0.000027686791"]],[19,["0.010040041571","0.010040041572"],["0.009972130342","0.009972130343"],["0.000017466290","0.000017466291"]],[20,["0.010001792644","0.010001792645"],["0.009972130342","0.009972130343"],["0.000008287910","0.000008287911"]],[21,["0.009972130342","0.009972130343"],["0.009972130342","0.009972130343"],["0.000000000000","0.000000000000"]]],[[1,["0.041405382897","0.041405382898"],["0.009963201230","0.009963201231"],["0.004979725753","0.004979725754"]],[2,["0.022398210646","0.022398210647"],["0.009963201230","0.009963201231"],["0.001901125450","0.001901125451"]],[3,["0.017213811397","0.017213811398"],["0.009963201230","0.009963201231"],["0.001116987927","0.001116987928"]],[4,["0.014833710080","0.014833710081"],["0.009963201230","0.009963201231"],["0.000763899943","0.000763899944"]],[5,["0.013468446902","0.013468446903"],["0.009963201230","0.009963201231"],["0.000563392450","0.000563392451"]],[6,["0.012583236382","0.012583236383"],["0.009963201230","0.009963201231"],["0.000434190912","0.000434190913"]],[7,["0.011964088095","0.011964088096"],["0.009963201230","0.009963201231"],["0.000344014751","0.000344014752"]],[8,["0.011512662406","0.011512662407"],["0.009963201230","0.009963201231"],["0.000277507398","0.000277507399"]],[9,["0.011180452127","0.011180452128"],["0.009963201230","0.009963201231"],["0.000226433264","0.000226433265"]],[10,["0.010935277698","0.010935277699"],["0.009963201230","0.009963201231"],["0.000185979761","0.000185979762"]],[11,["0.010748176695","0.010748176696"],["0.009963201230","0.009963201231"],["0.000153146571","0.000153146572"]],[12,["0.010597544717","0.010597544718"],["0.009963201230","0.009963201231"],["0.000125966097","0.000125966098"]],[13,["0.010471550269","0.010471550270"],["0.009963201230","0.009963201231"],["0.000103094385","0.000103094386"]],[14,["0.010364074232","0.010364074233"],["0.009963201230","0.009963201231"],["0.000083582198","0.000083582199"]],[15,["0.010271277943","0.010271277944"],["0.009963201230","0.009963201231"],["0.000066740031","0.000066740032"]],[16,["0.010190791349","0.010190791350"],["0.009963201230","0.009963201231"],["0.000052054972","0.000052054973"]],[17,["0.010122688517","0.010122688518"],["0.009963201230","0.009963201231"],["0.000039137568","0.000039137569"]],[18,["0.010068498749","0.010068498750"],["0.009963201230","0.009963201231"],["0.000027686790","0.000027686791"]],[19,["0.010026127396","0.010026127397"],["0.009963201230","0.009963201231"],["0.000017466290","0.000017466291"]],[20,["0.009991083474","0.009991083475"],["0.009963201230","0.009963201231"],["0.000008287910","0.000008287911"]],[21,["0.009963201230","0.009963201231"],["0.009963201230","0.009963201231"],["0.000000000000","0.000000000000"]]]],"n":192,"before":["0.02241844835722","0.02242901238960"],"after":["0.02234351928985","0.02235751417550"]},"full":{"rows":[[[1,["0.059065173280","0.059065173281"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[2,["0.039995538936","0.039995538937"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[3,["0.034791241629","0.034791241630"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[4,["0.032401775985","0.032401775986"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[5,["0.031031094538","0.031031094539"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[6,["0.030142253255","0.030142253256"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[7,["0.029519177037","0.029519177038"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[8,["0.029058174892","0.029058174893"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[9,["0.028703287482","0.028703287483"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[10,["0.028421657636","0.028421657637"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[11,["0.028192724113","0.028192724114"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[12,["0.028002961957","0.028002961958"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[13,["0.027843109851","0.027843109852"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[14,["0.027706612756","0.027706612757"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[15,["0.027588700694","0.027588700695"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[16,["0.027485819849","0.027485819850"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[17,["0.027395268192","0.027395268193"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[18,["0.027314954714","0.027314954715"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[19,["0.027243235949","0.027243235950"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[20,["0.027178802319","0.027178802320"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]],[21,["0.027120597445","0.027120597446"],["0.027120597445","0.027120597446"],["0.000000000000","0.000000000000"]]],[[1,["0.058754303947","0.058754303948"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[2,["0.039720812663","0.039720812664"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[3,["0.034528029166","0.034528029167"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[4,["0.032143982096","0.032143982097"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[5,["0.030776435875","0.030776435876"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[6,["0.029889636740","0.029889636741"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[7,["0.029267995979","0.029267995980"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[8,["0.028808057873","0.028808057874"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[9,["0.028453990678","0.028453990679"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[10,["0.028173012398","0.028173012399"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[11,["0.027944608948","0.027944608949"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[12,["0.027755286452","0.027755286453"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[13,["0.027595804902","0.027595804903"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[14,["0.027459624364","0.027459624365"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[15,["0.027341985862","0.027341985863"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[16,["0.027239343780","0.027239343781"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[17,["0.027149002333","0.027149002334"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[18,["0.027124504685","0.027124504686"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[19,["0.027102638377","0.027102638378"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[20,["0.027083001064","0.027083001065"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]],[21,["0.027065268450","0.027065268451"],["0.027065268450","0.027065268451"],["0.000000000000","0.000000000000"]]],[[1,["0.058410711526","0.058410711527"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[2,["0.039417167834","0.039417167835"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[3,["0.034237110128","0.034237110129"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[4,["0.031859052007","0.031859052008"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[5,["0.030494971036","0.030494971037"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[6,["0.029610429013","0.029610429014"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[7,["0.028990374810","0.028990374811"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[8,["0.028531612746","0.028531612747"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[9,["0.028178452105","0.028178452106"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[10,["0.027898193977","0.027898193978"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[11,["0.027670376398","0.027670376399"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[12,["0.027481539840","0.027481539841"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[13,["0.027322467853","0.027322467854"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[14,["0.027219535657","0.027219535658"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[15,["0.027165163586","0.027165163587"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[16,["0.027127302692","0.027127302693"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[17,["0.027094733881","0.027094733882"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[18,["0.027065873201","0.027065873202"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[19,["0.027040290733","0.027040290734"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[20,["0.027019422811","0.027019422812"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]],[21,["0.027007473878","0.027007473879"],["0.027007473878","0.027007473879"],["0.000000000000","0.000000000000"]]],[[1,["0.058030951483","0.058030951484"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[2,["0.039081560392","0.039081560393"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[3,["0.033915568033","0.033915568034"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[4,["0.031544129277","0.031544129278"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[5,["0.030183878320","0.030183878321"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[6,["0.029301830998","0.029301830999"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[7,["0.028683530360","0.028683530361"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[8,["0.028226068132","0.028226068133"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[9,["0.027873909473","0.027873909474"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[10,["0.027600888327","0.027600888328"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[11,["0.027406535023","0.027406535024"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[12,["0.027285695855","0.027285695856"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[13,["0.027209519817","0.027209519818"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[14,["0.027152001477","0.027152001478"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[15,["0.027103324118","0.027103324119"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[16,["0.027060925597","0.027060925598"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[17,["0.027023687805","0.027023687806"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[18,["0.026991670787","0.026991670788"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[19,["0.026967727105","0.026967727106"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[20,["0.026954042042","0.026954042043"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]],[21,["0.026947130403","0.026947130404"],["0.026947130403","0.026947130404"],["0.000000000000","0.000000000000"]]],[[1,["0.057611216697","0.057611216698"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[2,["0.038710625851","0.038710625852"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[3,["0.033560179402","0.033560179403"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[4,["0.031196056786","0.031196056787"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[5,["0.029840039002","0.029840039003"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[6,["0.028961019239","0.028961019240"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[7,["0.028348461087","0.028348461088"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[8,["0.027912544182","0.027912544183"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[9,["0.027616184283","0.027616184284"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[10,["0.027427737277","0.027427737278"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[11,["0.027305073590","0.027305073591"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[12,["0.027214407308","0.027214407309"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[13,["0.027140201736","0.027140201737"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[14,["0.027077086034","0.027077086035"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[15,["0.027022632818","0.027022632819"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[16,["0.026975738328","0.026975738329"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[17,["0.026938038389","0.026938038390"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[18,["0.026912901545","0.026912901546"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[19,["0.026898676608","0.026898676609"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[20,["0.026889677137","0.026889677138"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]],[21,["0.026884155833","0.026884155834"],["0.026884155833","0.026884155834"],["0.000000000000","0.000000000000"]]]],"n":43,"before":["0.03872600397769","0.03872756061863"],"after":["0.03830506214873","0.03830810356291"]}},"geom":{"p":0.8372116399242354,"L0":0.58018878051195,"psi":0.03062793938715},"sr":[{"r":2,"exp":1,"grid":1,"n":5,"fail":["-0.035537473500436464","-0.035537473500436463"],"passage":["0.065572217372628895","0.065572217372628896"],"cut":4,"prob":["0.056515775034293552","0.056515775034293553"]},{"r":2,"exp":1,"grid":4,"n":4,"fail":["-0.031874298540965208","-0.031874298540965207"],"passage":["0.107116030299251399","0.107116030299251400"],"cut":3,"prob":["0.163580246913580246","0.163580246913580247"]},{"r":2,"exp":1,"grid":16,"n":4,"fail":["-0.025669139744552968","-0.025669139744552967"],"passage":["0.114866809096989690","0.114866809096989691"],"cut":3,"prob":["0.163580246913580246","0.163580246913580247"]},{"r":2,"exp":1,"grid":0,"n":4,"fail":["-0.025379194570731854","-0.025379194570731853"],"passage":["0.115409420290498720","0.115409420290498721"],"cut":3,"prob":["0.163580246913580246","0.163580246913580247"]},{"r":4,"exp":1,"grid":4,"n":3,"fail":["-0.067152292152292153","-0.067152292152292152"],"passage":["0.095127557627557627","0.095127557627557628"],"cut":2,"prob":["0.296296296296296296","0.296296296296296297"]},{"r":4,"exp":1,"grid":16,"n":3,"fail":["-0.056724062974062975","-0.056724062974062974"],"passage":["0.110967325611933455","0.110967325611933456"],"cut":2,"prob":["0.296296296296296296","0.296296296296296297"]},{"r":4,"exp":1,"grid":0,"n":3,"fail":["-0.056129742105166994","-0.056129742105166993"],"passage":["0.111882737702526194","0.111882737702526195"],"cut":2,"prob":["0.296296296296296296","0.296296296296296297"]},{"r":2,"exp":2,"grid":1,"n":19,"fail":["-0.004862820105532059","-0.004862820105532058"],"passage":["0.008654851986455456","0.008654851986455457"],"cut":14,"prob":["0.052891701836899949","0.052891701836899950"]},{"r":2,"exp":2,"grid":4,"n":16,"fail":["-0.005065932155881700","-0.005065932155881699"],"passage":["0.006243494927847836","0.006243494927847837"],"cut":11,"prob":["0.489029535904637256","0.489029535904637257"]},{"r":2,"exp":2,"grid":16,"n":14,"fail":["-0.010595962860254115","-0.010595962860254114"],"passage":["0.025161308679439736","0.025161308679439737"],"cut":10,"prob":["0.022055235918912086","0.022055235918912087"]},{"r":2,"exp":2,"grid":0,"n":14,"fail":["-0.008964689538019020","-0.008964689538019019"],"passage":["0.026579875880451401","0.026579875880451402"],"cut":10,"prob":["0.022055235918912086","0.022055235918912087"]},{"r":4,"exp":2,"grid":4,"n":9,"fail":["-0.102585419401541739","-0.102585419401541738"],"passage":["0.000239028415778903","0.000239028415778904"],"cut":6,"prob":["0.037385012769862640","0.037385012769862641"]},{"r":4,"exp":2,"grid":16,"n":9,"fail":["-0.075579148434101923","-0.075579148434101922"],"passage":["0.028391439928599873","0.028391439928599874"],"cut":6,"prob":["0.037385012769862640","0.037385012769862641"]},{"r":4,"exp":2,"grid":0,"n":9,"fail":["-0.074233240874540592","-0.074233240874540591"],"passage":["0.029551135043067192","0.029551135043067193"],"cut":6,"prob":["0.037385012769862640","0.037385012769862641"]},{"r":2,"exp":3,"grid":1,"n":35,"fail":["-0.000253798115118895","-0.000253798115118894"],"passage":["0.001089304859536737","0.001089304859536738"],"cut":25,"prob":["0.436828907836798858","0.436828907836798859"]},{"r":2,"exp":3,"grid":4,"n":31,"fail":["-0.001991305423777311","-0.001991305423777310"],"passage":["0.002020323106890383","0.002020323106890384"],"cut":22,"prob":["0.195988723771305401","0.195988723771305402"]},{"r":2,"exp":3,"grid":16,"n":27,"fail":["-0.005344403974183739","-0.005344403974183738"],"passage":["0.003489687838312669","0.003489687838312670"],"cut":19,"prob":["0.042542753420933527","0.042542753420933528"]},{"r":2,"exp":3,"grid":0,"n":26,"fail":["-0.007576476572799413","-0.007576476572799412"],"passage":["0.002693611448033714","0.002693611448033715"],"cut":18,"prob":["0.154409942533088669","0.154409942533088670"]},{"r":4,"exp":3,"grid":4,"n":21,"fail":["-0.003832980706840906","-0.003832980706840905"],"passage":["0.019486127421882217","0.019486127421882218"],"cut":14,"prob":["0.145602641699514182","0.145602641699514183"]},{"r":4,"exp":3,"grid":16,"n":17,"fail":["-0.047152707833659458","-0.047152707833659457"],"passage":["0.003299394313836835","0.003299394313836836"],"cut":11,"prob":["0.055679558855053507","0.055679558855053508"]},{"r":4,"exp":3,"grid":0,"n":17,"fail":["-0.045684429238905086","-0.045684429238905085"],"passage":["0.005018780344110105","0.005018780344110106"],"cut":11,"prob":["0.055679558855053507","0.055679558855053508"]},{"r":2,"exp":4,"grid":1,"n":50,"fail":["-0.000269762010740603","-0.000269762010740602"],"passage":["0.000185754251297987","0.000185754251297988"],"cut":36,"prob":["0.123822007432740149","0.123822007432740150"]},{"r":2,"exp":4,"grid":4,"n":46,"fail":["-0.000256000723347280","-0.000256000723347279"],"passage":["0.000426060039493998","0.000426060039493999"],"cut":32,"prob":["0.913881006253217434","0.913881006253217435"]},{"r":2,"exp":4,"grid":16,"n":43,"fail":["-0.000484050235444911","-0.000484050235444910"],"passage":["0.000785685236857843","0.000785685236857844"],"cut":30,"prob":["0.343667831654160898","0.343667831654160899"]},{"r":2,"exp":4,"grid":0,"n":39,"fail":["-0.001671092796673793","-0.001671092796673792"],"passage":["0.001475792589112884","0.001475792589112885"],"cut":27,"prob":["0.150799411437186490","0.150799411437186491"]},{"r":4,"exp":4,"grid":4,"n":35,"fail":["-0.005187342959384518","-0.005187342959384517"],"passage":["0.001897370779468652","0.001897370779468653"],"cut":24,"prob":["0.025566419856381754","0.025566419856381755"]},{"r":4,"exp":4,"grid":16,"n":27,"fail":["-0.004631538491975632","-0.004631538491975631"],"passage":["0.001773033914075094","0.001773033914075095"],"cut":17,"prob":["0.509946450817675982","0.509946450817675983"]},{"r":4,"exp":4,"grid":0,"n":26,"fail":["-0.013543173391750006","-0.013543173391750005"],"passage":["0.001020749815672029","0.001020749815672030"],"cut":16,"prob":["0.828923456168795668","0.828923456168795669"]},{"r":2,"exp":6,"grid":1,"n":82,"fail":["-0.000001374119363408","-0.000001374119363407"],"passage":["0.000014773853800914","0.000014773853800915"],"cut":59,"prob":["0.011983729017510800","0.011983729017510801"]},{"r":2,"exp":6,"grid":4,"n":77,"fail":["-0.000026248511379485","-0.000026248511379484"],"passage":["0.000001103753571602","0.000001103753571603"],"cut":54,"prob":["0.890237647075823165","0.890237647075823166"]},{"r":2,"exp":6,"grid":16,"n":74,"fail":["-0.000040813299810024","-0.000040813299810023"],"passage":["0.000019407161111809","0.000019407161111810"],"cut":52,"prob":["0.329399470838694159","0.329399470838694160"]},{"r":2,"exp":6,"grid":0,"n":65,"fail":["-0.000220502937977501","-0.000220502937977500"],"passage":["0.000150638975119164","0.000150638975119165"],"cut":45,"prob":["0.099688315078182412","0.099688315078182413"]},{"r":4,"exp":6,"grid":4,"n":66,"fail":["-0.000298667521452206","-0.000298667521452205"],"passage":["0.000029538009199123","0.000029538009199124"],"cut":45,"prob":["0.999008275248762221","0.999008275248762222"]},{"r":4,"exp":6,"grid":16,"n":51,"fail":["-0.002553904175991312","-0.002553904175991311"],"passage":["0.000375610935645211","0.000375610935645212"],"cut":33,"prob":["0.925881314080199107","0.925881314080199108"]},{"r":4,"exp":6,"grid":0,"n":46,"fail":["-0.000814402064020686","-0.000814402064020685"],"passage":["0.006717423361651767","0.006717423361651768"],"cut":29,"prob":["0.999990232030307003","0.999990232030307004"]},{"r":2,"exp":9,"grid":1,"n":130,"fail":["-0.000000066513231078","-0.000000066513231077"],"passage":["0.000000099780170820","0.000000099780170821"],"cut":93,"prob":["0.076390070932798757","0.076390070932798758"]},{"r":2,"exp":9,"grid":4,"n":125,"fail":["-0.000000354269400994","-0.000000354269400993"],"passage":["0.000000058789922284","0.000000058789922285"],"cut":89,"prob":["0.027004105221944879","0.027004105221944880"]},{"r":2,"exp":9,"grid":16,"n":122,"fail":["-0.000000306524336067","-0.000000306524336066"],"passage":["0.000000213542390960","0.000000213542390961"],"cut":86,"prob":["0.443687631490481194","0.443687631490481195"]},{"r":2,"exp":9,"grid":0,"n":106,"fail":["-0.000002185223925286","-0.000002185223925285"],"passage":["0.000005525930187068","0.000005525930187069"],"cut":73,"prob":["0.433149133499371772","0.433149133499371773"]},{"r":4,"exp":9,"grid":4,"n":115,"fail":["-0.000000266832168591","-0.000000266832168590"],"passage":["0.000001134370436003","0.000001134370436004"],"cut":80,"prob":["0.834674523116845182","0.834674523116845183"]},{"r":4,"exp":9,"grid":16,"n":99,"fail":["-0.000028670576711406","-0.000028670576711405"],"passage":["0.000004364565844889","0.000004364565844890"],"cut":67,"prob":["0.909652865933328112","0.909652865933328113"]},{"r":4,"exp":9,"grid":0,"n":76,"fail":["-0.000753127439038108","-0.000753127439038107"],"passage":["0.000070028803575316","0.000070028803575317"],"cut":49,"prob":["0.375806791630232471","0.375806791630232472"]},{"r":2,"exp":12,"grid":1,"n":178,"fail":["-0.000000001607535624","-0.000000001607535623"],"passage":["0.000000000288813043","0.000000000288813044"],"cut":127,"prob":["0.117653266511040212","0.117653266511040213"]},{"r":2,"exp":12,"grid":4,"n":174,"fail":["-0.000000001290548978","-0.000000001290548977"],"passage":["0.000000001219508914","0.000000001219508915"],"cut":123,"prob":["0.893467420980989618","0.893467420980989619"]},{"r":2,"exp":12,"grid":16,"n":171,"fail":["-0.000000000691301579","-0.000000000691301578"],"passage":["0.000000004877279672","0.000000004877279673"],"cut":121,"prob":["0.329124467416096763","0.329124467416096764"]},{"r":2,"exp":12,"grid":0,"n":146,"fail":["-0.000000453486396224","-0.000000453486396223"],"passage":["0.000000126050866676","0.000000126050866677"],"cut":101,"prob":["0.082838564063607360","0.082838564063607361"]},{"r":4,"exp":12,"grid":4,"n":163,"fail":["-0.000000016436667362","-0.000000016436667361"],"passage":["0.000000007153630638","0.000000007153630639"],"cut":114,"prob":["0.935222767144279870","0.935222767144279871"]},{"r":4,"exp":12,"grid":16,"n":149,"fail":["-0.000000015751712926","-0.000000015751712925"],"passage":["0.000000196083240381","0.000000196083240382"],"cut":103,"prob":["0.420960223819384339","0.420960223819384340"]},{"r":4,"exp":12,"grid":0,"n":106,"fail":["-0.000291360052498914","-0.000291360052498913"],"passage":["0.000001310219115979","0.000001310219115980"],"cut":69,"prob":["0.045450475719659848","0.045450475719659849"]}],"fc":{"left":0.03835660243000684,"a":0.042124484775873994,"right":0.054752292561105725,"c":2.258891353270929,"quad":[[0.0024063900014893447,0.0061706148999935454],[0.012635722014345263,0.014265694314466872],[0.0308627239986336,0.022138719408709776],[0.05679223649779952,0.02964929245771837],[0.08999900701304853,0.036673240705540205],[0.12993790421072282,0.043095080765976644],[0.17595317403151223,0.04880932605205703],[0.22728926430558022,0.0537221350579828],[0.28310324618697746,0.05775283402686281],[0.3424786601519183,0.06083523646390171],[0.40444056626319186,0.06291872817341415],[0.4679715535686972,0.06396909767337611],[0.5320284464313028,0.06396909767337611],[0.5955594337368082,0.06291872817341415],[0.6575213398480817,0.06083523646390171],[0.7168967538130225,0.05775283402686281],[0.7727107356944198,0.0537221350579828],[0.8240468259684878,0.04880932605205703],[0.8700620957892772,0.043095080765976644],[0.9100009929869515,0.036673240705540205],[0.9432077635022005,0.02964929245771837],[0.9691372760013663,0.022138719408709776],[0.9873642779856547,0.014265694314466872],[0.9975936099985107,0.0061706148999935454]],"anchors":[[1.0,2.0,0.7157930777102675],[1.005,2.003570604161407,0.7124576269978149],[1.141504712889374,2.086692914206257,0.455604693854946]],"contacts":[{"w":["0.80915173417798518253663","0.80915173417798518253664"],"p":["0.86252688756713057241617","0.86252688756713057241618"],"q":["0.89450953050727414719166","0.89450953050727414719167"],"I":["0.00999999999999999999999","0.01000000000000000000000"],"K":["0.00499999999999999999999","0.00500000000000000000000"],"beta":["2.39875273043892481277998","2.39875273043892481277999"],"alpha":["2.84355538357593996469270","2.84355538357593996469271"],"Phi":["0.04199683708364073638467","0.04199683708364073638469"]},{"w":["0.45333246785247633916634","0.45333246785247633916635"],"p":["0.52392793819767658406554","0.52392793819767658406555"],"q":["0.62385239149352415551046","0.62385239149352415551047"],"I":["0.00999999999999999999999","0.01000000000000000000000"],"K":["0.02069999999999999999999","0.02070000000000000000000"],"beta":["0.52641441438003460185465","0.52641441438003460185466"],"alpha":["1.76292384314875928488312","1.76292384314875928488313"],"Phi":["0.06963305123007877877308","0.06963305123007877877309"]}],"bands":[{"x":"11/200","bounds":["2.08356233982","2.08435061561"]},{"x":"23/400","bounds":["2.05347668627","2.06184050228"]},{"x":"3/50","bounds":["2.02589817051","2.02969405049"]},{"x":"31/500","bounds":["2.00543669108","2.00575394206"]},{"x":"39/625","bounds":["2.00114442441","2.00114710430"]}],"example":{"A":["0.009999999987282495","0.009999999987282496"],"K":["0.004999498332583585","0.004999498332583586"],"w":["0.809160305343511450","0.809160305343511451"],"p":["0.862534446300000000","0.862534446300000000"],"q":["0.894514767932489451","0.894514767932489452"],"hit":["0.009855898412821751","0.009855898412821752"],"gap":["0.037280720975097595","0.037280720975097596"],"J":["0.041912784308993865","0.041912784308993866"]},"saddle":[["0.5242923650321097006962266","0.5242923650321097006962267"],["0.5252857047946257779844316","0.5252857047946257779844317"],["0.7349363579303301515929524","0.7349363579303301515929525"],["1.8492693875107296211479341","1.8492693875107296211479342"],["23.1266916476526140411951395","23.1266916476526140411951396"],["0.4433604688074580689367774","0.4433604688074580689367775"]]}};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v,
+ html=(id,v)=>$(id).innerHTML=v, on=(id,f,event='click')=>$(id).addEventListener(event,f);
+const math=StudyMath;
+const ink='#142f42', teal='#006c60', orange='#a9431c', blue='#235b80',grey='#536977',ind='#555394';
+const mid=p=>(Number(p[0])+Number(p[1]))/2;
+const fmt=(x,d=7)=>x===0?'0':Math.abs(x)<10**(1-d)?x.toExponential(4).replace('e-','e−'):x.toFixed(d);
+const pct=(q,n=1)=>(q>0?'+':q<0?'−':'')+(Math.abs(q)*100).toFixed(Math.abs(q)<.001?4:n)+'%';
+const list=(id,rows,base=0)=>{
+ const top=Math.max(1e-100,base,...rows.map(a=>a[1]));
+ html(id,rows.map(([lab,v,x,c=blue,s=false])=>
+  `<div class="rate ${s?'sel':''}"><span>${lab}</span><div class="meter"><i style="background:${c};width:${100*v/top}%"></i></div><b style="color:${c}">${x}</b></div>`).join(''));
+};
+function buttons(id,tag,value){
+ for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[tag]===String(value)));
+}
+function bind(id,tag,f){
+ for(const b of $(id).querySelectorAll('button'))if(b.dataset[tag]!==undefined)b.addEventListener('click',()=>f(b.dataset[tag]));
+}
+const line=(x1,y1,x2,y2,c='#d9e4e6',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+const text=(x,y,v,align='middle',style='')=>`<text x="${x}" y="${y}" text-anchor="${align}" class="${style}">${v}</text>`;
+function svg(id,w,h,body,label){
+ html(id,`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`);
+}
+function dots(id,w,n,fn){
+ const el=$(id);
+ for(const r of el.querySelectorAll('[data-i]'))r.addEventListener('click',()=>fn(+r.dataset.i));
+}
+function wrap(x,w,h,q,lab){
+ return `<rect class="click" x="${x}" y="0" width="${w}" height="${h}" fill="${ink}" opacity="0" data-i="${q}"><title>${lab}</title></rect>`;
+}
+function wOf(id){return Math.max(249,Math.floor($(id).getBoundingClientRect().width));}
+let state='cycle', M=4,n=3,eps=0,mode='ratio',hist='ABC',r=2,fm=2,exact=false,zoom=0;
+function cyclePlot(){
+ const id='cycle-plot',w=wOf(id),h=w<440?224:244;
+ const y0=18,y1=h-31,l=54,right=w-4,side=mode==='ratio';
+ const len=w<420?12:w<540?15:21;
+ const start=Math.max(1,Math.min(n-Math.floor(len/2),(M===4?390:72)-len+1));
+ const data=math.sequence(M,start,start+len-1,eps);
+ const dx=(right-l)/len;
+ const values=data.map(z=>side?z.change:Math.log10(z.v));
+ let hi=side?Math.max(.2,Math.ceil(Math.max(...values)*5)/5):Math.ceil(Math.max(...values));
+ let lo=side?-1:Math.floor(Math.min(...values));
+ const Y=v=>y0+(hi-v)*(y1-y0)/(hi-lo);
+ const X=i=>l+(i+.5)*dx;
+ let s=`<rect x="${X(n-start)-dx*.47}" y="5" width="${dx*.94}" height="${h-8}" rx="5" fill="#e8f2f0"/>`;
+ const ticks=side?(hi<=1?[-1,-.5,0,.5,1].filter(t=>t<hi-.05).concat([hi]):[-1,0,hi/2,hi]):
+   Array.from({length:5},(_,i)=>Math.round(lo+i*(hi-lo)/4));
+ for(const t of new Set(ticks)){
+   s+=line(l,Y(t),right,Y(t),t===0?'#628191':'#d5e0e2');
+   s+=text(l-6,Y(t)+4,side?Math.round(100*t)+'%':(t===0?'1':'1e'+t),'end');
+ }
+ if(!side)s+=`<polyline stroke="${ink}" stroke-width="1.6" fill="none" points="${values.map((z,i)=>X(i)+','+Y(z)).join(' ')}"/>`;
+ data.forEach(({t,change,v},i)=>{
+   const x=X(i),y=Y(values[i]),c=change>0?orange:blue;
+   if(side){
+     const dy=Math.abs(y-Y(0)),hh=Math.max(dy,1.5);
+     s+=`<rect x="${x-dx*.29}" y="${change>0?Y(0)-hh:Y(0)}" width="${dx*.58}" height="${hh}" rx="1.5" fill="${c}" opacity="${t===n?1:.85}"/>`;
+   }else s+=`<circle cx="${x}" cy="${y}" r="${t===n?5.5:3.7}" fill="${c}" stroke="white" stroke-width="1.3"/>`;
+   if(t===n||dx>=25||t%3===0&&Math.abs(t-n)>1)s+=text(x,h-10,t,'middle',t===n?'strong':'');
+   s+=wrap(l+dx*i,dx,h,t,`第 ${t} 次，价值 ${fmt(v,8)}，变化 ${pct(change,2)}`);
+ });
+ svg(id,w,h,s,`从第 ${start} 到第 ${start+len-1} 次记录的${side?'相对变化':'价值，对数坐标'}，回升位置为 ${data.filter(a=>a.change>0).map(a=>a.t).join('、')||'无'}`);
+ dots(id,w,len,pickN);
+ set('mode-name',side?'每增加一次记录，价值变了多少':'第三个选项的价值（对数坐标）');
+}
+function manual(){
+ const c=['A','B','C'].map(k=>[...hist].filter(t=>t===k).length);
+ const {p,cost}=math.posterior(M,c);
+ html('history',hist?[...hist].map(k=>`<span data-tag="${k}">${k}</span>`).join(''):'尚未收到记录');
+ for(const b of $('add-history').querySelectorAll('[data-add]'))b.disabled=hist.length>=12;
+ $('undo').disabled=$('clear').disabled=!hist.length;
+ list('posterior',p.map((u,i)=>['模型 '+'ABC'[i],u,u<.00001?fmt(u*100,5)+'%':(u*100).toFixed(2)+'%',[blue,teal,ind][i]]),1);
+ const low=Math.min(...c),names='ABC'.split('').filter((t,i)=>c[i]===low);
+ set('history-info',`${names.length>1?'并列时可以舍去其中任一项':'最优做法是舍去模型 '+names[0]}。这段历史下，多保留第三项可减少的条件损失约为 ${fmt(cost,8)}。`);
+ buttons('samples','s',hist);
+}
+function drawCycle(){
+ const limit=M===4?390:72;
+ n=Math.max(1,Math.min(limit,Math.round(n)));
+ $('n').max=limit;$('n').value=n;
+ $('prev').disabled=n<=1;$('next').disabled=n>=limit;
+ buttons('m','m',M);buttons('jump','n',n);buttons('mode','mode',mode);
+ if(M!==4)eps=0;
+ $('eps').disabled=M!==4;$('eps').value=Math.round(1000*eps);
+ for(const b of $('eps-picks').children)b.disabled=M!==4;
+ buttons('eps-picks','e',Math.round(1000*eps));
+ set('eps-out',(eps*100).toFixed(1)+'%');
+ set('model-desc',`真实模型偏爱的结果出现概率为 ${M}/${M+2}，另两种各为 1/${M+2}。`);
+ set('eps-note',M===4?'空位可见。按尝试记录的次数计，下一次需要预测的结果完整。':'留空实验只在概率比为 4 时可用。当前看完整记录。');
+ let stop=M===4?math.last(DATA.cut,eps):Infinity;
+ set('last-label',eps?'最后一次严格回升':'回升会在何时出现');
+ set('last',!eps?(M===2?'第 3 次，及第 18 次起每隔 3 次':'每逢 3 的倍数'):(stop?`第 ${stop} 次`:'没有回升'));
+ for(const id of ['last-jump','last-next'])$(id).hidden=!eps||!stop;
+ $('last-jump').onclick=()=>pickN(stop);$('last-next').onclick=()=>pickN(stop+3);
+ const a=math.sequence(M,n,n,eps)[0];
+ set('from-n',`${n-1} 次后的价值`);set('to-n',`${n} 次后的价值`);
+ set('from-v',fmt(a.prev,8));set('to-v',fmt(a.v,8));
+ set('diff',pct(a.change));$('diff').className=a.change>0?'up':'down';
+ let note;
+ if(eps>0){
+   if(n%3===0){
+     const x=+DATA.cut[n/3-1][1];
+     note=`第 ${n} 次的临界空记录率约为 ${(x*100).toFixed(5)}%。当前空记录率${eps<x?'低于临界值，第三个选项的价值回升':'高于临界值，第三个选项的价值下降'}。`;
+   }else note='当前次数并非 3 的倍数。这组模型中，独立留空会使部分回升消失，其他位置始终下降。';
+   if(stop>0)note+=` 共出现 ${stop/3} 次回升。`;
+ }else if(n===3&&M===4){
+   note='三条记录各不相同的概率为 1/9。这些记录把三种模型重新拉回平手，仅这一种情况就贡献约 0.009143，已经超过两条记录时的全部价值。';
+ }else if(n%3===0){
+   note=`三种结果次数相同的历史贡献了本次价值的 ${(a.bal/a.v*100).toFixed(2)}%。${a.change>0?'本次确实回升。':'仍不足以令总价值回升。'}长期看，每逢 3 的倍数，价值与上一次的比值趋近 ${DATA.lim[M].toFixed(6)}。`;
+ }else note=`三种结果不可能出现得一样多。本次价值下降。完整记录下，价值最终趋近 0，${M===2?'但从第 18 次开始，每隔 3 次都会回升。':'其间仍会在每个 3 的倍数回升。'}`;
+ set('cycle-reason',note);$('cycle-reason').className='call'+(a.change>0?' warm':' flat');
+ cyclePlot();manual();
+}
+function pickN(v){n=Number.isFinite(v)?v:3;drawCycle();}
+on('n',()=>pickN($('n').valueAsNumber),'change');
+on('n',ev=>{if(ev.key==='Enter')$('n').blur();},'keydown');
+on('prev',()=>pickN(n-1));on('next',()=>pickN(n+1));
+bind('jump','n',v=>pickN(+v));bind('m','m',v=>{M=+v;drawCycle();});
+on('eps',()=>{eps=+$('eps').value/1000;drawCycle();},'input');
+bind('eps-picks','e',v=>{eps=+v/1000;drawCycle();});
+bind('mode','mode',v=>{mode=v;drawCycle();});
+bind('samples','s',v=>{hist=v;manual();});
+on('undo',()=>{hist=hist.slice(0,-1);manual();});
+on('clear',()=>{hist='';manual();});
+bind('add-history','add',v=>{if(hist.length<12)hist+=v;manual();});
+
+function trPlot(rows,k){
+ const id='tr-plot',w=wOf(id),h=207,left=55,bot=h-31,dx=(w-left-2)/21;
+ const cols=rows.map(a=>mid(a[1])),hi=Math.ceil(100*cols[0])/100;
+ const Y=t=>bot-(bot-12)*t/hi;
+ let s='';
+ for(const t of [0,hi/4,hi/2,3*hi/4,hi]){
+   s+=line(left,Y(t),w-2,Y(t))+text(left-6,Y(t)+4,t?+t.toFixed(4):0,'end');
+ }
+ cols.forEach((v,i)=>{
+   let x=left+dx*(i+.5),sel=i+1===k,y=Y(v);
+   s+=`<rect x="${x-dx*.355}" y="${y}" width="${dx*.71}" height="${bot-y}" rx="1.6" fill="${sel?orange:teal}" opacity="${sel?1:.77}"/>`;
+   if(sel||(i%5===0&&Math.abs(k-(i+1))>1))s+=text(x,h-10,i+1,'middle',sel?'strong':'');
+   s+=wrap(x-.5*dx,dx,h,i+1,`${i+1} 个名额，损失约 ${v.toFixed(9)}`);
+ });
+ svg(id,w,h,s,`从 1 项到 21 项的损失，从 ${cols[0].toFixed(8)} 下降到 ${cols[20].toFixed(8)}`);
+ dots(id,w,21,z=>{$('tr-k').value=z;tradeTable();});
+}
+function tradeTable(){
+ const v=DATA.tr[$('truth').value],a=+$('tr-n').value,k=+$('tr-k').value;
+ const row=v.rows[a],u=row[k-1];
+ const J=mid(u[1]),L=mid(u[2]),K=mid(u[3]);
+ set('tk-out',k+' 个');
+ list('tr-risk',[['只学不准',L,L.toFixed(8),blue],['只限名额',K,K.toFixed(8),ind],['两笔相加',L+K,(L+K).toFixed(8),grey],['同时受限',J,J.toFixed(8),orange]]);
+ set('tr-ratio',`同一张表中，同时受限的损失约为单独两项之和的 ${(J/(K+L)).toFixed(5)} 倍。没有名额限制时也仍须从数据学习。`);
+ set('tr-plot-desc',(k<21?`从 ${k} 项增加到 ${k+1} 项，损失减少约 ${Math.max(0,J-mid(row[k][1])).toFixed(8)}。`:'已能使用全部 21 个模型。')+'图中每根柱子都可点选。');
+ trPlot(row,k);
+}
+function trade(){
+ const key=$('truth').value,c=DATA.tr[key],goal=c.rows[4][1][1],n=c.n;
+ html('extra',`${n-4}<small>条记录</small>`);
+ set('tr-meaning',`从 4 条增加到 ${n} 条。${key==='full'?'随着起始数据量增加，长期的额外条数恰为 17。':'若对手继续增加数据，最终单项将无法追平。'}`);
+ list('cost-rows',[['两项的起点',4,'4 条',teal],['只用一项',n,n+' 条',blue]]);
+ const trow=(label,z,rule,color)=>`<tr><td>${label}</td><td><span>[${z[0]},</span> <span>${z[1]}]</span></td><td style="color:${color}">${rule}</td></tr>`;
+ html('crossings',trow('两项 · 4 条',goal,'目标',ink)+trow(`一项 · ${n-1} 条`,c.before,'未达到',orange)+trow(`一项 · ${n} 条`,c.after,'已达到',teal));
+ set('tr-verdict',`${n-1} 条时，损失区间的下端仍高于目标。${n} 条时，连上端都低于目标。因为多出的记录可以忽略，更早也不可能达标。`);
+ tradeTable();free();
+}
+function free(){
+ const p=+$('free-p').value/100000,{p:root,L0,psi}=DATA.geom,g=math.gap(p,L0,psi);
+ set('free-out',(100*p).toFixed(3)+'%');
+ set('free-result',`${p>root?'有可能用更多记录追平。':'无论再给多少记录都无法追平。'}两项在第 4 条时的损失，减去单项已知真相的损失，约为 ${g>0?'+':''}${g.toFixed(8)}。`);
+ $('free-result').className=p>root?'call':'call warm';
+}
+on('truth',trade,'change');on('tr-n',tradeTable,'change');on('tr-k',tradeTable,'input');on('free-p',free,'input');
+function ceiling(){
+ const pow=+$('tol').value,m=+$('levels').value;
+ const label=['仅端点','每隔 1/4','每隔 1/16','连续选择'],grid=[1,4,16,0];
+ const get=(v,g)=>DATA.sr.find(x=>x.exp===pow&&x.grid===g&&x.r===(g===1?2:v));
+ const entry=get(r,m),base=get(2,1).n;
+ const limit='1.'+'0'.repeat(pow-1)+'1';
+ set('limit-label',`三种状态各自的期望损失都不能超过 ${limit}。`);
+ buttons('power','r',r);set('ce-cost',r===2?'1 + x²':'1 + x⁴');
+ set('ce-n',entry.n+' 次');set('ce-baseline',base+' 次');set('ce-saved',base-entry.n+' 次');
+ list('ce-bars',grid.map((g,j)=>[label[j],get(r,g).n,get(r,g).n+' 次',m===g?teal:blue,m===g]));
+ set('ce-verdict',`${entry.n-1} 次时仍有至少一种状态不能达标。${entry.n} 次时已经有一套规则能同时达标。${m===1?'只用端点时，切换二次和四次曲线不改变答案。':'这里比较的是达到同一上限所需的次数。'}`);
+ const b=mid(entry.prob);
+ const pr=b>.999999995&&b<1?'约 1':b===1?'1':fmt(b,8);
+ set('ce-how',`用 ${entry.n} 次观测中的成功数决定是否选 A。少于 ${entry.cut} 次时选 A，多于 ${entry.cut} 次时选 B。恰有 ${entry.cut} 次时，选 A 的概率为 ${pr}。选 A 后还要根据成功数分配强度。`);
+ html('ce-margin',`<b>${entry.n-1} 次</b> 的可行余量至多 ${entry.fail[1]}<br><b>${entry.n} 次</b> 的可行余量至少 ${entry.passage[0]}`);
+ html('ce-table',[2,4].map(v=>`<tr class="${r===v?'selected':''}"><td>1 + x${v===2?'²':'⁴'}</td>${grid.map(g=>`<td>${get(v,g).n}</td>`).join('')}</tr>`).join(''));
+}
+bind('power','r',v=>{r=+v;ceiling();});
+on('tol',ceiling,'change');on('levels',ceiling,'change');
+const fc=DATA.fc;
+const params=()=>exact?25/402:+$('lambda').value/10000;
+function phasePlot(x,z){
+ const id='phase-plot',w=wOf(id),h=229,y=h-30,l=45,r=w-18;
+ const small=zoom===1;
+ const a0=small?.054:.03,a1=small?.063:.10,visible=a0<=x&&x<=a1;
+ const X=t=>l+(r-l)*(t-a0)/(a1-a0),Y=v=>y-(y-10)*(v-(small?1.99:1.6))/(small?.12:.7);
+ buttons('phase-view','zoom',zoom);
+ set('phase-desc',small?'放大后横轴从 0.054 到 0.063。'+(visible?'虚线标出当前读数。':'所选的 λ 在图外，可切回全图。'):'横轴为 λ。两条灰色虚线是门槛。橙色区间很窄，可放大查看。');
+ let s='';
+ for(const a of (small?[2,2.025,2.05,2.075,2.1]:[1.6,1.8,2,2.2])){
+    s+=line(l,Y(a),r,Y(a))+text(l-6,Y(a)+4,a.toFixed(small?3:1),'end');
+ }
+ for(const t of (small?[.054,.057,.06,.063]:[.03,.04,.05,.06,.07,.08,.09,.1])){
+   if(small||w>=337||t===.03||t===.05||t===.07||t===.1)s+=text(X(t),h-10,t.toFixed(small?3:2));
+ }
+ for(const t of (small?[.0625]:[fc.left,.0625])){
+    s+=line(X(t),5,X(t),y,grey,.9,'3 3');
+ }
+ const pts=(start,end,n,which='lo')=>Array.from({length:n+1},(_,i)=>{
+   const v=start+(end-start)*i/n;
+   return [X(v),Y(math.phase(v,fc)[which])];
+ });
+ const join=a=>a.map(p=>p.join(',')).join(' ');
+ const stroke=(a,c,d)=>`<polyline points="${join(a)}" stroke="${c}" fill="none" stroke-width="${d}"/>`;
+ const lo=pts(fc.right,.0625,72),hi=pts(fc.right,.0625,72,'hi');
+ s+=stroke(pts(a0,fc.right,70),teal,2.6)+stroke(pts(.0625,a1,55),teal,2.6);
+ s+=`<polygon points="${join([...lo,...hi.slice().reverse()])}" fill="${orange}" opacity=".45"/>`;
+ s+=stroke(lo,orange,1.3)+stroke(hi,orange,1.3);
+ if(visible)s+=line(X(x),9,X(x),y,ink,1.2,'2 2');
+ if(visible)for(const t of z.kind==='band'?[z.lo,z.hi]:[z.lo]){
+    s+=`<circle cx="${X(x)}" cy="${Y(t)}" r="4.7" stroke="white" stroke-width="1.3" fill="${z.kind==='band'?orange:teal}"/>`;
+ }
+ const q=25/402;
+ s+=`<circle cx="${X(q)}" cy="${Y(fc.anchors[1][1])}" r="3" fill="${teal}"/>`;
+ svg(id,w,h,s,small?'横轴为 λ，放大 0.054 至 0.063 的范围。':'横轴为 λ，纵轴为最坏倍数。第一道门槛约为 0.03836，第二道为 0.06250。');
+}
+
+const presets=[[100,50],[100,207],[100,0]];
+function bound(){
+ const l=+$('ell').value/10000,z=+$('known').value/10000,a=l+z;
+ const v=math.envelope(fm,l,z),ex=mid(fc.example.J);
+ const pi=fm===2?presets.findIndex(([x,y])=>l===x/10000&&z===y/10000):-1;
+ buttons('fm','fm',fm);buttons('finite-presets','id',pi);
+ set('ell-out',l.toFixed(4));set('z-out',z.toFixed(4));
+ set('naive',a.toFixed(5));set('phi',v.v.toFixed(8));
+ set('phi-factor',a?(v.v/a).toFixed(5)+' 倍':'无定义');
+ const rows=[['两笔相加',a,a.toFixed(8),blue]];
+ if(pi===0)rows.push(['131 列例子',ex,ex.toFixed(8),teal]);
+ rows.push(['上确界',v.v,v.v.toFixed(8),orange]);
+ list('fin-bars',rows);
+ const more=v.v>a+2e-14;
+ const msg=pi===0?`这张表只看 4 条记录。即使两笔预算分别控制在 0.010 与 0.005，总损失仍达 ${ex.toFixed(9)}，是预算之和的 ${(ex/a).toFixed(5)} 倍。`:
+  (more?`直接相加低估了最坏风险。两笔预算都满足时，总损失仍可能超过它们的和。`:
+  !a?'两笔预算都是零，总损失也只能是零。此时不能用比值衡量。':
+  Math.abs(a-v.v)<2e-14?'两笔之和正好给出了最紧的统一上界。':'在当前条件下，直接相加给出的上界偏宽。');
+ set('fin-verdict',msg);$('fin-verdict').className=more?'call warm':'call';
+ const notes={
+  zero:'零风险可由完全相同的候选模型实现。',
+  known:'学习预算是零，此时上确界还受到候选模型间最大差异的限制。',
+  cap:'预算已经足够大。即使进一步放宽两笔限制，上确界也不会再增加。',
+  exact:'最坏情形可由真分布在候选表内的构造逼近。增加第二笔预算不会改变答案。',
+  slack:'第二笔预算已足够宽。保持第一笔预算不变，放宽第二笔预算不再有帮助。',
+  both:'两笔预算都在起作用。收紧其中任何一笔，上确界都会下降。'
+ };
+ set('fin-tip',notes[v.name]+' 上确界允许有限表的大小和观测次数变化，某一张有限表未必恰好达到它。');
+}
+function phase(){
+ const x=params(),z=math.phase(x,fc);
+ buttons('lambda-cases','x',exact?'25/402':x);
+ set('lambda-out',exact?'25/402 ≈ 0.062189':x.toFixed(4));
+ $('lambda').setAttribute('aria-valuetext',$('lambda-out').textContent);
+ let reason;
+ if(z.kind==='point'){
+   const u=mid(fc.saddle[2]);
+   reason=`这是一个已经单独求解的点。证明中，要在两张长度分别为 19、20 的权重表间随机化，前者概率约为 ${(100*u).toFixed(4)}%。这两个长度指对偶问题中的权重个数，与实际候选模型数不同。`;
+ }else if(z.kind==='pair'){
+   reason=`此处只需研究不超过两个正分量的对偶权重。较大权重约为 ${z.q.toFixed(6)}。这条公式只验证到 λ 约为 0.05475229，不能一直沿用到第二道门槛。`;
+ }else if(z.kind==='first'){
+   reason='低于第一道门槛 0.03835660…，增加名额尚不能改善最坏情形的一阶倍数。这个结论只描述极限，具体数据表仍可能受益。';
+ }else if(z.kind==='last'){
+   reason='从第二道门槛 0.0625 开始，可以直接计算 1 + 1/(16λ)。门槛处为两倍，λ 越大就越接近 1。';
+ }else{
+   reason='这里用已求解的点、弦线与切线给出上下界。这是数值显示的范围。贴近第二道门槛的左侧还有局部刻画，目前没有覆盖全段的简式。可点 25/402 查看其中一个已核验点。';
+ }
+ set('phase-info',z.kind==='band'?`最坏倍数约在 ${(Math.floor(1e6*z.lo)/1e6).toFixed(6)} 到 ${(Math.ceil(1e6*z.hi)/1e6).toFixed(6)} 之间。`:`最坏倍数约为 ${z.lo.toFixed(10)}。`);
+ $('phase-info').className=z.kind==='band'?'call warm':'call';
+ set('phase-note',reason);
+ phasePlot(x,z);
+}
+bind('fm','fm',v=>{fm=+v;bound();});
+bind('finite-presets','id',v=>{fm=2;[$('ell').value,$('known').value]=presets[+v];bound();});
+on('ell',bound,'input');on('known',bound,'input');
+bind('phase-view','zoom',v=>{zoom=+v;phase();});
+on('lambda',()=>{exact=false;phase();},'input');
+bind('lambda-cases','x',v=>{exact=v==='25/402';$('lambda').value=Math.round((exact?25/402:+v)*10000);phase();});
+const render={cycle:drawCycle,trade,ceil:ceiling,fin:()=>{bound();phase();}};
+const panels=Object.keys(render);
+function draw(){render[state]();}
+function choose(tab,focus=false){
+ state=panels.includes(tab)?tab:'cycle';
+ for(const item of panels){
+    const selected=item===state,b=$('t-'+item);
+    $(item).hidden=!selected;b.tabIndex=selected?0:-1;
+    b.setAttribute('aria-selected',String(selected));
+ }
+ if(focus)$('t-'+state).focus();
+ draw();
+}
+for(const [i,id] of panels.entries()){
+ on('t-'+id,()=>choose(id));
+ on('t-'+id,e=>{
+    let x={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:3}[e.key];
+    if(x===undefined)return;
+    e.preventDefault();choose(panels[(x+4)%4],true);
+ },'keydown');
+}
+on('reset',()=>{
+ if(state==='cycle'){M=4;n=3;eps=0;mode='ratio';hist='ABC';}
+ if(state==='trade'){$('truth').value='full';$('tr-n').value=4;$('tr-k').value=2;$('free-p').value=83722;}
+ if(state==='ceil'){r=2;$('levels').value=0;$('tol').value=6;}
+ if(state==='fin'){zoom=0;fm=2;$('ell').value=100;$('known').value=50;exact=false;$('lambda').value=500;}
+ for(const e of $(state).querySelectorAll('details'))e.open=false;
+ draw();
+});
+let sched;
+window.addEventListener('resize',()=>{cancelAnimationFrame(sched);sched=requestAnimationFrame(draw);});
+function initial(){choose(location.hash.slice(1).replace(/^t-/,''));}
+window.addEventListener('hashchange',initial);
+initial();
+})();
+
+</script>
+</body></html>

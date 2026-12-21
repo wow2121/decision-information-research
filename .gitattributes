@@ -1,0 +1,4 @@
+/research/** -text
+*.md text eol=lf
+/SHA256SUMS text eol=lf
+/.gitattributes text eol=lf

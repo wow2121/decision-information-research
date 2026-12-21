@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;object-src 'none';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>从报价到信息结构 · 决策与信息研究</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f42;--muted:#4d6473;--line:#d2dfdf;--blue:#235b80;--pale:#ebf3f4;--sea:#006c60;--sea2:#075951;--orange:#a9431c;--sand:#faf2e9;--bg:#f4f7f6;--violet:#555394}
+body{margin:0;font:16px/1.76 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--orange)}p,h1,h2,h3,figure{margin:0}strong{font-weight:680}
+button,input,select{font:inherit;color:inherit;accent-color:var(--sea);font-variant-numeric:tabular-nums}
+button,select,input[type=number]{border:1px solid #bdcecf;border-radius:7px;background:white;min-height:40px;padding:5px 13px}
+button,select,summary{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--sea);background:#f4fbf9}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #b85b2d;outline-offset:3px}input[type=range]{display:block;margin:5px 0 0;width:100%;height:26px;cursor:pointer}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--sea2);border-color:var(--sea2);color:white;font-weight:bold}
+button.active,button.active:hover{background:var(--pale);border-color:var(--sea);color:var(--sea2);font-weight:bold}
+[hidden]{display:none!important}.shell{width:min(1160px,92%);margin:0 auto}.header{background:white;border-bottom:1px solid var(--line)}
+.bar,.row,.between,.tools,.pager,.leg,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,.between{justify-content:space-between}.bar{padding:17px 0 14px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:720;letter-spacing:.05em;color:var(--ink);text-decoration:none}.logo svg{width:34px;height:29px}.small,.links,figcaption,.foot{font-size:14px;color:var(--muted)}
+.tools,.leg,.links{font-size:14px}.tools{gap:7px}.tools button,.tools select{min-height:35px;padding:4px 11px}
+#tabs{display:flex;gap:35px}#tabs button{padding:11px 0 13px;border:0;border-radius:0;background:none;color:var(--muted);font-weight:630;position:relative;letter-spacing:.01em}
+#tabs button[aria-selected=true]{color:var(--sea)}#tabs button[aria-selected=true]:after{position:absolute;content:'';left:0;right:0;bottom:-1px;border-bottom:3px solid var(--sea)}
+#tabs small{font-size:12px;margin-right:8px;opacity:.8}.titlebox{padding:28px 0 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}.titlebox>div{max-width:888px}
+h1{font-size:clamp(26px,3.05vw,36px);line-height:1.39;letter-spacing:-.03em;margin:0 0 8px;font-weight:730}h2{font-size:21px;line-height:1.52;letter-spacing:-.022em}h3{font-size:16px;line-height:1.65}
+.titlebox p{color:var(--muted)}.titlebox>a{white-space:nowrap;font-size:14px;flex-shrink:0}
+.mainGrid{display:grid;grid-template-columns:minmax(275px,.86fr) minmax(0,2fr);gap:19px;align-items:stretch}
+.card{background:white;padding:24px 27px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.stack{display:grid;gap:19px}.section{margin-top:19px}.controls label,.label{display:block;font-size:14px;font-weight:700}
+.controls{display:flex;flex-direction:column;gap:15px}.controls h2{font-size:18px}.control{border-top:1px solid var(--line);padding-top:13px}.control p{font-size:13px;color:var(--muted);line-height:1.68;margin-top:4px}
+.controls select{width:100%;margin:6px 0 0}.bound{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:8px}.chips button{font-size:14px;padding:5px 11px;min-height:36px;flex:1 0 auto}
+output{font-size:16px;font-weight:700;color:var(--sea)}.pager{gap:6px;margin:7px 0 3px}.pager button{font-size:16px;min-width:43px;padding:3px 10px}.pager input{width:95px;flex:1;text-align:center;padding:3px 6px}
+.data{display:grid;grid-template-columns:1.05fr 1.05fr .97fr;gap:14px;margin-bottom:21px}
+.data>div{min-width:0;padding-left:17px;border-left:1px solid var(--line)}.data>div:first-child{border:0;padding-left:0}
+.data span,.big span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.data b,.big b{display:block;font:680 clamp(22px,2.35vw,30px)/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:-.027em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+.data b.up,.up{color:var(--orange)}.data b.down,.down{color:var(--blue)}.data b.good,.good{color:var(--sea)}
+.big b{font-size:32px}.big b small{font:600 15px "Microsoft YaHei",sans-serif;letter-spacing:0;color:var(--muted);margin-left:5px}
+.chartTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0}.chart>svg{width:100%;height:auto;display:block;overflow:visible}.chart svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;fill:var(--muted);font-size:12px}
+.chart text.strong{font-weight:bold;fill:var(--ink)}.chart svg .click{cursor:pointer}.chart .click:hover{opacity:.13}
+.leg{gap:13px;font-size:13px;color:var(--muted)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:baseline;margin-right:5px}
+.call{background:#eaf4f1;color:#18564f;padding:13px 17px;border-radius:8px;font-size:15px;margin-top:14px}.call.warm{background:var(--sand);color:#8d3f1d}.call.flat{background:var(--pale);color:var(--ink)}
+.links{gap:12px 25px;margin-top:17px}.call a{color:inherit}.line{height:1px;background:var(--line);margin:16px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}.split>.pane+ .pane{padding-left:25px;border-left:1px solid var(--line)}.pane{min-width:0}.pane p{margin:8px 0}.pane input[type=number]{width:134px;max-width:100%}
+.control .row label{display:inline}.section h2{margin-bottom:9px}.history{min-height:39px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0}
+.history span{line-height:32px;min-width:32px;text-align:center;color:white;background:var(--blue);border-radius:5px;font-weight:bold;font-size:14px}.history span:nth-of-type(n+1)[data-tag=B]{background:var(--sea)}.history span[data-tag=C]{background:var(--violet)}
+.details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.details summary{font-size:15px;font-weight:650;color:var(--sea)}.details p{margin:10px 0;color:var(--muted);font-size:14px}
+.list{display:grid;gap:12px;margin:16px 0}.rate{display:grid;grid-template-columns:104px 1fr minmax(66px,auto);align-items:center;gap:12px;font-size:14px;font-weight:570}
+.rate .meter{height:18px;background:#edf2f4;border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.rate b{font-family:"Segoe UI",sans-serif;text-align:right;font-size:16px;white-space:nowrap}.rate.sel{color:var(--sea)}
+.tableWrap{max-width:100%;overflow:auto;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 7px 9px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:570;background:var(--bg)}
+td:first-child,th:first-child{text-align:left}tr.selected td{background:#eaf4f1;font-weight:bold;color:var(--sea2)}td button{min-height:31px;padding:2px 10px}td strong{font-size:15px}caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:5px}
+.flex1{flex:1}.foot{margin-top:30px;border-top:1px solid var(--line);padding:22px 0 30px}.foot p{max-width:810px}#reset{border:0;background:none;color:var(--sea);font-weight:600;min-height:29px;padding:2px 0}
+.eyebrow{font-size:13px;color:var(--sea);font-weight:700}.mono{font-variant-numeric:tabular-nums;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.subbox{padding:14px 17px;background:var(--bg);border-radius:9px}.subbox .big b{font-size:25px}.label+input[type=number]{width:100%}
+@media(max-width:930px){.mainGrid{grid-template-columns:minmax(235px,.91fr) minmax(0,1.9fr);gap:13px}.card{padding:19px}.rate{grid-template-columns:84px 1fr auto;gap:8px}#tabs{gap:20px}.data{gap:9px}.data>div{padding-left:8px}.data b{font-size:21px}.titlebox{display:block}.titlebox>a{display:inline-block;margin-top:8px}.split{gap:16px}.split>.pane+.pane{padding-left:17px}}
+@media(max-width:730px){.shell{width:min(93%,580px)}.mainGrid,.split{grid-template-columns:1fr}.mainGrid{gap:12px}.split>.pane+.pane{border:0;border-top:1px solid var(--line);padding:16px 0 0}.bar{padding:12px 0 9px}.logo{font-size:14px;gap:6px}.logo svg{width:28px}.titlebox{padding:18px 0 12px}.titlebox p{font-size:14px}.titlebox>a{margin-top:2px}.card{padding:16px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}.controls>.between,.controls>.small,.controls>.wide,.controls>.call{grid-column:1/-1}.control{padding-top:9px}.chips button{padding:4px 7px;font-size:13px}.pager button{min-width:35px;padding:4px 7px}.pager input{min-width:43px}.controls h2{font-size:16px}.controls .small{font-size:13px}.data{grid-template-columns:1fr 1fr;gap:12px}.data>div:last-child{grid-column:1/-1;padding-left:0;display:flex;align-items:center;gap:12px;border:none}.data>div:last-child span{margin:0}.data b{font-size:23px}.section{margin-top:13px}.rate{font-size:13px;grid-template-columns:minmax(65px,auto) 1fr auto}.rate b{font-size:14px}#tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#tabs button{font-size:14px;text-align:left;padding:7px 0 9px}#tabs small{margin-right:5px}#tabs button[aria-selected=true]:after{bottom:2px}.controls .chips{margin-top:4px;gap:5px}h2{font-size:19px}.small,figcaption{font-size:13px}table{font-size:13px}}
+@media(max-width:405px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.data b{font-size:19px}#tabs button{font-size:13px}.card{padding:14px}.pager{gap:4px}.pager button{min-width:31px}.bar{gap:4px}.header .small{font-size:12px}.inputs label{font-size:12px}.tools button{padding:3px 8px}.chips button{font-weight:600}input,select{max-width:100%}}
+@media(max-width:940px){#trade .tableWrap td,#trade .tableWrap th{padding:7px 5px}#crossings td:nth-child(2){white-space:normal;font-size:13px}#crossings td span{white-space:nowrap;display:inline-block}#trade .tableWrap td:first-child{white-space:normal}}@media(max-width:365px){#crossings td span{font-size:12px}#trade .tableWrap td{padding-left:3px;padding-right:3px}#trade .tableWrap th{font-size:12px}}@media print{.shell{width:100%}body{background:white}.card{break-inside:avoid}button,input,select,.tools,.links,#tabs{display:none!important}.mainGrid{display:block}.chart{max-width:670px}.card+.card{margin-top:12px}*{print-color-adjust:exact}}
+
+h1,h2{text-wrap:balance}.data b em.unit{display:inline;margin-left:4px}.chart svg .guide{stroke:#cedbdd;stroke-width:1}.chart svg .axis{stroke:#90a7ae;stroke-width:1}
+.chart .touch{cursor:crosshair}.chart svg text.hi{font-weight:700;fill:var(--ink)}.subtle{font-weight:400;color:var(--muted);font-size:13px}
+.sea{color:var(--sea)}.hot{color:var(--orange)}.sky{color:var(--blue)}
+.data b em{font:700 15px "Microsoft YaHei UI",sans-serif;letter-spacing:0;white-space:nowrap;margin-left:6px}.subbox>p{margin-top:4px}.call b{font-weight:bold}.control .between{gap:4px}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.stat b{font-size:21px}
+.blip,.matrix{display:grid;gap:3px;align-items:center;text-align:center;grid-template-columns:repeat(5,1fr);font:600 14px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif}.matrix span{background:#edf2f4;border-radius:4px;padding:7px 0}.matrix .hd{background:none;font-weight:400;font-size:12px;color:var(--muted)}.matrix .m1{background:#c8e4df;color:var(--sea2)}.matrix .m2{color:white;background:var(--sea2)}.matrix .m0{color:#718994;font-weight:400}
+.data>div{position:relative}.ill{background:#fff6eb;border-radius:10px;padding:13px 16px}.control b{font-weight:700}.scale{font:650 14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}.rate{grid-template-columns:minmax(77px,auto) 1fr auto}
+.control .chips.two button{flex:1 1 40%}.tools label{font-weight:600}.tally{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:15px}
+.tally>div{padding:9px 16px;background:#f1f6f7;border-radius:8px}.tally strong{font-size:19px}.tableWrap{scrollbar-width:thin}
+#costs .rate{grid-template-columns:97px 1fr 64px}.data.tight b{font-size:clamp(20px,2.08vw,28px)}
+#seq{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}#seq button{min-height:35px;font:640 14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;padding:5px 9px}#seq button:hover,#seq button:focus-visible{border-color:currentColor}
+#seq button.y{background:#eaf5f1;color:var(--sea2);border-color:#c0dfd6}#seq button.n{background:#fdf3eb;color:#8d3f1d;border-color:#efdaca}#seq button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+sub,sup{font-size:.73em;line-height:0}.small .math,.math{font-family:"Cambria Math","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:930px){.control select{font-size:14px;padding-left:6px}.data.tight b{font-size:19px}.data b em{display:block;font-size:14px;margin-left:0}}
+@media(max-width:730px){.controls>.wide{grid-column:1/-1}.data b em{display:inline;font-size:13px;margin-left:4px}.control .chips.two button{min-width:0;font-size:13px}.stat b{font-size:18px}.matrix span{padding:6px 0}.matrix .hd{font-size:11px}.twin{gap:10px}.control select{font-size:14px;padding-left:8px;width:100%}.control .bound{font-size:11px}select{max-width:100%;min-width:0}.controls .control{min-width:0}.controls .control p{font-size:12px}.rate{gap:7px}.chartTop h2{font-size:17px}.card .chart svg text{font-size:12px}}
+@media(max-width:430px){.data b em{display:block;margin:4px 0 0}.stat b{font-size:15px}.stat{font-size:13px;gap:4px}.matrix{font-size:12px;gap:2px}.matrix .hd{font-size:11px}.controls label{font-size:13px}output{font-size:14px}.controls h2{font-size:16px}.titlebox h1{font-size:24px}#costs .rate{grid-template-columns:85px 1fr 60px}.control select{font-size:13px}.tally{gap:9px}.tally>div{font-size:13px;padding:6px 10px}.tally strong{font-size:15px}}
+.rate.risk{grid-template-columns:78px 1fr 83px}#choice-data b{font-size:clamp(17px,1.77vw,23px)}#n-real{font-size:clamp(25px,3vw,32px)}
+@media(min-width:731px) and (max-width:900px){#tabs{gap:17px}#tabs button{font-size:14px}#choice-data b{font-size:15px}}
+@media(max-width:730px){#choice-data b{font-size:16px}#tabs button:last-child{grid-column:1/-1}#tabs button:last-child[aria-selected=true]:after{right:51%}}
+@media(max-width:365px){#choice-data b{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="shell">
+<div class="bar">
+<a class="logo" href="从这里开始.html"><svg aria-hidden="true" viewBox="0 0 34 29"><path stroke="#225d80" stroke-width="3.5" fill="none" d="M1 12h32"/><path fill="#206288" d="M3 14h5v8H3zm8 0h5v13h-5zM27 14h5v7h-5z"/><path fill="#b74a21" d="M19 1h5v10h-5z"/></svg>决策与信息研究</a>
+<div class="row small"><a href="从这里开始.html">阅读指南</a><button id="reset" type="button">重置本页</button></div>
+</div>
+<nav id="tabs" aria-label="五个实验" role="tablist">
+<button role="tab" id="tab-price" aria-controls="price" aria-selected="true"><small>01</small>一口价</button>
+<button role="tab" id="tab-scan" aria-controls="scan" aria-selected="false"><small>02</small>逐次报价</button>
+<button role="tab" id="tab-test" aria-controls="test" aria-selected="false"><small>03</small>检查两次回答</button>
+<button role="tab" id="tab-repeat" aria-controls="repeat" aria-selected="false"><small>04</small>再看一份信号</button>
+<button role="tab" id="tab-choice" aria-controls="choice" aria-selected="false"><small>05</small>改变先验</button>
+</nav></div></header>
+<main class="shell">
+<noscript>请在浏览器中启用 JavaScript，以便在本地计算五个实验。</noscript>
+<section id="price" role="tabpanel" aria-labelledby="tab-price">
+<div class="titlebox"><div><h1>同样的价格，背后可以是怎样的信号？</h1>
+<p>你是出题人。两位预测者各有自己的信息。看信号前，他们要决定是否付费，把只能猜一个结果的权利升级为可以报告概率。费用相等时算购买。</p></div><a href="只看买不买能还原多少信息.pdf#page=3">读例子 · 第 3 页 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls"><div class="between"><h2>试着把先验改成一半</h2></div>
+<div class="control"><div class="between"><label for="prior">状态 1 的先验概率</label><output id="prior-v" for="prior"></output></div>
+<input type="range" min="0" max="100" step="1" value="60" id="prior">
+<div class="chips" id="quick-p"><button data-value="40">40%</button><button data-value="50">50%</button><button data-value="60">60%</button></div></div>
+<div class="control"><div class="between"><label for="fee">升级费用</label><output id="fee-v" for="fee"></output></div>
+<input type="range" min="0" max="250" step="1" value="150" id="fee"><div class="bound"><span>免费</span><span>0.250</span></div></div>
+<div class="subbox wide small"><h3>买到的权利</h3><p>结果只有 0 和 1。若结果是 1，报 0.7 会被扣掉 (1 − 0.7)²，报 0 会被扣掉 1。我们假定预测者按期望扣分做决定。</p></div>
+</aside>
+<article class="card">
+<div class="data" id="price-data" aria-live="polite"></div>
+<div class="chartTop"><h2>愿付上限随先验怎样变</h2><div class="leg"><span><i style="background:var(--sea)"></i>甲</span><span><i style="background:var(--orange)"></i>乙</span><span>┄ 费用</span></div></div>
+<div class="chart" id="price-chart"></div><p class="small">点图改变先验。曲线拐角对应某种信号恰好会使预测者改变猜测。</p>
+<div class="call" id="price-call"></div>
+</article></div>
+<article class="card section"><div class="split">
+<div class="pane"><h2>一份信号是怎样生成的</h2><p class="small">“高”和“低”是两种可能的信号。每列给定状态，每行是一种信号。最后一列把状态 1 的概率除以状态 0 的概率，称为似然比。</p>
+<div id="price-table" class="tableWrap"></div>
+<p class="small">在状态 0 下看，甲的两个似然比是 1/2、3/2，各占一半。乙的是 2/3、2，概率为 3/4、1/4。两套分布的搬运距离为 5/12。</p>
+</div><div class="pane"><h2>第三种状态会带来什么变化</h2>
+<p class="small">三种状态等可能。下面是两套试验在状态 0 下的概率，每格数字除以 6。行、列分别是另两个状态相对于状态 0 的似然比。</p>
+<div id="tables" class="twin"></div><p class="small">两表的行和、列和以及每条反对角线之和都相同。若只猜“是状态 0 吗”，另两种状态等权混合，任何费用都区分不了它们。改为预测全部三种状态，升级费定为 0.260。</p>
+<div class="call" id="three-call"></div></div>
+</div>
+<div class="links"><a href="只看买不买能还原多少信息.pdf#page=4">核对三状态例子</a><a href="只看买不买能还原多少信息.pdf#page=8">不同问法的最坏误差</a><button class="flex1jump" data-goto="scan">试着从回答还原信号 →</button></div></article>
+</section>
+<section id="scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+<div class="titlebox"><div><h1>只知道买或不买，能拼回多少信息？</h1>
+<p>计算机扮演预测者。你选择隐藏的信号和先验网格。每次报价只返回一个购买决定。还原程序看不到原始信号，也收不到精确价格。</p></div><a href="只看买不买能还原多少信息.pdf#page=15">读调价方法 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls"><div class="between"><h2>无噪声实验</h2></div>
+<div class="control"><label for="base">隐藏的信号</label>
+<select id="base"><option value="a">甲 · 两种结果</option><option value="b">乙 · 两种结果</option><option value="c" selected>丙 · 四种结果</option><option value="flat">无信息</option><option value="end">两个端点</option><option value="spread">十七个等权点</option></select>
+</div><div class="control"><label for="grids">网格间隔数 K</label>
+<select id="grids"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select></div>
+<div class="control wide"><h3>两种逐次调价的总次数</h3>
+<div class="list" id="costs"></div><p id="cost-call"></p></div>
+<div class="subbox wide small"><h3>省下的询问来自哪里</h3><p>一种方法在每个位置从头二分。另一种先用前两个位置的最高成交档位预估下一档，再向两侧之一搜索。两种方法都使用刚得到的回答。</p></div>
+</aside>
+<article class="card">
+<div class="data tight" id="scan-data" aria-live="polite"></div>
+<div class="chartTop"><h2>还原的累积分布</h2><div class="leg"><span><i style="background:var(--sea)"></i>真实</span><span><i style="background:var(--orange)"></i>还原</span><span><i style="background:#dbddd0"></i>两者的差</span></div></div>
+<div class="chart" id="scan-chart"></div>
+<div class="call" id="scan-call"></div>
+<details class="details"><summary>展开隐藏的分布和校验方法</summary><div id="dist-box"></div>
+<p>每个先验的答案先用分数精确算出，页面只用它回答当前的报价。由得到的档位做差分、解线性方程、排序并恢复均值。误差等于两条分布函数之间的面积，即一阶搬运距离 W₁。页面采用浮点运算，附带的 Python 程序用有理数核对答案和残差。</p></details>
+</article></div>
+<article class="card section">
+<div class="between"><h2>逐条查看一个位置的提问</h2>
+<div id="mode" class="tools"><button data-value="0" aria-pressed="true">跨位置预估</button><button data-value="1" aria-pressed="false">逐点二分</button></div></div>
+<div class="split">
+<div class="pane"><div class="between"><label for="location">先验位置</label><output id="location-v" for="location"></output></div>
+<input type="range" id="location" min="0" max="64" value="23"><div class="bound"><span>状态 1 占 2/3</span><span>状态 1 占 1/3</span></div>
+<p class="small" id="location-info"></p><p class="small" id="location-explain"></p></div>
+<div class="pane"><div class="between"><b id="scan-count"></b><span class="small">点选档位看费用</span></div>
+<div id="seq"></div><div class="subbox small" id="location-ask" aria-live="polite"></div></div></div>
+</article>
+<article class="card section">
+<div class="between"><h2>如果有时会按错，网格越细越好吗？</h2>
+<div class="tools"><label for="budget">回答预算</label><select id="budget"><option value="4096">4,096</option><option value="65536" selected>65,536</option><option value="1048576">1,048,576</option></select></div></div>
+<div class="split"><div class="pane"><p class="small">本段单独模拟丙，所有位置都报 0.25。按逻辑斯蒂模型独立作答，尺度 0.1。把总预算尽量均分，每个设计模拟 400 次。点行查看波动。</p><div id="noise-list" class="list"></div></div>
+<div class="pane"><div class="call flat" id="noise-call"></div><div id="noise-stat" class="small"></div><p class="small">细分位置会减少每个位置的重复次数。还原时用到相邻价格的差，波动也会被放大。这里比较的只是六种网格和给定还原法。</p></div></div>
+<div class="links"><a href="只看买不买能还原多少信息.pdf#page=31">无噪声的计算核验</a><a href="只看买不买能还原多少信息.pdf#page=34">带噪声的模拟</a><button data-goto="test">检验回答能否同时成立 →</button></div>
+</article></section>
+<section id="test" role="tabpanel" aria-labelledby="tab-test" hidden>
+<div class="titlebox"><div><h1>先拒绝，后购买，两次回答能同时成立吗？</h1>
+<p>同一个预测者面对同一套信号。第一次状态 1 的先验是 1/2，第二次降至 10/21。每次决定所用的愿付额允许偏离理论值，偏离方向可以不同。</p></div><a href="只看买不买能还原多少信息.pdf#page=37">读精确边界 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls"><div class="between"><h2>设定两次费用和容忍度</h2></div>
+<div class="control"><div class="between"><label for="first">第一次拒绝</label><output id="first-v" for="first"></output></div>
+<input id="first" type="range" min="120" max="170" value="150"><div class="bound"><span>0.120</span><span>0.170</span></div></div>
+<div class="control"><div class="between"><label for="second">第二次购买</label><output id="second-v" for="second"></output></div>
+<input id="second" type="range" min="120" max="210" value="190"><div class="bound"><span>0.120</span><span>0.210</span></div></div>
+<div class="control wide"><div class="between"><label for="slip">每次最多偏离</label><output id="slip-v" for="slip"></output></div><input id="slip" type="range" min="0" max="3000" value="1000" step="1">
+<div class="chips" id="tem"><button data-value="0">精确</button><button data-value="1000">0.010</button><button data-value="1500">0.015</button></div></div>
+<div class="small wide" id="trial-short" aria-live="polite"></div>
+</aside>
+<article class="card">
+<div class="data tight" id="test-data"></div>
+<div class="chartTop"><h2>第二次购买还差多少</h2></div>
+<div class="leg"><span><i style="background:var(--sea)"></i>理论愿付额上界</span><span><i style="background:var(--orange)"></i>购买所需下限</span></div>
+<div class="chart" id="test-chart"></div><p class="small">横轴是每次最多偏离多少。绿色线必须严格高于橙色线。点图改变容忍度。</p>
+<div class="call" id="test-call"></div>
+</article></div>
+<article class="card section"><div class="split">
+<div class="pane"><h2 id="cert-title"></h2><div id="cert" aria-live="polite"></div></div>
+<div class="pane"><h2>为什么可以排除所有其他信号</h2>
+<p class="small">假定似然比在 1/2 到 2 之间，状态 0 下的均值是 1。这个范围内允许任意分布。对这里的费用，给定第一次愿付额的上限，第二次的极端值由只取 1/2 和另一个数的分布给出。正文第 37 页用一条共用的支撑直线证明这件事。</p>
+<p class="small">恰好持平时购买，所以“拒绝”必须严格低于费用。分界点只能逼近。矛盾只能排除这一组模型假设，不能据此断定谁说了假话。</p>
+</div></div>
+<div class="links"><a href="只看买不买能还原多少信息.pdf#page=36">任意有限份记录的检验</a><a href="只看买不买能还原多少信息.pdf#page=38">核对默认例子的精确临界值</a><button data-goto="repeat">改用另一种追问 →</button></div>
+</article></section>
+<section id="repeat" role="tabpanel" aria-labelledby="tab-repeat" hidden>
+<div class="titlebox"><div><h1>第二次，改先验还是多看一份信号？</h1>
+<p>这两套试验的第一口价严格相等。方案一保持先验，预测前看两份在给定状态下独立的信号。方案二仍看一份，把状态 1 相对状态 0 的先验比减半。观察两种追问各自能拉开多大价差。</p></div><a href="同一个问题问几次才够.pdf">读完整推导 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls"><div class="between"><h2>把信号逐渐调弱</h2></div>
+<div class="control"><label for="odds">初始先验比</label><select id="odds"><option value="1/5">1 比 5</option><option value="1/10">1 比 10</option><option value="1/20">1 比 20</option></select></div>
+<div class="control"><label for="shape">下端偏移倍数</label><select id="shape"><option value="5/4">1.25 倍</option><option value="3/2" selected>1.50 倍</option><option value="7/4">1.75 倍</option></select></div>
+<div class="control wide"><div class="between"><label for="level">信号幅度 t</label><output id="level-v" for="level"></output></div><input type="range" min="1" max="15" value="5" id="level">
+<div class="bound"><span>强 · 1/2</span><span>弱 · 1/32768</span></div>
+<div class="chips"><button id="larger">增大一倍</button><button id="halve">减半</button></div>
+</div>
+<div class="subbox wide small"><h3>两个旋钮各改变什么</h3><p>第一套试验的似然比为 1 ± t，各占一半。第二套降低下端，再算出另一个点和权重，保持均值为 1，且精确匹配第一口价。</p></div></aside>
+<article class="card">
+<div class="data tight" aria-live="polite" id="repeat-data"></div>
+<div class="chartTop"><h2>第二口价的绝对差距</h2><div class="leg"><span><i style="background:var(--sea)"></i>多看一份</span><span><i style="background:var(--orange)"></i>改先验</span></div></div>
+<div class="chart" id="repeat-chart"></div><p class="small">每向右走一格，信号幅度减半。纵轴为对数刻度。点图切换幅度。</p>
+<div class="call" id="repeat-call"></div>
+</article></div>
+<article class="card section"><div class="split"><div class="pane"><h2>把两套试验摊开</h2><div id="pair-table" class="tableWrap"></div><div class="small" id="pair-side"></div></div>
+<div class="pane"><h2>多看一份会吃亏吗？</h2><p class="small" id="ratio-side"></p><p class="small">这里比较的是研究者辨认两套试验的难度。预测者得到更多可用信息时，可以选择忽略它。图中的线不能用来评价预测者本人的收益。</p><p class="small">本段允许似然比低至 1/8。共 135 对试验，用分数算完价差再显示。若先把两个价格舍入成小数再相减，最小的差可能会变成零。</p></div></div>
+<div class="links"><a href="同一个问题问几次才够.pdf">同一个问题问几次才够</a><button data-goto="choice">试试两套已知候选 →</button><a href="只看买不买能还原多少信息.pdf">只看买不买能还原多少信息</a></div>
+</article></section>
+<section id="choice" role="tabpanel" aria-labelledby="tab-choice" hidden>
+<div class="titlebox"><div><h1>看 14 份，还是换一次先验？</h1>
+<p>你知道信号来自甲或乙，想辨认是哪一套。先问预测者愿付多少钱，再试试只问他会不会买。每份记录额外带一个提示。它只在状态 1 时可能响，响的概率是 1/4。</p></div><a href="同一个问题问几次才够.pdf#page=3">两套信号的精确构造 ↗</a></div>
+<div class="mainGrid">
+<aside class="card controls"><div class="between"><h2>固定状态 1 的概率为 1/6</h2></div>
+<div class="control wide"><div class="between"><label for="copies">每次预测看几份</label><output for="copies" id="copies-v"></output></div>
+<input type="range" id="copies" min="1" max="80" value="14">
+<div class="chips" id="quick-n"><button data-value="1">1 份</button><button data-value="3">3 份</button><button data-value="4">4 份</button><button data-value="14">14 份</button><button data-value="32">32 份</button></div></div>
+<div class="control wide"><div class="between"><label for="sigma">每次测量的误差标准差</label><output id="sigma-v" for="sigma"></output></div>
+<input type="range" min="1" max="12" step="1" value="4" id="sigma"><div class="bound"><span>0.001</span><span>0.012</span></div>
+<p>每次的误差都服从均值为零的独立正态分布。这里的误差是为比较方案而设的，未经调查估计。</p></div>
+<div class="subbox wide small"><h3>分清两个计数</h3><p>一份记录是预测者能看的证据。一次测量是你获得一个愿付额。两种方案按测量次数比较，暂时忽略每份证据的成本。</p></div>
+</aside>
+<article class="card">
+<div class="data tight" id="choice-data" aria-live="polite"></div>
+<div class="chartTop"><h2>原先验下的绝对价差</h2><div class="leg"><span><i style="background:var(--sea)"></i>各样本数</span><span><i style="background:var(--orange)"></i>当前选择</span></div></div>
+<div class="chart" id="choice-chart"></div><p class="small">纵轴把差距乘以一千万。点图选择样本数。第 81 份起，所有差距都小于 6.33 × 10⁻¹²。</p>
+<div class="call flat" id="choice-call"></div>
+</article></div>
+<article class="card section">
+<div class="split">
+<div class="pane"><h2>改成各半，只看一份</h2>
+<p>把状态 1 出现的概率从 1/6 改成 1/2。甲的愿付上限为 0.161437，乙为 0.182240。现在只记录一次是否购买。</p>
+<div class="between"><label for="cost1">升级费</label><output id="cost1-v" for="cost1"></output></div><input type="range" id="cost1" min="145" max="200" value="170">
+<div class="chips" id="alt-c"><button data-value="160">0.160</button><button data-value="170">0.170</button><button data-value="172">0.172</button><button data-value="180">0.180</button></div>
+<p class="small">若购买就判乙，拒绝就判甲。费用越高，甲被错判的概率越低，乙被错判的概率越高。</p>
+<div class="list" id="chance"></div></div>
+<div class="pane"><h2>把两类错误都压到 5% 以内</h2>
+<p class="small">原先验允许你每次自行选择份数，读取带误差的完整愿付额。最有利的份数始终为 14。改变先验的方案只用这次是否购买来判断。</p>
+<div class="subbox big"><span>原先验下所需的最少测量次数</span><b id="n-real"></b><p class="small" id="n-exact"></p></div>
+<div class="call" id="bite" aria-live="polite"></div>
+<p class="small">换先验后，两套信号的价差是原先验最优价差的约 184,256 倍。该倍数来自专门构造的两套候选，不能作为一般调查的节省比例。</p>
+</div></div>
+<details class="details"><summary>甲乙两套候选和计算方法</summary>
+<p>这两套候选是独立例子。状态 0 时提示不会响。在给定状态下，每份记录独立，每个提示与原始信号也独立。</p>
+<div class="tableWrap" id="choice-table"></div>
+<p>前三个样本数的价差严格为零，依据正文第 37 页的区间证明。表中的小数有舍入。研究者的任务是从两套已知候选中辨认一套。若候选未知，所需测量次数需要另行推导。</p>
+<p>设两套愿付额相差 Δ，单次噪声标准差为 σ。在原先验下，最优判断的错误率等于标准正态分布在 −√N Δ/(2σ) 处的累积概率。默认参数的最小整数另用区间算术复核。</p>
+</details>
+<div class="links"><a href="同一个问题问几次才够.pdf#page=5">为什么是 14 份</a><a href="同一个问题问几次才够.pdf#page=7">最优判断的证明</a><a href="同一个问题问几次才够.pdf#page=40">核对次数和误判率</a></div>
+</article>
+</section>
+<footer class="foot between"><p>五个实验使用给定模型。没有使用真实购买记录。页面离线运行，不发送或保存输入。金额均以损失函数的单位计，图表读数有舍入。</p><a href="从这里开始.html">回到研究目录</a></footer>
+</main>
+<script>
+'use strict';
+const Bid=(()=>{
+const sum=a=>a.reduce((s,t)=>s+t,0), clip=(x,a,b)=>Math.min(b,Math.max(x,a));
+const price=(mu,p)=>sum(mu.map(([x,w])=>w*Math.min(1-p,p*x)**2/(1-p+p*x)));
+function triple(law,u,v){
+  return sum(law.map(([x,y,w])=>{
+    const a=x/u,b=y/v,s=1+a+b;
+    return w*(s/2-Math.max(1,a,b)+(1+a*a+b*b)/(2*s));
+  }))/(1+1/u+1/v);
+}
+function ask(top,predict,yes){
+  let l=0,r=top+1;
+  if(predict!=null){
+    const p=clip(predict,0,top);
+    if(!p||yes(p)){
+      l=p;
+      for(let d=1;p+d<r;d*=2){
+        if(!yes(p+d)){r=p+d;break;}
+        l=p+d;
+      }
+    }else{
+      r=p;
+      for(let d=1;p-d>l;d*=2){
+        if(yes(p-d)){l=p-d;break;}
+        r=p-d;
+      }
+    }
+  }
+  while(r-l>1){
+    const m=Math.floor((l+r)/2);
+    if(yes(m))l=m;else r=m;
+  }
+  return l;
+}
+function scan(truth){
+  const K=truth.length-1,h=1.5/K,delta=h*h/16;
+  const bills=[[],[]],bins=[],tops=[],pred=[];
+  for(let i=0;i<=K;i++){
+    const t=.5+h*i,top=Math.floor((1+t)/(2*delta));
+    tops.push(top);
+    const pv=i>=2?2*bins[i-1]-bins[i-2]:null;
+    pred.push(pv);
+    for(let a=0;a<2;a++){
+      const list=[];
+      const bin=ask(top,a?null:pv,k=>{
+        const bit=truth[i]>=k;
+        list.push({k,bit,fee:k*delta/(1+t)});
+        return bit;
+      });
+      bills[a].push(list);
+      if(!a)bins.push(bin);
+      else if(bin!==bins[i])throw new Error('两种搜索给出了不同答案');
+    }
+  }
+  const counts=bills.map(group=>sum(group.map(q=>q.length)));
+  return {K,h,delta,bins,pred,bills,counts,tops,total:sum(tops)};
+}
+const f=(x,t,z)=>x*x/((x+t)*(x+z));
+function reconstruct(bins){
+  const K=bins.length-1,h=1.5/K,delta=h*h/16;
+  const x=Array.from({length:K+1},(_,i)=>.5+h*i);
+  const c=[],m=[];
+  for(let i=0;i<K;i++){
+    const t=x[i],z=x[i+1];
+    c.push(1-(bins[i+1]-bins[i])*delta/h-f(2,t,z));
+    const row=new Float64Array(K);
+    for(let j=0;j<K;j++)row[j]=f(x[j+1],t,z)-f(x[j],t,z);
+    m.push(row);
+  }
+  let v=c.slice();
+  for(let n=0;n<54;n++){
+    v=c.map((a,i)=>{
+      let s=0;
+      for(let j=0;j<K;j++)s+=m[i][j]*v[j];
+      return a+s;
+    });
+  }
+  const z=[0,...v.map(u=>clip(Math.round(u*1e9)/1e9,0,1)).sort((a,b)=>a-b),1];
+  const w=x.map((_,j)=>z[j+1]-z[j]);
+  const mean=sum(w.map((u,j)=>u*x[j]));
+  const end=mean<1?K:0,q=(1-mean)/(x[end]-mean);
+  return x.map((t,j)=>[t,w[j]*(1-q)+(j===end?q:0)]).filter(([,p])=>p>0);
+}
+function W(mu,nu){
+  const atoms=mu.concat(nu.map(([x,w])=>[x,-w])).sort((a,b)=>a[0]-b[0]);
+  let out=0,prev=0,rec=0;
+  for(const [x,w]of atoms){out+=Math.abs(rec)*(x-prev);rec+=w;prev=x;}
+  return out;
+}
+const P=z=>(z*z+2)/(6*(z+1)*(2*z-1));
+const R=z=>(250*z*z+25*z+693)/(168*(2*z-1)*(10*z+11));
+function edge(c){
+  if(!(c>1/9&&c<107/504))throw new Error('费用超出本段解析界');
+  let a=1.1,b=2;
+  for(let n=0;n<56;n++){
+    const z=(a+b)/2;
+    if(P(z)>c)a=z;else b=z;
+  }
+  return {z:b,limit:R(b)};
+}
+function region(c1,c2,err){
+  const at=e=>edge(c1+e).limit-c2+e;
+  let eta=0,free=at(0)>1e-13;
+  if(!free){
+    let a=0,b=.03;
+    if(at(b)<-1e-13)eta=null;
+    else {
+      for(let n=0;n<55;n++){
+        const m=(a+b)/2;
+        if(at(m)<0)a=m;else b=m;
+      }
+      eta=b;
+    }
+  }
+  const {z,limit}=edge(c1+err);
+  let example=null;
+  if(limit-c2+err>1e-13){
+    for(let i=1;i<=52;i++){
+      const x=z+(2-z)*2**(-i);
+      if(P(x)<c1+err && R(x)>c2-err){
+        example={x,w:.5/(x-.5),p:P(x),q:R(x),r:P(x)-err,s:R(x)+err};break;
+      }
+    }
+    if(!example)throw new Error('未能构造例子');
+  }
+  return {eta,free,z,limit,example};
+}
+
+function normal(x){
+  if(Math.abs(x)>8)return x>0?1:0;
+  let a=x,v=x;
+  for(let i=1;i<=155;i++){
+    a*=x*x/(2*i+1);
+    v+=a;
+    if(Math.abs(a)<1e-17*Math.abs(v))break;
+  }
+  return clip(.5+Math.exp(-x*x/2)*v/Math.sqrt(2*Math.PI),0,1);
+}
+function comparison(x,n,s,fee){
+  const [a,b,g]=x.rows[n-1],goal=x.rows[13][2];
+  const rate=(2*1.6448536269514722*s/goal)**2;
+  return {a,b,g,alpha:normal((x.alt[0]-fee)/s),beta:normal((fee-x.alt[1])/s),
+      N:Math.ceil(rate),ratio:goal/g};
+}
+return {normal,comparison,sum,clip,price,triple,ask,scan,reconstruct,W,P,R,edge,region};
+})();
+if(typeof module!=='undefined')module.exports=Bid;
+
+const DATA={"choice":{"rows":[[0.020052677519291837,0.020052677519291837,0],[0.014474330959243482,0.014474330959243482,0],[0.010446645821659769,0.010446645821659769,0],[0.007538911219028915,0.007538908267418742,2.9516101731110453e-09],[0.005439952103505295,0.005439941424109781,1.0679395513507478e-08],[0.003924982059664348,0.003924958890128897,2.316953545085557e-08],[0.002831640100681216,0.0028316010285049796,3.907217623636458e-08],[0.002042668978758056,0.002042612538681887,5.6440076169197616e-08],[0.0014733958177315619,0.0014733224915443124,7.332618724948742e-08],[0.0010626847776096866,0.001062596630412175,8.814719751160245e-08],[0.0007663996602536949,0.0007662998217046815,9.983854901333768e-08],[0.0005526807353376816,0.0005525728724401748,1.0786289750682338e-07],[0.0003985327467449965,0.0003984206130334137,1.1213371158279074e-07],[0.0002873604212532466,0.0002872475192217689,1.129020314777334e-07],[0.0002071885867290559,0.0002070779483049557,1.1063842410020286e-07],[0.00014937688567950128,0.00014927095719654827,1.0592848295302645e-07],[0.000107691762710074,0.00010759237254228762,9.939016778637409e-08],[7.763649763990021e-05,7.754488292790248e-05,9.161471199773119e-08],[5.596759135402493e-05,5.588446230800326e-05,8.312904602167246e-08],[4.0345712618404615e-05,4.027133672378709e-05,7.437589461752334e-08],[2.9083795781481844e-05,2.9018088575642615e-05,6.570720583922945e-08],[2.0965270969416498e-05,2.090788414840904e-05,5.738682100745838e-08],[1.5112916044218163e-05,1.5063317124930126e-05,4.9598919288037726e-08],[1.0894242926311026e-05,1.085178340455895e-05,4.245952175207687e-08],[7.853248031890871e-06,7.817218959205725e-06,3.602907268514634e-08],[5.6611854659022555e-06,5.630860710682137e-06,3.0324755220117817e-08],[4.081064310491451e-06,4.055732595916042e-06,2.533171457540951e-08],[2.942046155066182e-06,2.9210334018264077e-06,2.1012753239774055e-08],[2.1209836675097646e-06,2.103667326440315e-06,1.731634106944969e-08],[1.4885966036478776e-06,1.5149265036399442e-06,2.6329899992066636e-08],[1.0390451615800407e-06,1.0908892231637137e-06,5.1844061583673e-08],[7.293266347300589e-07,7.8549773110406e-07,5.617109637400105e-08],[5.145441655127558e-07,5.655682382477989e-07,5.102407273504314e-08],[3.6467882237696886e-07,4.0719409183373204e-07,4.2515269456763156e-08],[2.595133889092382e-07,2.9315336033329276e-07,3.363997142405459e-08],[1.8533208618470702e-07,2.1104049649196877e-07,2.5708410307261734e-08],[1.327622526332013e-07,1.5191994257753192e-07,1.915768994433061e-08],[9.53538060768316e-08,1.0935594003787379e-07,1.4002133961042192e-08],[6.863790117390768e-08,7.871347735843762e-08,1.0075576184529948e-08],[4.9498660493293125e-08,5.6654637527745605e-08,7.15597703445248e-09],[3.5750757016269715e-08,4.077575229399762e-08,5.0249952777279036e-09],[2.5853275651435465e-08,2.934601556962723e-08,3.4927399181917668e-09],[1.8714445711623492e-08,2.111919850065869e-08,2.4047527890351995e-09],[1.3557417766680488e-08,1.519803079960414e-08,1.640613032923651e-09],[9.82735831269482e-09,1.0936522980649862e-08,1.1091646679550433e-09],[7.1267209675704026e-09,7.869619462369638e-09,7.428984947992356e-10],[5.169874061064292e-09,5.6625382601596805e-09,4.926641990953881e-10],[3.7511195316687016e-09,4.074290134267541e-09,3.231706025988398e-10],[2.722038166815996e-09,2.931409984224253e-09,2.0937181740825714e-10],[1.9753703935214438e-09,2.1090427970950236e-09,1.3367240357357982e-10],[1.4335028436467735e-09,1.5173258074163656e-09,8.382296376959221e-11],[1.0402172375225478e-09,1.091584378228778e-09,5.136714070623026e-11],[7.547604141606218e-10,7.852739276064883e-10,3.0513513445866653e-11],[5.475723642626762e-10,5.648990175611256e-10,1.7326653298449444e-11],[3.9720259948834783e-10,4.0635592942450087e-10,9.15332993615305e-12],[2.88080694092238e-10,2.9230004446634666e-10,4.219350374108658e-12],[2.0890229124631023e-10,2.1025097052366145e-10,1.3486792773512238e-12],[1.5145946608445044e-10,1.5122873708595662e-10,2.3072899849379604e-13],[1.0649165981486289e-10,1.0877226264186634e-10,2.2806028270034414e-12],[7.493947565224723e-11,7.823297501771055e-11,3.2934993654633258e-12],[5.2963268996338915e-11,5.6266472842267413e-11,3.3032038459285016e-12],[3.758020441462089e-11,4.0466720441757115e-11,2.886516027136221e-12],[2.6761353465275015e-11,2.9102821811395562e-11,2.3414683461205488e-12],[1.9118944671086696e-11,2.0929615942815353e-11,1.8106712717286595e-12],[1.369843763508403e-11,1.505139567943852e-11,1.35295804435449e-12],[9.839638876352994e-12,1.0823853898135095e-11,9.842150217821014e-13],[7.08346688511192e-12,7.783536709065952e-12,7.000698239540325e-13],[5.109028856389238e-12,5.597088949161405e-12,4.880600927721668e-13],[3.6909189616571345e-12,4.0247404035266675e-12,3.338214418695326e-13],[2.6700748033438175e-12,2.8940379744068446e-12,2.2396317106302704e-13],[1.9337729799190547e-12,2.080949358425636e-12,1.4717637850658122e-13],[1.4018194065593153e-12,1.4962700126288597e-12,9.445060606954451e-14],[1.0169627295683417e-12,1.075845337893355e-12,5.888260832501324e-14],[7.382034483092875e-13,7.735374604797561e-13,3.533401217046857e-14],[5.361000850423812e-13,5.561663633461959e-13,2.0066278303814693e-14],[3.894604718499727e-13,3.998712374856076e-13,1.0410765635634877e-14],[2.8299901675828585e-13,2.874934164649536e-13,4.4943997066677426e-15],[2.0567117531289997e-13,2.0669412725505837e-13,1.0229519421583943e-15],[1.49485019759177e-13,1.486007727973374e-13,8.842469618396262e-16],[1.0865046213445414e-13,1.068333610387787e-13,1.817101095675432e-15]],"alt":[0.161437122004761,0.18223999465997873,0.0208028726552177],"N":13584103279,"tab":[[0.3649976543436938,0.10549512486975378,0.28902959680506907],[0.6350023456563062,0.8945048751302462,1.4086638911636324],[0.24132827689168695,0.01598338084072484,0.06623086629793701],[0.758671723108313,0.9840166191592751,1.2970255634778554]]},"bases":{"a":[[0.5,0.5],[1.5,0.5]],"b":[[0.6666666666666666,0.75],[2.0,0.25]],"c":[[0.6,0.2],[0.9,0.25],[1.1,0.45],[1.6,0.1]],"flat":[[1.0,1.0]],"end":[[0.5,0.6666666666666666],[2.0,0.3333333333333333]],"spread":[[0.5,0.058823529411764705],[0.5625,0.058823529411764705],[0.625,0.058823529411764705],[0.6875,0.058823529411764705],[0.75,0.058823529411764705],[0.8125,0.058823529411764705],[0.875,0.058823529411764705],[0.9375,0.058823529411764705],[1.0,0.058823529411764705],[1.0625,0.058823529411764705],[1.125,0.058823529411764705],[1.1875,0.058823529411764705],[1.25,0.058823529411764705],[1.3125,0.058823529411764705],[1.375,0.058823529411764705],[1.4375,0.058823529411764705],[1.5,0.058823529411764705]]},"multi":[[[1.5,0.8333333333333334,0.16666666666666666],[1.1666666666666667,0.8333333333333334,0.16666666666666666],[1.1666666666666667,0.5,0.16666666666666666],[0.8333333333333334,1.5,0.16666666666666666],[0.8333333333333334,1.1666666666666667,0.16666666666666666],[0.5,1.1666666666666667,0.16666666666666666]],[[1.5,0.5,0.16666666666666666],[1.1666666666666667,1.1666666666666667,0.16666666666666666],[1.1666666666666667,1.1666666666666667,0.16666666666666666],[0.8333333333333334,0.8333333333333334,0.16666666666666666],[0.8333333333333334,0.8333333333333334,0.16666666666666666],[0.5,1.5,0.16666666666666666]]],"bins":{"a":{"8":[85,97,114,136,161,189,190,179,169],"16":[341,361,388,421,458,500,546,595,647,701,757,787,762,738,716,695,676],"32":[1365,1401,1445,1496,1553,1616,1684,1757,1835,1917,2003,2093,2186,2282,2382,2484,2588,2695,2805,2917,3031,3146,3150,3099,3049,3001,2955,2910,2866,2824,2783,2743,2704],"64":[5461,5529,5605,5689,5780,5879,5984,6095,6212,6335,6464,6598,6738,6882,7031,7184,7342,7504,7671,7841,8015,8192,8373,8558,8746,8937,9131,9328,9528,9731,9936,10144,10355,10568,10783,11001,11221,11444,11668,11895,12124,12354,12587,12707,12602,12499,12397,12297,12199,12102,12007,11913,11821,11730,11641,11553,11466,11381,11297,11214,11133,11052,10973,10895,10818],"128":[21845,21977,22118,22266,22423,22587,22758,22937,23123,23316,23516,23723,23936,24155,24381,24613,24851,25094,25343,25598,25859,26124,26395,26671,26952,27238,27529,27825,28125,28430,28739,29053,29370,29693,30019,30349,30684,31022,31364,31710,32060,32413,32770,33131,33495,33862,34233,34607,34984,35364,35748,36135,36524,36917,37313,37711,38112,38517,38924,39333,39745,40160,40578,40998,41421,41846,42273,42703,43135,43570,44007,44446,44887,45331,45777,46225,46675,47127,47581,48037,48496,48956,49418,49882,50348,50816,50830,50619,50409,50202,49996,49792,49589,49388,49189,48992,48796,48602,48409,48218,48028,47840,47654,47468,47285,47103,46922,46742,46564,46388,46213,46039,45866,45695,45525,45356,45189,45023,44858,44694,44532,44370,44210,44051,43894,43737,43582,43427,43274],"256":[87381,87641,87910,88187,88472,88765,89066,89375,89692,90016,90348,90688,91035,91389,91751,92119,92495,92878,93267,93664,94067,94477,94893,95316,95746,96181,96623,97072,97526,97987,98453,98926,99404,99888,100378,100874,101375,101882,102394,102912,103436,103964,104498,105037,105582,106131,106686,107246,107810,108380,108954,109533,110118,110706,111300,111898,112501,113108,113720,114336,114957,115582,116212,116845,117483,118126,118772,119423,120078,120736,121399,122066,122737,123412,124090,124773,125459,126149,126843,127540,128242,128946,129655,130367,131083,131802,132525,133251,133980,134713,135450,136189,136933,137679,138429,139181,139938,140697,141459,142225,142993,143765,144540,145318,146099,146883,147669,148459,149252,150047,150846,151647,152451,153258,154068,154880,155696,156513,157334,158157,158983,159812,160643,161477,162313,163152,163993,164837,165684,166532,167384,168238,169094,169952,170813,171677,172543,173411,174281,175154,176029,176906,177785,178667,179551,180437,181326,182216,183109,184004,184901,185800,186701,187604,188509,189417,190326,191237,192151,193066,193984,194903,195824,196748,197673,198600,199529,200460,201393,202327,203264,203747,203322,202899,202477,202057,201639,201223,200809,200396,199985,199576,199169,198763,198359,197956,197555,197156,196759,196363,195969,195576,195185,194796,194408,194022,193637,193254,192873,192493,192114,191737,191362,190988,190616,190245,189875,189507,189141,188775,188412,188049,187689,187329,186971,186614,186259,185905,185553,185202,184852,184503,184156,183811,183466,183123,182781,182441,182101,181763,181427,181091,180757,180424,180093,179762,179433,179105,178778,178453,178128,177805,177483,177163,176843,176525,176207,175891,175576,175263,174950,174639,174328,174019,173711,173404,173098]},"b":{"8":[84,132,128,129,133,140,149,159,170],"16":[338,443,528,518,514,514,518,525,535,547,561,578,596,615,636,659,682],"32":[1352,1559,1774,1997,2112,2091,2075,2065,2059,2057,2059,2065,2074,2087,2102,2120,2141,2164,2190,2218,2247,2279,2313,2348,2385,2423,2463,2505,2547,2591,2636,2683,2730],"64":[5409,5819,6238,6665,7099,7541,7989,8444,8450,8405,8366,8332,8303,8279,8260,8246,8236,8231,8229,8232,8238,8248,8262,8278,8299,8322,8348,8378,8410,8445,8483,8523,8566,8611,8659,8709,8761,8815,8872,8931,8991,9053,9118,9184,9252,9322,9393,9466,9541,9617,9694,9774,9854,9936,10020,10104,10190,10278,10366,10456,10547,10639,10732,10827,10922],"128":[21637,22454,23279,24113,24955,25804,26662,27527,28399,29278,30165,31058,31958,32865,33777,33900,33801,33708,33621,33540,33464,33393,33328,33268,33214,33164,33119,33079,33043,33013,32986,32965,32947,32934,32925,32920,32919,32922,32929,32940,32954,32972,32994,33019,33048,33080,33115,33154,33196,33241,33289,33341,33395,33452,33512,33576,33641,33710,33782,33856,33933,34012,34094,34178,34265,34355,34446,34541,34637,34736,34837,34940,35046,35154,35263,35375,35489,35605,35724,35844,35966,36090,36215,36343,36473,36604,36737,36872,37009,37148,37288,37430,37573,37719,37865,38014,38164,38315,38468,38623,38779,38937,39096,39256,39418,39581,39746,39912,40080,40249,40419,40590,40763,40937,41112,41289,41466,41645,41825,42007,42189,42373,42558,42744,42931,43119,43308,43499,43690],"256":[86549,88178,89816,91463,93118,94781,96453,98132,99820,101515,103219,104930,106649,108375,110108,111849,113598,115353,117115,118885,120661,122444,124234,126031,127834,129644,131460,133282,135111,135808,135602,135401,135206,135017,134834,134657,134486,134320,134160,134006,133857,133713,133575,133442,133315,133192,133075,132963,132856,132754,132657,132565,132477,132395,132317,132244,132175,132112,132052,131998,131947,131902,131860,131823,131790,131762,131737,131717,131701,131689,131681,131678,131678,131682,131690,131702,131717,131737,131760,131787,131818,131852,131890,131932,131977,132025,132078,132133,132192,132255,132321,132390,132462,132538,132617,132699,132785,132874,132965,133060,133158,133260,133364,133471,133581,133694,133810,133929,134051,134176,134304,134434,134567,134703,134842,134984,135128,135275,135424,135577,135732,135889,136049,136212,136377,136545,136715,136887,137063,137240,137420,137603,137787,137975,138164,138356,138550,138747,138945,139147,139350,139555,139763,139973,140185,140400,140616,140835,141055,141278,141503,141730,141959,142190,142423,142659,142896,143135,143376,143619,143864,144111,144360,144611,144863,145118,145374,145633,145893,146155,146418,146684,146951,147220,147491,147764,148038,148315,148592,148872,149153,149436,149721,150007,150295,150585,150876,151169,151463,151759,152057,152356,152657,152959,153263,153568,153875,154184,154494,154805,155118,155432,155748,156066,156385,156705,157026,157350,157674,158000,158327,158656,158986,159318,159651,159985,160320,160657,160996,161335,161676,162018,162362,162706,163053,163400,163748,164098,164450,164802,165156,165510,165866,166224,166582,166942,167303,167665,168028,168393,168758,169125,169493,169862,170232,170604,170976,171350,171725,172101,172478,172856,173235,173615,173996,174379,174762]},"c":{"8":[78,122,164,192,190,184,178,166,156],"16":[313,414,491,572,659,718,771,781,763,749,736,726,713,689,667,646,626],"32":[1254,1452,1658,1813,1966,2125,2290,2460,2636,2776,2875,2979,3086,3165,3126,3089,3055,3024,2996,2969,2946,2924,2904,2886,2852,2804,2757,2712,2668,2626,2585,2545,2506],"64":[5019,5410,5810,6218,6635,6959,7254,7555,7864,8179,8500,8828,9160,9499,9842,10191,10544,10902,11106,11302,11503,11707,11916,12128,12344,12563,12663,12582,12504,12429,12357,12288,12222,12159,12098,12040,11984,11930,11879,11830,11784,11739,11697,11656,11618,11582,11547,11509,11410,11313,11217,11122,11030,10938,10849,10760,10674,10588,10504,10422,10340,10260,10181,10104,10027],"128":[20076,20854,21641,22436,23241,24053,24874,25703,26540,27257,27836,28422,29016,29616,30223,30837,31458,32085,32718,33358,34003,34655,35312,35975,36643,37317,37996,38681,39371,40065,40765,41470,42179,42893,43611,44039,44425,44815,45210,45609,46012,46420,46831,47246,47665,48087,48513,48943,49377,49814,50255,50698,50654,50490,50330,50172,50018,49867,49718,49573,49431,49291,49155,49021,48890,48762,48636,48513,48393,48275,48160,48047,47936,47828,47723,47619,47518,47419,47323,47229,47136,47046,46958,46873,46789,46707,46627,46550,46474,46400,46328,46257,46189,46122,46039,45840,45642,45446,45252,45059,44868,44678,44491,44304,44120,43937,43755,43575,43396,43219,43043,42869,42696,42525,42355,42186,42019,41853,41688,41525,41363,41202,41042,40884,40727,40571,40416,40263,40111],"256":[80304,81855,83416,84985,86564,88151,89747,91351,92964,94585,96215,97853,99499,101153,102815,104485,106162,107847,109030,110184,111346,112515,113691,114874,116064,117262,118466,119677,120895,122120,123351,124589,125833,127084,128341,129604,130874,132150,133432,134720,136014,137314,138620,139931,141248,142571,143900,145234,146574,147919,149270,150626,151987,153353,154725,156102,157484,158871,160263,161660,163062,164468,165880,167296,168717,170143,171573,173008,174447,175391,176157,176927,177701,178480,179263,180051,180843,181639,182439,183243,184051,184863,185680,186500,187324,188152,188984,189820,190660,191503,192350,193201,194055,194913,195775,196640,197509,198382,199258,200137,201020,201906,202795,202951,202618,202289,201963,201640,201320,201004,200690,200380,200073,199769,199468,199170,198875,198583,198294,198008,197725,197445,197167,196893,196621,196352,196086,195823,195562,195304,195049,194796,194546,194299,194054,193812,193573,193336,193101,192869,192640,192413,192188,191966,191747,191529,191315,191102,190892,190684,190479,190275,190074,189876,189679,189485,189293,189103,188916,188730,188547,188366,188187,188010,187835,187663,187492,187324,187157,186992,186830,186669,186511,186354,186200,186047,185896,185747,185600,185455,185312,185171,185031,184893,184758,184624,184491,184361,184159,183760,183361,182965,182570,182177,181786,181396,181008,180622,180237,179854,179473,179093,178715,178339,177964,177591,177219,176849,176480,176113,175748,175384,175021,174660,174301,173943,173586,173231,172878,172526,172175,171826,171478,171132,170787,170443,170101,169760,169421,169083,168746,168411,168077,167744,167413,167083,166754,166427,166101,165776,165453,165130,164809,164490,164171,163854,163538,163223,162909,162597,162286,161976,161667,161360,161053,160748,160444]},"flat":{"8":[75,127,185,220,202,186,173,161,151],"16":[303,402,509,623,743,867,882,844,809,776,746,719,693,669,647,626,606],"32":[1213,1407,1610,1821,2039,2264,2495,2731,2973,3220,3471,3612,3530,3452,3377,3305,3236,3170,3106,3045,2987,2931,2876,2824,2774,2725,2678,2632,2589,2546,2505,2465,2427],"64":[4854,5238,5631,6033,6442,6860,7286,7718,8158,8604,9057,9515,9980,10450,10926,11407,11893,12384,12880,13380,13884,14393,14450,14284,14122,13963,13808,13656,13508,13362,13220,13081,12945,12811,12681,12553,12427,12304,12183,12065,11949,11835,11724,11614,11507,11401,11297,11196,11096,10997,10901,10806,10713,10621,10531,10443,10356,10270,10186,10103,10022,9942,9863,9785,9709],"128":[19418,20181,20953,21735,22525,23324,24132,24947,25771,26603,27442,28290,29144,30006,30874,31750,32633,33522,34418,35320,36228,37142,38063,38989,39922,40859,41803,42752,43706,44665,45630,46599,47574,48553,49537,50526,51520,52517,53520,54527,55538,56553,57572,58140,57802,57468,57138,56811,56488,56169,55854,55542,55233,54928,54626,54328,54032,53740,53451,53166,52883,52603,52326,52052,51781,51513,51247,50984,50724,50467,50212,49960,49710,49462,49218,48975,48735,48497,48262,48029,47798,47569,47343,47118,46896,46676,46458,46242,46028,45815,45605,45397,45191,44986,44784,44583,44384,44186,43991,43797,43605,43415,43226,43039,42853,42669,42487,42306,42127,41949,41773,41598,41425,41253,41082,40913,40746,40579,40414,40251,40088,39927,39768,39609,39452,39296,39141,38988,38836],"256":[77672,79194,80725,82265,83815,85373,86941,88517,90102,91696,93298,94909,96528,98156,99791,101435,103087,104746,106414,108089,109771,111462,113160,114865,116577,118297,120024,121758,123499,125247,127002,128764,130532,132307,134089,135877,137672,139473,141280,143094,144913,146739,148571,150409,152253,154103,155959,157820,159688,161560,163439,165323,167212,169107,171008,172913,174824,176741,178662,180589,182520,184457,186399,188345,190297,192253,194214,196180,198151,200126,202106,204091,206080,208073,210071,212074,214081,216092,218108,220127,222152,224180,226212,228249,230289,232334,232562,231884,231210,230540,229874,229211,228552,227898,227246,226599,225955,225315,224679,224046,223416,222791,222168,221549,220934,220322,219713,219108,218506,217908,217312,216720,216131,215545,214963,214383,213807,213234,212664,212097,211533,210971,210413,209858,209306,208757,208210,207666,207126,206588,206052,205520,204990,204463,203939,203417,202899,202382,201869,201358,200849,200343,199840,199339,198841,198345,197851,197360,196872,196386,195902,195421,194942,194465,193991,193519,193049,192582,192116,191654,191193,190734,190278,189824,189372,188922,188474,188029,187585,187144,186705,186267,185832,185399,184968,184539,184112,183686,183263,182842,182423,182005,181590,181176,180764,180354,179946,179540,179136,178733,178332,177933,177536,177141,176747,176355,175965,175577,175190,174805,174421,174040,173660,173281,172905,172530,172156,171784,171414,171046,170679,170313,169949,169587,169226,168867,168509,168153,167798,167445,167093,166743,166394,166046,165700,165356,165013,164671,164331,163992,163655,163319,162984,162651,162319,161988,161659,161331,161004,160679,160355,160033,159711,159391,159072,158755,158439,158124,157810,157497,157186,156876,156567,156260,155953,155648,155344]},"end":{"8":[91,90,95,104,116,130,146,163,182],"16":[364,359,362,369,382,398,417,440,465,492,521,552,584,618,654,690,728],"32":[1456,1444,1439,1441,1448,1461,1479,1502,1529,1559,1593,1630,1671,1714,1760,1809,1860,1913,1968,2026,2085,2146,2209,2273,2339,2406,2475,2545,2616,2688,2762,2836,2912],"64":[5825,5797,5777,5764,5758,5758,5764,5777,5795,5819,5847,5881,5919,5962,6009,6060,6116,6175,6238,6304,6374,6447,6523,6603,6685,6771,6859,6950,7043,7139,7237,7338,7441,7547,7654,7764,7875,7989,8105,8222,8342,8463,8585,8710,8836,8964,9093,9224,9357,9490,9626,9762,9900,10039,10180,10322,10465,10609,10755,10901,11049,11198,11347,11498,11650],"128":[23301,23241,23190,23145,23109,23079,23056,23041,23032,23029,23033,23043,23059,23081,23109,23143,23182,23226,23276,23331,23390,23455,23525,23599,23678,23761,23849,23941,24038,24138,24243,24351,24464,24580,24701,24824,24952,25083,25218,25356,25497,25642,25790,25941,26095,26253,26413,26577,26743,26912,27084,27259,27437,27617,27800,27986,28174,28364,28558,28753,28951,29152,29354,29559,29767,29976,30188,30402,30618,30836,31057,31279,31503,31730,31958,32188,32420,32654,32890,33128,33368,33609,33852,34097,34343,34592,34841,35093,35346,35601,35857,36115,36375,36636,36898,37162,37428,37694,37963,38233,38504,38776,39050,39325,39602,39880,40159,40440,40721,41004,41289,41574,41861,42149,42438,42728,43020,43312,43606,43901,44197,44494,44792,45091,45391,45693,45995,46298,46603],"256":[93206,93083,92967,92860,92760,92668,92583,92506,92436,92373,92317,92269,92227,92192,92164,92143,92128,92120,92119,92123,92134,92151,92174,92204,92239,92280,92327,92380,92439,92503,92573,92648,92729,92815,92906,93003,93105,93212,93324,93441,93563,93690,93822,93958,94100,94246,94397,94552,94712,94877,95046,95220,95397,95580,95766,95957,96152,96351,96554,96761,96972,97188,97407,97630,97857,98088,98323,98562,98804,99050,99299,99553,99810,100070,100334,100601,100872,101147,101424,101706,101990,102278,102569,102863,103161,103462,103766,104073,104383,104696,105012,105332,105654,105980,106308,106639,106973,107310,107650,107993,108339,108687,109038,109392,109748,110108,110470,110834,111201,111571,111944,112319,112696,113076,113459,113844,114232,114622,115014,115409,115806,116206,116608,117012,117419,117828,118239,118653,119069,119487,119907,120329,120754,121181,121610,122041,122474,122909,123347,123786,124228,124672,125117,125565,126015,126466,126920,127376,127833,128293,128754,129218,129683,130150,130619,131090,131563,132037,132514,132992,133472,133953,134437,134922,135409,135898,136389,136881,137375,137870,138368,138867,139367,139869,140373,140879,141386,141895,142405,142917,143430,143946,144462,144980,145500,146021,146544,147068,147594,148121,148650,149180,149712,150245,150779,151315,151853,152391,152932,153473,154016,154561,155106,155654,156202,156752,157303,157856,158409,158965,159521,160079,160638,161198,161760,162323,162887,163452,164019,164587,165156,165726,166298,166871,167445,168020,168597,169174,169753,170333,170914,171496,172080,172664,173250,173837,174425,175014,175604,176196,176788,177382,177976,178572,179169,179767,180366,180966,181567,182169,182772,183376,183982,184588,185195,185804,186413]},"spread":{"8":[79,121,155,179,191,191,179,168,158],"16":[317,405,487,559,623,675,718,747,766,771,765,744,719,695,673,652,632],"32":[1268,1447,1620,1788,1950,2098,2238,2370,2494,2602,2702,2792,2872,2936,2989,3032,3065,3080,3085,3078,3060,3025,2978,2926,2876,2827,2781,2735,2692,2649,2608,2568,2530],"64":[5073,5426,5788,6145,6483,6829,7155,7475,7801,8093,8392,8683,8953,9228,9482,9727,9978,10192,10411,10621,10808,11000,11168,11327,11489,11615,11744,11863,11958,12056,12131,12195,12262,12291,12323,12344,12340,12339,12314,12277,12243,12171,12100,12019,11912,11807,11704,11603,11504,11407,11311,11216,11124,11033,10943,10855,10768,10682,10598,10516,10434,10354,10275,10197,10121],"128":[20293,20995,21706,22426,23154,23891,24582,25254,25934,26622,27317,27992,28621,29257,29900,30549,31205,31787,32375,32969,33570,34176,34734,35271,35814,36362,36915,37446,37930,38418,38911,39409,39912,40338,40770,41206,41646,42091,42486,42859,43235,43616,44001,44362,44674,44990,45309,45632,45959,46208,46461,46718,46977,47240,47453,47642,47834,48029,48227,48401,48525,48651,48781,48913,49048,49105,49165,49227,49292,49360,49376,49368,49363,49360,49359,49334,49257,49183,49111,49041,48974,48828,48684,48542,48403,48265,48076,47862,47649,47439,47231,47024,46819,46617,46415,46216,46018,45822,45628,45435,45244,45055,44867,44681,44496,44313,44132,43951,43773,43596,43420,43246,43073,42901,42731,42562,42395,42229,42064,41901,41738,41577,41418,41259,41102,40946,40791,40637,40485],"256":[81173,82573,83982,85400,86826,88261,89705,91157,92618,94087,95564,96996,98329,99669,101018,102374,103738,105109,106488,107875,109268,110669,111970,113225,114486,115755,117030,118312,119601,120897,122199,123507,124822,125983,127150,128323,129502,130688,131879,133076,134280,135489,136704,137871,138937,140008,141085,142168,143256,144349,145448,146551,147661,148775,149787,150751,151720,152694,153673,154657,155646,156639,157637,158640,159648,160499,161355,162216,163081,163951,164825,165703,166586,167473,168365,169207,169946,170689,171436,172187,172943,173702,174466,175233,176004,176779,177451,178073,178698,179328,179961,180598,181238,181882,182530,183181,183836,184333,184834,185339,185846,186357,186872,187390,187911,188435,188962,189440,189813,190189,190569,190951,191337,191726,192117,192512,192910,193310,193607,193853,194101,194353,194607,194865,195125,195388,195653,195921,196192,196305,196421,196539,196660,196784,196910,197039,197170,197304,197440,197525,197506,197489,197474,197462,197453,197445,197440,197438,197437,197439,197337,197183,197031,196881,196734,196589,196446,196305,196167,196030,195896,195603,195312,195024,194737,194453,194170,193890,193612,193335,193061,192735,192304,191875,191448,191022,190599,190178,189758,189340,188924,188510,188098,187688,187279,186873,186468,186064,185663,185263,184865,184469,184075,183682,183291,182901,182514,182127,181743,181360,180979,180599,180221,179845,179470,179097,178725,178355,177987,177620,177254,176890,176528,176167,175807,175449,175093,174738,174384,174032,173681,173332,172984,172638,172293,171949,171607,171266,170926,170588,170251,169915,169581,169248,168917,168587,168258,167930,167604,167278,166955,166632,166311,165991,165672,165354,165038,164723,164409,164096,163785,163474,163165,162857,162550,162245,161940]}},"noise":[{"N":4096,"K":4,"m":819,"used":4095,"runs":400,"mean":0.141216146,"sd":0.01808761,"quantiles":[0.129016228,0.139431102,0.150922108]},{"N":4096,"K":8,"m":455,"used":4095,"runs":400,"mean":0.130932262,"sd":0.029994117,"quantiles":[0.109810638,0.128176264,0.150079429]},{"N":4096,"K":16,"m":240,"used":4080,"runs":400,"mean":0.145482568,"sd":0.032067288,"quantiles":[0.121459729,0.141783843,0.165890075]},{"N":4096,"K":32,"m":124,"used":4092,"runs":400,"mean":0.157443281,"sd":0.033721501,"quantiles":[0.129210373,0.157430001,0.182447194]},{"N":4096,"K":64,"m":63,"used":4095,"runs":400,"mean":0.192127753,"sd":0.028065905,"quantiles":[0.1734632,0.196585155,0.211594111]},{"N":4096,"K":128,"m":31,"used":3999,"runs":400,"mean":0.184278146,"sd":0.020613913,"quantiles":[0.171105184,0.186164526,0.197864511]},{"N":65536,"K":4,"m":13107,"used":65535,"runs":400,"mean":0.124821855,"sd":0.006523191,"quantiles":[0.120224198,0.123668932,0.128033509]},{"N":65536,"K":8,"m":7281,"used":65529,"runs":400,"mean":0.080717927,"sd":0.009367356,"quantiles":[0.074258759,0.08013912,0.086050841]},{"N":65536,"K":16,"m":3855,"used":65535,"runs":400,"mean":0.097603414,"sd":0.016187125,"quantiles":[0.086578861,0.096743811,0.107769719]},{"N":65536,"K":32,"m":1985,"used":65505,"runs":400,"mean":0.132242843,"sd":0.021126399,"quantiles":[0.118414092,0.131098295,0.146658915]},{"N":65536,"K":64,"m":1008,"used":65520,"runs":400,"mean":0.137804557,"sd":0.021608119,"quantiles":[0.121817074,0.138313809,0.152195104]},{"N":65536,"K":128,"m":508,"used":65532,"runs":400,"mean":0.185659524,"sd":0.01986758,"quantiles":[0.17232818,0.187337848,0.200473795]},{"N":1048576,"K":4,"m":209715,"used":1048575,"runs":400,"mean":0.120636952,"sd":0.002052437,"quantiles":[0.119182384,0.120300347,0.121836441]},{"N":1048576,"K":8,"m":116508,"used":1048572,"runs":400,"mean":0.06580927,"sd":0.003649493,"quantiles":[0.063131516,0.065677763,0.068003003]},{"N":1048576,"K":16,"m":61680,"used":1048560,"runs":400,"mean":0.056073855,"sd":0.00582146,"quantiles":[0.051473062,0.055888418,0.059781335]},{"N":1048576,"K":32,"m":31775,"used":1048575,"runs":400,"mean":0.069079993,"sd":0.008686527,"quantiles":[0.063434042,0.068695991,0.074962116]},{"N":1048576,"K":64,"m":16131,"used":1048515,"runs":400,"mean":0.116710274,"sd":0.013660934,"quantiles":[0.107080371,0.115178724,0.126231174]},{"N":1048576,"K":128,"m":8128,"used":1048512,"runs":400,"mean":0.126798975,"sd":0.013191512,"quantiles":[0.118035145,0.126077806,0.134987948]}],"pairs":[{"j":1,"t":"1/2","k":"5/4","r":"1/5","nu":[[0.375,0.3805309734513274],[1.3839285714285714,0.6194690265486725]],"same":"14/429","gap_odds":3.2014329613935195e-05,"gap_count":0.00011052984277557749,"W":0.21120417193426044,"first":0.00997553171466215,"second":0.03774303324528212},{"j":2,"t":"1/4","k":"5/4","r":"1/5","nu":[[0.6875,0.3855932203389831],[1.1961206896551724,0.614406779661017]],"same":"2/69","gap_odds":3.8078267427408574e-06,"gap_count":3.31259472326105e-06,"W":0.10207846288720046,"first":0.008691566831101715,"second":0.03020660264894446},{"j":3,"t":"1/8","k":"5/4","r":"1/5","nu":[[0.84375,0.3879668049792531],[1.0990466101694916,0.6120331950207469]],"same":"194/6909","gap_odds":4.6502189689404313e-07,"gap_count":1.0087636667612941e-07,"W":0.05020131514171179,"first":0.00837119744519977,"second":0.028381653412561464},{"j":4,"t":"1/16","k":"5/4","r":"1/5","nu":[[0.921875,0.3891170431211499],[1.049763655462185,0.6108829568788501]],"same":"154/5529","gap_odds":5.747664090279475e-08,"gap_count":3.10948170776055e-09,"W":0.02489625213535106,"first":0.008291143884364223,"second":0.02792854747578034},{"j":5,"t":"1/32","k":"5/4","r":"1/5","nu":[[0.9609375,0.3896833503575077],[1.024941161087866,0.6103166496424923]],"same":"3074/110589","gap_odds":7.1448997800416455e-09,"gap_count":9.649434612245307e-11,"W":0.012397641261469949,"first":0.008271132917025269,"second":0.027815457891369536},{"j":6,"t":"1/64","k":"5/4","r":"1/5","nu":[[0.98046875,0.3899643402954661],[1.0124853209812108,0.6100356597045339]],"same":"2458/88473","gap_odds":8.906635260743902e-10,"gap_count":3.0048409407983177e-12,"W":0.006186275427347473,"first":0.008266130326600651,"second":0.02778719703892731},{"j":7,"t":"1/128","k":"5/4","r":"1/5","nu":[[0.990234375,0.390104299160519],[1.0062463340719499,0.6098957008394811]],"same":"49154/1769469","gap_odds":1.111808437090659e-10,"gap_count":9.373538391800862e-14,"W":0.003090010846645829,"first":0.008264879688457329,"second":0.02778013254514625},{"j":8,"t":"1/256","k":"5/4","r":"1/5","nu":[[0.9951171875,0.39017414516334054],[1.0031240839955706,0.6098258548366594]],"same":"39322/1415577","gap_odds":1.388812932506755e-11,"gap_count":2.926637713942208e-15,"W":0.0015442248817015398,"first":0.00826456702951292,"second":0.027778366466625497},{"j":9,"t":"1/512","k":"5/4","r":"1/5","nu":[[0.99755859375,0.39020903488150455],[1.001562271058544,0.6097909651184955]],"same":"786434/28311549","gap_odds":1.7354248400407493e-12,"gap_count":9.141690638791821e-17,"W":0.0007719174520825776,"first":0.008264488864813782,"second":0.027777924949802565},{"j":10,"t":"1/1024","k":"5/4","r":"1/5","nu":[[0.998779296875,0.39022647142902517],[1.0007811927720895,0.6097735285709748]],"same":"629146/22649241","gap_odds":2.168911762803634e-13,"gap_count":2.8561451230058454e-18,"W":0.00038590999716298893,"first":0.008264469323641308,"second":0.027777814570772278},{"j":11,"t":"1/2048","k":"5/4","r":"1/5","nu":[[0.9993896484375,0.3902351876260501],[1.000390610693954,0.6097648123739499]],"same":"12582914/452984829","gap_odds":2.71090898993767e-14,"gap_count":8.924464100244055e-20,"W":0.00019294281865014543,"first":0.008264464438348334,"second":0.027777786976025672},{"j":12,"t":"1/4096","k":"5/4","r":"1/5","nu":[[0.99969482421875,0.39023954520552295],[1.0001953089236049,0.609760454794477]],"same":"2013266/72477573","gap_odds":3.388492069860459e-15,"gap_count":2.788740433742788e-21,"W":9.64683646282017e-05,"first":0.008264463217025099,"second":0.027777780077339706},{"j":13,"t":"1/8192","k":"5/4","r":"1/5","nu":[[0.999847412109375,0.39024172386551753],[1.0000976553559158,0.6097582761344825]],"same":"201326594/7247757309","gap_odds":4.235524991478801e-16,"gap_count":8.714572294869974e-23,"W":4.8233421175625e-05,"first":0.008264462911694291,"second":0.027777778352668255},{"j":14,"t":"1/16384","k":"5/4","r":"1/5","nu":[[0.9999237060546875,0.3902428131630816],[1.0000488279014808,0.6097571868369184]],"same":"161061274/5798205849","gap_odds":5.294349932218832e-17,"gap_count":2.723266098163153e-24,"W":2.411652030766103e-05,"first":0.008264462835361589,"second":0.027777777921500397},{"j":15,"t":"1/32768","k":"5/4","r":"1/5","nu":[[0.9999618530273438,0.39024335780375563],[1.0000244140066203,0.6097566421962444]],"same":"3221225474/115964116989","gap_odds":6.617902224184518e-18,"gap_count":8.51014758167345e-26,"W":1.2058212584351071e-05,"first":0.008264462816278413,"second":0.027777777813708434},{"j":1,"t":"1/2","k":"3/2","r":"1/5","nu":[[0.25,0.2916666666666667],[1.3088235294117647,0.7083333333333334]],"same":"14/429","gap_odds":5.9696653722581546e-05,"gap_count":0.0002055761435931965,"W":0.33700980392156865,"first":0.00997553171466215,"second":0.03774303324528212},{"j":2,"t":"1/4","k":"3/2","r":"1/5","nu":[[0.625,0.3],[1.1607142857142858,0.7]],"same":"2/69","gap_odds":7.074852492089154e-06,"gap_count":6.193666224856081e-06,"W":0.16428571428571428,"first":0.008691566831101715,"second":0.03020660264894446},{"j":3,"t":"1/8","k":"3/2","r":"1/5","nu":[[0.8125,0.30392156862745096],[1.0818661971830985,0.696078431372549]],"same":"194/6909","gap_odds":8.625428938882304e-07,"gap_count":1.8796606832228742e-07,"W":0.08112399889533278,"first":0.00837119744519977,"second":0.028381653412561464},{"j":4,"t":"1/16","k":"3/2","r":"1/5","nu":[[0.90625,0.3058252427184466],[1.0413024475524475,0.6941747572815534]],"same":"154/5529","gap_odds":1.0652320497580593e-07,"gap_count":5.777726396378322e-09,"W":0.04031163011745536,"first":0.008291143884364223,"second":0.02792854747578034},{"j":5,"t":"1/32","k":"3/2","r":"1/5","nu":[[0.953125,0.30676328502415456],[1.0207425958188154,0.6932367149758454]],"same":"3074/110589","gap_odds":1.3236547139190541e-08,"gap_count":1.790053877417251e-10,"W":0.0200937568381895,"first":0.008271132917025269,"second":0.027815457891369536},{"j":6,"t":"1/64","k":"3/2","r":"1/5","nu":[[0.9765625,0.3072289156626506],[1.0103940217391305,0.6927710843373494]],"same":"2458/88473","gap_odds":1.649703249414092e-09,"gap_count":5.569458071081689e-12,"W":0.010031430068098481,"first":0.008266130326600651,"second":0.02778719703892731},{"j":7,"t":"1/128","k":"3/2","r":"1/5","nu":[[0.98828125,0.3074608904933815],[1.0052026770199827,0.6925391095066186]],"same":"49154/1769469","gap_odds":2.0591079056827067e-10,"gap_count":1.7366164317984173e-13,"W":0.005011861186996919,"first":0.008264879688457329,"second":0.02778013254514625},{"j":8,"t":"1/256","k":"3/2","r":"1/5","nu":[[0.994140625,0.30757666867107636],[1.0026027532023447,0.6924233313289236]],"same":"39322/1415577","gap_odds":2.5720027419196053e-11,"gap_count":5.420915332436193e-15,"W":0.002504968159651624,"first":0.00826456702951292,"second":0.027778366466625497},{"j":9,"t":"1/512","k":"3/2","r":"1/5","nu":[[0.9970703125,0.3076345055605651],[1.0013017300439548,0.692365494439435]],"same":"786434/28311549","gap_odds":3.2138289859279615e-12,"gap_count":1.6930959123900092e-16,"W":0.0012522435997181273,"first":0.008264488864813782,"second":0.027777924949802565},{"j":10,"t":"1/1024","k":"3/2","r":"1/5","nu":[[0.99853515625,0.3076634109691961],[1.0006509533539067,0.6923365890308039]],"same":"629146/22649241","gap_odds":4.016552798318816e-13,"gap_count":5.289455084557701e-18,"W":0.0006260616958679317,"first":0.008264469323641308,"second":0.027777814570772278},{"j":11,"t":"1/2048","k":"3/2","r":"1/5","nu":[[0.999267578125,0.30767786041619716],[1.0003254987563412,0.6923221395838028]],"same":"12582914/452984829","gap_odds":5.020232786426248e-14,"gap_count":1.6527250292383002e-19,"W":0.00031301582394012764,"first":0.008264464438348334,"second":0.027777786976025672},{"j":12,"t":"1/4096","k":"3/2","r":"1/5","nu":[[0.9996337890625,0.30768508432558317],[1.0001627548975685,0.6923149156744168]],"same":"2013266/72477573","gap_odds":6.275004658606031e-15,"gap_count":5.16440679279151e-21,"W":0.00015650415622206436,"first":0.008264463217025099,"second":0.027777780077339706},{"j":13,"t":"1/8192","k":"3/2","r":"1/5","nu":[[0.99981689453125,0.3076886960767743],[1.0000813788285774,0.6923113039232257]],"same":"201326594/7247757309","gap_odds":7.843576888532888e-16,"gap_count":1.613821037726336e-22,"W":7.825113920533775e-05,"first":0.008264462911694291,"second":0.027777778352668255},{"j":14,"t":"1/16384","k":"3/2","r":"1/5","nu":[[0.999908447265625,0.3076905019014977],[1.00004068975923,0.6923094980985023]],"same":"161061274/5798205849","gap_odds":9.804359282100929e-17,"gap_count":5.0431031075445425e-24,"W":3.9125334880158315e-05,"first":0.008264462835361589,"second":0.027777777921500397},{"j":15,"t":"1/32768","k":"3/2","r":"1/5","nu":[[0.9999542236328125,0.3076914048011418],[1.0000203449658496,0.6923085951988581]],"same":"3221225474/115964116989","gap_odds":1.2255379211534645e-17,"gap_count":1.5759560278886656e-25,"W":1.956260875994064e-05,"first":0.008264462816278413,"second":0.027777777813708434},{"j":1,"t":"1/2","k":"7/4","r":"1/5","nu":[[0.125,0.2265193370165746],[1.25625,0.7734806629834254]],"same":"14/429","gap_odds":8.515406563190001e-05,"gap_count":0.000289276225153304,"W":0.41363950276243094,"first":0.00997553171466215,"second":0.03774303324528212},{"j":2,"t":"1/4","k":"7/4","r":"1/5","nu":[[0.5625,0.23670212765957446],[1.1356707317073171,0.7632978723404256]],"same":"2/69","gap_odds":1.0046697994154769e-05,"gap_count":8.823656969952206e-06,"W":0.20309256616502336,"first":0.008691566831101715,"second":0.03020660264894446},{"j":3,"t":"1/8","k":"7/4","r":"1/5","nu":[[0.78125,0.24151436031331594],[1.0696536144578312,0.758485639686684]],"same":"194/6909","gap_odds":1.2223083444766266e-06,"gap_count":2.6731411146017305e-07,"W":0.1006303281009154,"first":0.00837119744519977,"second":0.028381653412561464},{"j":4,"t":"1/16","k":"7/4","r":"1/5","nu":[[0.890625,0.24385510996119017],[1.0352732035928143,0.7561448900388098]],"same":"154/5529","gap_odds":1.5080217192633724e-07,"gap_count":8.197244871762971e-09,"W":0.05008821296604721,"first":0.008291143884364223,"second":0.02792854747578034},{"j":5,"t":"1/32","k":"7/4","r":"1/5","nu":[[0.9453125,0.2450096587250483],[1.0177472014925373,0.7549903412749517]],"same":"3074/110589","gap_odds":1.872939196007792e-08,"gap_count":2.5358789847699826e-10,"W":0.024987626260199326,"first":0.008271132917025269,"second":0.027815457891369536},{"j":6,"t":"1/64","k":"7/4","r":"1/5","nu":[[0.97265625,0.24558303886925795],[1.0089011270491803,0.7544169611307421]],"same":"2458/88473","gap_odds":2.333719037778917e-09,"gap_count":7.883549002428657e-12,"W":0.012479725424317906,"first":0.008266130326600651,"second":0.02778719703892731},{"j":7,"t":"1/128","k":"7/4","r":"1/5","nu":[[0.986328125,0.24586876303545643],[1.0044574297282205,0.7541312369645435]],"same":"49154/1769469","gap_odds":2.912520378038076e-10,"gap_count":2.4571354193187544e-13,"W":0.006236344838601353,"first":0.008264879688457329,"second":0.02778013254514625},{"j":8,"t":"1/256","k":"7/4","r":"1/5","nu":[[0.9931640625,0.24601138459071595],[1.0022304294985114,0.7539886154092841]],"same":"39322/1415577","gap_odds":3.6377673257120106e-11,"gap_count":7.66839250938521e-15,"W":0.0031172934580748755,"first":0.00826456702951292,"second":0.027778366466625497},{"j":9,"t":"1/512","k":"7/4","r":"1/5","nu":[[0.99658203125,0.2460826353544664],[1.0011156431686046,0.7539173646455336]],"same":"786434/28311549","gap_odds":4.545410187310306e-12,"gap_count":2.3947827840753745e-16,"W":0.0015584270521603872,"first":0.008264488864813782,"second":0.027777924949802565},{"j":10,"t":"1/1024","k":"7/4","r":"1/5","nu":[[0.998291015625,0.24611824574760083],[1.0005579286592525,0.7538817542523992]],"same":"629146/22649241","gap_odds":5.680639313324817e-13,"gap_count":7.481209684237088e-18,"W":0.0007791586147917095,"first":0.008264469323641308,"second":0.027777814570772278},{"j":11,"t":"1/2048","k":"7/4","r":"1/5","nu":[[0.9991455078125,0.24613604719882204],[1.0002789910946293,0.753863952801178]],"same":"12582914/452984829","gap_odds":7.100097295749232e-14,"gap_count":2.337489327527679e-19,"W":0.00038956558056521193,"first":0.008264464438348334,"second":0.027777786976025672},{"j":12,"t":"1/4096","k":"7/4","r":"1/5","nu":[[0.99957275390625,0.24614494698832592],[1.0001395022380986,0.7538550530116741]],"same":"2013266/72477573","gap_odds":8.874683057246904e-15,"gap_count":7.304046666222276e-21,"W":0.00019477935869888823,"first":0.008264463217025099,"second":0.027777780077339706},{"j":13,"t":"1/8192","k":"7/4","r":"1/5","nu":[[0.999786376953125,0.2461493966490799],[1.0000697527916869,0.7538506033509201]],"same":"201326594/7247757309","gap_odds":1.1093079748545522e-15,"gap_count":2.282419653141542e-22,"W":9.738882146900805e-05,"first":0.008264462911694291,"second":0.027777778352668255},{"j":14,"t":"1/16384","k":"7/4","r":"1/5","nu":[[0.9998931884765625,0.24615162142096098],[1.0000348768139955,0.7538483785790391]],"same":"161061274/5798205849","gap_odds":1.3866178398957885e-16,"gap_count":7.132413079321132e-24,"W":4.869419626633171e-05,"first":0.008264462835361589,"second":0.027777777921500397},{"j":15,"t":"1/32768","k":"7/4","r":"1/5","nu":[[0.9999465942382812,0.24615273379227798],[1.000017438511535,0.753847266207722]],"same":"3221225474/115964116989","gap_odds":1.733261594727885e-17,"gap_count":2.228855909004619e-25,"W":2.4347044516364867e-05,"first":0.008264462816278413,"second":0.027777777813708434},{"j":1,"t":"1/2","k":"5/4","r":"1/10","nu":[[0.375,0.3851508120649652],[1.3915094339622642,0.6148491879350348]],"same":"53/5313","gap_odds":5.26169886660392e-06,"gap_count":2.6055163468730865e-05,"W":0.20477826905397714,"first":0.002782054398617076,"second":0.01190940977019901},{"j":2,"t":"1/4","k":"5/4","r":"1/10","nu":[[0.6875,0.3877551020408163],[1.1979166666666667,0.6122448979591837]],"same":"37/4257","gap_odds":6.413147871820665e-07,"gap_count":8.19508404514768e-07,"W":0.10055272108843537,"first":0.0023961391785629915,"second":0.009132239901470671},{"j":3,"t":"1/8","k":"5/4","r":"1/10","nu":[[0.84375,0.3890134529147982],[1.0994839449541285,0.6109865470852018]],"same":"713/85173","gap_odds":7.919282958182488e-08,"gap_count":2.5537355914161625e-08,"W":0.049829395853046445,"first":0.00229971165024136,"second":0.008478774582070926},{"j":4,"t":"1/16","k":"5/4","r":"1/10","nu":[[0.921875,0.3896321070234114],[1.0498715753424657,0.6103678929765887]],"same":"113/13629","gap_odds":9.839982975397101e-09,"gap_count":7.957808443568657e-10,"W":0.024804428002015853,"first":0.0022756079711657904,"second":0.00831787752823578},{"j":5,"t":"1/32","k":"5/4","r":"1/10","nu":[[0.9609375,0.38993885491939967],[1.0249679669703873,0.6100611450806004]],"same":"11273/1362933","gap_odds":1.226351800188443e-09,"gap_count":2.482437818647807e-11,"W":0.012374827637728377,"first":0.0022695822515567724,"second":0.008277806308364064},{"j":6,"t":"1/64","k":"5/4","r":"1/10","nu":[[0.98046875,0.3900915903413822],[1.0124920008532423,0.6099084096586178]],"same":"9013/1090353","gap_odds":1.5306761068476143e-10,"gap_count":7.750136992811639e-13,"W":0.006180589696299727,"first":0.002268075834164074,"second":0.008267798048527156},{"j":7,"t":"1/128","k":"5/4","r":"1/10","nu":[[0.990234375,0.3901677991956733],[1.0062480013501989,0.6098322008043268]],"same":"180233/21807093","gap_odds":1.9119350676915923e-11,"gap_count":2.4206994566145107e-14,"W":0.003088591615409122,"first":0.0022676992305977394,"second":0.008265296579824671},{"j":8,"t":"1/256","k":"5/4","r":"1/10","nu":[[0.9951171875,0.39020586400499063],[1.0031245004795397,0.6097941359950093]],"same":"144181/17445681","gap_odds":2.389039012050791e-12,"gap_count":7.562743798655752e-16,"W":0.0015438703485951054,"first":0.0022676050797550205,"second":0.008264671249910191},{"j":9,"t":"1/512","k":"5/4","r":"1/10","nu":[[0.99755859375,0.39022488651720433],[1.0015623751376261,0.6097751134827957]],"same":"2883593/348913653","gap_odds":2.9857493343294375e-13,"gap_count":2.363051015969472e-17,"W":0.0007718288531133741,"first":0.002267581542047395,"second":0.008264514919760315},{"j":10,"t":"1/1024","k":"5/4","r":"1/10","nu":[[0.998779296875,0.3902343953016995],[1.0007812187866236,0.6097656046983005]],"same":"2306869/279130929","gap_odds":3.7318434168541044e-14,"gap_count":7.384053315722966e-19,"W":0.00038588785170721307,"first":0.0022675756576206797,"second":0.008264475837368392},{"j":11,"t":"1/2048","k":"5/4","r":"1/10","nu":[[0.9993896484375,0.3902391490762315],[1.000390617196933,0.6097608509237685]],"same":"46137353/5582618613","gap_odds":4.664589783877394e-15,"gap_count":2.3074413062899545e-20,"W":0.00019293728282189837,"first":0.0022675741865140126,"second":0.008264466066779509},{"j":12,"t":"1/4096","k":"5/4","r":"1/10","nu":[[0.99969482421875,0.390241525809092],[1.0001953105492678,0.609758474190908]],"same":"36909877/4466094897","gap_odds":5.830603189325931e-16,"gap_count":7.210636198386128e-22,"W":9.646698073809463e-05,"first":0.0022675738187373467,"second":0.008264463624132856},{"j":13,"t":"1/8192","k":"5/4","r":"1/10","nu":[[0.999847412109375,0.3902427141369238],[1.0000976557623213,0.6097572858630762]],"same":"738197513/89321897973","gap_odds":7.288170215698156e-17,"gap_count":2.2533053815826307e-23,"W":4.8233075211467104e-05,"first":0.00226757372679318,"second":0.008264463013471227},{"j":14,"t":"1/16384","k":"5/4","r":"1/10","nu":[[0.9999237060546875,0.3902433082911904],[1.0000488280030808,0.6097566917088095]],"same":"118111601/14291503677","gap_odds":9.11016041413756e-18,"gap_count":7.041550511274828e-25,"W":2.411643381766764e-05,"first":0.0022675737038071386,"second":0.008264462860805823},{"j":15,"t":"1/32768","k":"5/4","r":"1/10","nu":[[0.9999618530273438,0.39024360536591146],[1.0000244140320202,0.6097563946340885]],"same":"11811160073/1429150367733","gap_odds":1.1387667795920108e-18,"gap_count":2.200480033133399e-26,"W":1.2058190961983482e-05,"first":0.002267573698060628,"second":0.008264462822639472},{"j":1,"t":"1/2","k":"3/2","r":"1/10","nu":[[0.25,0.29927007299270075],[1.3203125,0.7007299270072993]],"same":"53/5313","gap_odds":9.775293941081818e-06,"gap_count":4.712374043155959e-05,"W":0.32932253649635035,"first":0.002782054398617076,"second":0.01190940977019901},{"j":2,"t":"1/4","k":"3/2","r":"1/10","nu":[[0.625,0.30357142857142855],[1.1634615384615385,0.6964285714285714]],"same":"37/4257","gap_odds":1.1894869299740677e-06,"gap_count":1.5060883404499745e-06,"W":0.1624313186813187,"first":0.0023961391785629915,"second":0.009132239901470671},{"j":3,"t":"1/8","k":"3/2","r":"1/10","nu":[[0.8125,0.30565371024734983],[1.0825381679389312,0.6943462897526502]],"same":"713/85173","gap_odds":1.4676722810753553e-07,"gap_count":4.715398254933696e-08,"W":0.08066854584198743,"first":0.00229971165024136,"second":0.008478774582070926},{"j":4,"t":"1/16","k":"3/2","r":"1/10","nu":[[0.90625,0.30667838312829526],[1.0414686311787071,0.6933216168717048]],"same":"113/13629","gap_odds":1.8229219097657702e-08,"gap_count":1.4718265715668967e-09,"W":0.04019876776681123,"first":0.0022756079711657904,"second":0.00831787752823578},{"j":5,"t":"1/32","k":"3/2","r":"1/10","nu":[[0.953125,0.30718667835232255],[1.020783918406072,0.6928133216476775]],"same":"11273/1362933","gap_odds":2.271458456141467e-09,"gap_count":4.594456430916476e-11,"W":0.020065665292437973,"first":0.0022695822515567724,"second":0.008277806308364064},{"j":6,"t":"1/64","k":"3/2","r":"1/10","nu":[[0.9765625,0.3074398249452954],[1.0104043246445498,0.6925601750547046]],"same":"9013/1090353","gap_odds":2.834857431147516e-10,"gap_count":1.4348136479123756e-12,"W":0.010024422620220477,"first":0.002268075834164074,"second":0.008267798048527156},{"j":7,"t":"1/128","k":"3/2","r":"1/10","nu":[[0.98828125,0.3075661491362344],[1.0052052492894363,0.6924338508637656]],"same":"180233/21807093","gap_odds":3.5407902674446586e-11,"gap_count":4.482169898774667e-14,"W":0.005010111250690545,"first":0.0022676992305977394,"second":0.008265296579824671},{"j":8,"t":"1/256","k":"3/2","r":"1/10","nu":[[0.994140625,0.3076292490982621],[1.0026033958382667,0.6923707509017379]],"same":"144181/17445681","gap_odds":4.42425234533601e-12,"gap_count":1.4004143181441184e-15,"W":0.002504530916023451,"first":0.0022676050797550205,"second":0.008264671249910191},{"j":9,"t":"1/512","k":"3/2","r":"1/10","nu":[[0.9970703125,0.30766078356373966],[1.001301890649047,0.6923392164362603]],"same":"2883593/348913653","gap_odds":5.529231675477975e-13,"gap_count":4.375874651505124e-17,"W":0.00125213431885093,"first":0.002267581542047395,"second":0.008264514919760315},{"j":10,"t":"1/1024","k":"3/2","r":"1/10","nu":[[0.99853515625,0.3076765469198197],[1.0006509934984462,0.6923234530801803]],"same":"2306869/279130929","gap_odds":6.910862535419829e-14,"gap_count":1.3673945700921553e-18,"W":0.0006260343794051006,"first":0.0022675756576206797,"second":0.008264475837368392},{"j":11,"t":"1/2048","k":"3/2","r":"1/10","nu":[[0.999267578125,0.307684427628973],[1.0003255087916345,0.692315572371027]],"same":"46137353/5582618613","gap_odds":8.63815509763218e-15,"gap_count":4.2730040196431903e-20,"W":0.0003130089952936026,"first":0.0022675741865140126,"second":0.008264466066779509},{"j":12,"t":"1/4096","k":"3/2","r":"1/10","nu":[[0.9996337890625,0.3076883677413627],[1.0001627574062866,0.6923116322586373]],"same":"36909877/4466094897","gap_odds":1.0797429480442526e-15,"gap_count":1.3352974665713e-21,"W":0.00015650244911907698,"first":0.0022675738187373467,"second":0.008264463624132856},{"j":13,"t":"1/8192","k":"3/2","r":"1/10","nu":[[0.99981689453125,0.30769033773701515],[1.000081379455744,0.6923096622629848]],"same":"738197513/89321897973","gap_odds":1.34966216146098e-16,"gap_count":4.172779101136253e-23,"W":7.825071243692113e-05,"first":0.00226757372679318,"second":0.008264463013471227},{"j":14,"t":"1/16384","k":"3/2","r":"1/10","nu":[[0.999908447265625,0.30769132271970634],[1.00004068991602,0.6923086772802937]],"same":"118111601/14291503677","gap_odds":1.6870673748549164e-17,"gap_count":1.3039894852579186e-24,"W":3.912522818897043e-05,"first":0.0022675737038071386,"second":0.008264462860805823},{"j":15,"t":"1/32768","k":"3/2","r":"1/10","nu":[[0.9999542236328125,0.30769181520726824],[1.0000203450050467,0.6923081847927317]],"same":"11811160073/1429150367733","gap_odds":2.108827764297561e-18,"gap_count":4.0749609148727405e-26,"W":1.9562582087258202e-05,"first":0.002267573698060628,"second":0.008264462822639472},{"j":1,"t":"1/2","k":"7/4","r":"1/10","nu":[[0.125,0.23580786026200873],[1.27,0.7641921397379913]],"same":"53/5313","gap_odds":1.3881861107969492e-05,"gap_count":6.486303212281003e-05,"W":0.40685589519650656,"first":0.002782054398617076,"second":0.01190940977019901},{"j":2,"t":"1/4","k":"7/4","r":"1/10","nu":[[0.5625,0.24108416547788872],[1.1389802631578947,0.7589158345221113]],"same":"37/4257","gap_odds":1.68563715271804e-06,"gap_count":2.1132508321905033e-06,"W":0.20142629889631353,"first":0.0023961391785629915,"second":0.009132239901470671},{"j":3,"t":"1/8","k":"7/4","r":"1/10","nu":[[0.78125,0.24364406779661016],[1.0704656862745099,0.7563559322033898]],"same":"713/85173","gap_odds":2.0777545691608986e-07,"gap_count":6.650791359700616e-08,"W":0.1002175764373546,"first":0.00229971165024136,"second":0.008478774582070926},{"j":4,"t":"1/16","k":"7/4","r":"1/10","nu":[[0.890625,0.2449051300070274],[1.035474348534202,0.7550948699929726]],"same":"113/13629","gap_odds":2.5793948439729077e-08,"gap_count":2.0793399643021765e-09,"W":0.049985507403956866,"first":0.0022756079711657904,"second":0.00831787752823578},{"j":5,"t":"1/32","k":"7/4","r":"1/10","nu":[[0.9453125,0.2455310199789695],[1.017797256097561,0.7544689800210305]],"same":"11273/1362933","gap_odds":3.213275116822919e-09,"gap_count":6.494808998011923e-11,"W":0.02496201046395322,"first":0.0022695822515567724,"second":0.008277806308364064},{"j":6,"t":"1/64","k":"7/4","r":"1/10","nu":[[0.97265625,0.2458428146332925],[1.0089136119008937,0.7541571853667075]],"same":"9013/1090353","gap_odds":4.0097866903726725e-10,"gap_count":2.0287910624187142e-12,"W":0.01247332906707421,"first":0.002268075834164074,"second":0.008267798048527156},{"j":7,"t":"1/128","k":"7/4","r":"1/10","nu":[[0.986328125,0.2459984256100761],[1.0044605473507917,0.7540015743899239]],"same":"180233/21807093","gap_odds":5.007993797671267e-11,"gap_count":6.338398810456989e-14,"W":0.006234746699326362,"first":0.0022676992305977394,"second":0.008265296579824671},{"j":8,"t":"1/256","k":"7/4","r":"1/10","nu":[[0.9931640625,0.24607615966423294],[1.002231208455957,0.7539238403357671]],"same":"144181/17445681","gap_odds":6.257347174084337e-12,"gap_count":1.980483276707758e-15,"W":0.003116894042075643,"first":0.0022676050797550205,"second":0.008264671249910191},{"j":9,"t":"1/512","k":"7/4","r":"1/10","nu":[[0.99658203125,0.24611500885187856],[1.0011158378519787,0.7538849911481215]],"same":"2883593/348913653","gap_odds":7.820032249751586e-13,"gap_count":6.188578120756307e-17,"W":0.001558327213017047,"first":0.002267581542047395,"second":0.008264514919760315},{"j":10,"t":"1/1024","k":"7/4","r":"1/10","nu":[[0.998291015625,0.24613442898823118],[1.0005579773231001,0.7538655710117688]],"same":"2306869/279130929","gap_odds":9.77400844220943e-14,"gap_count":1.93386190217194e-18,"W":0.0007791336568631836,"first":0.0022675756576206797,"second":0.008264475837368392},{"j":11,"t":"1/2048","k":"7/4","r":"1/10","nu":[[0.9991455078125,0.24614413794233828],[1.0002790032597166,0.7538558620576618]],"same":"46137353/5582618613","gap_odds":1.2216865775749898e-14,"gap_count":6.043210037058058e-20,"W":0.00038955934131525973,"first":0.0022675741865140126,"second":0.008264466066779509},{"j":12,"t":"1/4096","k":"7/4","r":"1/10","nu":[[0.99957275390625,0.2461489921409118],[1.0001395052792612,0.7538510078590882]],"same":"36909877/4466094897","gap_odds":1.5270679278336568e-15,"gap_count":1.8884861223164832e-21,"W":0.00019477779891542354,"first":0.0022675738187373467,"second":0.008264463624132856},{"j":13,"t":"1/8192","k":"7/4","r":"1/10","nu":[[0.999786376953125,0.2461514191705832],[1.000069753551964,0.7538485808294167]],"same":"738197513/89321897973","gap_odds":1.908809727341327e-16,"gap_count":5.901492488383863e-23,"W":9.738843152676987e-05,"first":0.00226757372679318,"second":0.008264463013471227},{"j":14,"t":"1/16384","k":"7/4","r":"1/10","nu":[[0.9998931884765625,0.24615263266801565],[1.0000348770040632,0.7538473673319843]],"same":"118111601/14291503677","gap_odds":2.3859964205773255e-17,"gap_count":1.844212234903815e-24,"W":4.869409878122567e-05,"first":0.0022675737038071386,"second":0.008264462860805823},{"j":15,"t":"1/32768","k":"7/4","r":"1/10","nu":[[0.9999465942382812,0.24615323941238113],[1.0000174385590517,0.7538467605876189]],"same":"11811160073/1429150367733","gap_odds":2.98248568923219e-18,"gap_count":5.763156718413775e-26,"W":2.4347020145145046e-05,"first":0.002267573698060628,"second":0.008264462822639472},{"j":1,"t":"1/2","k":"5/4","r":"1/20","nu":[[0.375,0.3876337693222354],[1.395631067961165,0.6123662306777645]],"same":"103/37023","gap_odds":7.586671244140476e-07,"gap_count":4.59597467047344e-06,"W":0.2012773743693938,"first":0.0007364598411713703,"second":0.003390849727507219},{"j":2,"t":"1/4","k":"5/4","r":"1/20","nu":[[0.6875,0.3889541715628672],[1.1989182692307692,0.6110458284371327]],"same":"71/29631","gap_odds":9.363472543269692e-08,"gap_count":1.468009012999055e-07,"W":0.09970100221458918,"first":0.0006302740104924753,"second":0.002530564280424731},{"j":3,"t":"1/8","k":"5/4","r":"1/20","nu":[[0.84375,0.38960280373831774],[1.099730861244019,0.6103971962616822]],"same":"1363/592683","gap_odds":1.1631457133092848e-08,"gap_count":4.618096828865618e-09,"W":0.04961931398962572,"first":0.0006037312541218884,"second":0.002332215286857381},{"j":4,"t":"1/16","k":"5/4","r":"1/20","nu":[[0.921875,0.3899242865463017],[1.049932875894988,0.6100757134536983]],"same":"1079/474159","gap_odds":1.4494391249350651e-09,"gap_count":1.4464297266834197e-10,"W":0.02475225805958386,"first":0.0005970957963265715,"second":0.002283665092863343},{"j":5,"t":"1/32","k":"5/4","r":"1/20","nu":[[0.9609375,0.3900843268391974],[1.0249832389749702,0.6099156731608025]],"same":"21523/9483243","gap_odds":1.8090100075874868e-10,"gap_count":4.524041323439081e-12,"W":0.012361828631892257,"first":0.0005954369463332962,"second":0.0022715922347532726},{"j":6,"t":"1/64","k":"5/4","r":"1/20","nu":[[0.98046875,0.39016417259915737],[1.0124958122394283,0.6098358274008426]],"same":"17207/7586607","gap_odds":2.259525428193192e-11,"gap_count":1.414289014834839e-13,"W":0.006177345359002686,"first":0.0005950222347384413,"second":0.0022685780614175063},{"j":7,"t":"1/128","k":"5/4","r":"1/20","nu":[[0.990234375,0.3902040519933193],[1.006248953371539,0.6097959480066807]],"same":"344083/151732203","gap_odds":2.8233229734413916e-12,"gap_count":4.42040442969802e-15,"W":0.003087781206559755,"first":0.0005949185568961939,"second":0.002267824770627477},{"j":8,"t":"1/256","k":"5/4","r":"1/20","nu":[[0.9951171875,0.39022398083275855],[1.0031247383818276,0.6097760191672414]],"same":"55051/24277155","gap_odds":3.528476916174356e-13,"gap_count":1.381488247401413e-16,"W":0.0015436678307363286,"first":0.0005948926374391612,"second":0.0022676364637134864},{"j":9,"t":"1/512","k":"5/4","r":"1/20","nu":[[0.99755859375,0.390233942539792],[1.0015624346003238,0.609766057460208]],"same":"5505043/2427715563","gap_odds":4.410173326504279e-14,"gap_count":4.317321249354112e-18,"W":0.0007717782341878308,"first":0.0005948861575751236,"second":0.002267589387971451},{"j":10,"t":"1/1024","k":"5/4","r":"1/20","nu":[[0.998779296875,0.3902389227153526],[1.0007812336506892,0.6097610772846475]],"same":"4404023/1942172463","gap_odds":5.5124524531904456e-15,"gap_count":1.3491891907567208e-19,"W":0.000385875198292906,"first":0.000594884537609128,"second":0.002267577619097596},{"j":11,"t":"1/2048","k":"5/4","r":"1/20","nu":[[0.9993896484375,0.39024141263367074],[1.0003906209127484,0.6097585873663293]],"same":"88080403/38843449323","gap_odds":6.890400456134041e-16,"gap_count":4.216257052488572e-21,"W":0.00019293411963293677,"first":0.0005948841326176299,"second":0.0022675746768829855},{"j":12,"t":"1/4096","k":"5/4","r":"1/20","nu":[[0.99969482421875,0.39024265755046766],[1.0001953114781965,0.6097573424495324]],"same":"70464311/31074759471","gap_odds":8.612897381737537e-17,"gap_count":1.3175866882680638e-22,"W":9.646618996142988e-05,"first":0.0005948840313697555,"second":0.002267573941329574},{"j":13,"t":"1/8192","k":"5/4","r":"1/20","nu":[[0.999847412109375,0.39024327999827596],[1.0000976559945502,0.609756720001724]],"same":"1409286163/621495189483","gap_odds":1.0766057236134731e-17,"gap_count":4.117468321302574e-24,"W":4.82328775198728e-05,"first":0.0005948840060577869,"second":0.002267573757441236},{"j":14,"t":"1/16384","k":"5/4","r":"1/20","nu":[[0.9999237060546875,0.39024359121953267],[1.0000488280611377,0.6097564087804673]],"same":"1127428919/497196151599","gap_odds":1.3457531238811275e-18,"gap_count":1.2867103992263215e-25,"W":2.4116384395090544e-05,"first":0.0005948839997297948,"second":0.0022675737114691524},{"j":15,"t":"1/32768","k":"5/4","r":"1/20","nu":[[0.9999618530273438,0.39024374682949914],[1.0000244140465344,0.6097562531705009]],"same":"22548578323/9943923032043","gap_odds":1.6821888857209977e-19,"gap_count":4.020972416633177e-27,"W":1.2058178606379392e-05,"first":0.0005948839981477967,"second":0.0022675736999761315},{"j":1,"t":"1/2","k":"3/2","r":"1/20","nu":[[0.25,0.30337078651685395],[1.3266129032258065,0.6966292134831461]],"same":"103/37023","gap_odds":1.4071021831154936e-06,"gap_count":8.196010589184964e-06,"W":0.3250724900326205,"first":0.0007364598411713703,"second":0.003390849727507219},{"j":2,"t":"1/4","k":"3/2","r":"1/20","nu":[[0.625,0.3055555555555556],[1.165,0.6944444444444444]],"same":"71/29631","gap_odds":1.7352940563054406e-07,"gap_count":2.6747581989960456e-07,"W":0.1613888888888889,"first":0.0006302740104924753,"second":0.002530564280424731},{"j":3,"t":"1/8","k":"3/2","r":"1/20","nu":[[0.8125,0.30662983425414364],[1.0829183266932272,0.6933701657458563]],"same":"1363/592683","gap_odds":2.1547866576633583e-08,"gap_count":8.488014998471194e-09,"W":0.08041040258854086,"first":0.0006037312541218884,"second":0.002332215286857381},{"j":4,"t":"1/16","k":"3/2","r":"1/20","nu":[[0.90625,0.3071625344352617],[1.0415631212723657,0.6928374655647382]],"same":"1079/474159","gap_odds":2.6846515100472694e-09,"gap_count":2.668913182216337e-10,"W":0.040134537129838055,"first":0.0005970957963265715,"second":0.002283665092863343},{"j":5,"t":"1/32","k":"3/2","r":"1/20","nu":[[0.953125,0.3074277854195323],[1.0208074726911618,0.6925722145804677]],"same":"21523/9483243","gap_odds":3.350333148746495e-10,"gap_count":8.363026056778102e-12,"W":0.020049645603198517,"first":0.0005954369463332962,"second":0.0022715922347532726},{"j":6,"t":"1/64","k":"3/2","r":"1/20","nu":[[0.9765625,0.3075601374570447],[1.0104102047146402,0.6924398625429553]],"same":"17207/7586607","gap_odds":4.184502672825035e-11,"gap_count":2.616757542066116e-13,"W":0.010020422433126125,"first":0.0005950222347384413,"second":0.0022685780614175063},{"j":7,"t":"1/128","k":"3/2","r":"1/20","nu":[[0.98828125,0.30762624527653726],[1.0052067182460929,0.6923737547234627]],"same":"344083/151732203","gap_odds":5.228498482480197e-12,"gap_count":8.182362495381504e-15,"W":0.005009111795130167,"first":0.0005949185568961939,"second":0.002267824770627477},{"j":8,"t":"1/256","k":"3/2","r":"1/20","nu":[[0.994140625,0.30765928215696375],[1.0026037629449336,0.6923407178430362]],"same":"55051/24277155","gap_odds":6.534293109743662e-13,"gap_count":2.5577547629338007e-16,"W":0.002504281125991992,"first":0.0005948926374391612,"second":0.0022676364637134864},{"j":9,"t":"1/512","k":"3/2","r":"1/20","nu":[[0.9970703125,0.30767579634240577],[1.0013019824091585,0.6923242036575943]],"same":"5505043/2427715563","gap_odds":8.167035506160812e-14,"gap_count":7.994170325781084e-18,"W":0.0012520718805727072,"first":0.0005948861575751236,"second":0.002267589387971451},{"j":10,"t":"1/1024","k":"3/2","r":"1/20","nu":[[0.99853515625,0.3076840523717536],[1.0006510164364053,0.6923159476282464]],"same":"4404023/1942172463","gap_odds":1.0208275196035093e-14,"gap_count":2.4983627931996447e-19,"W":0.0006260187709890821,"first":0.000594884537609128,"second":0.002267577619097596},{"j":11,"t":"1/2048","k":"3/2","r":"1/20","nu":[[0.999267578125,0.30768818012062416],[1.0003255145258658,0.6923118198793758]],"same":"88080403/38843449323","gap_odds":1.2760019538987564e-15,"gap_count":7.80767144656717e-21,"W":0.0003130050933337797,"first":0.0005948841326176299,"second":0.0022675746768829855},{"j":12,"t":"1/4096","k":"3/2","r":"1/20","nu":[[0.9996337890625,0.3076902439286136],[1.000162758839812,0.6923097560713865]],"same":"70464311/31074759471","gap_odds":1.5949821649826422e-16,"gap_count":2.4399422308445385e-22,"W":0.0001565014736471433,"first":0.0005948840313697555,"second":0.002267573941329574},{"j":13,"t":"1/8192","k":"3/2","r":"1/20","nu":[[0.99981689453125,0.3076912758159975],[1.0000813798141213,0.6923087241840026]],"same":"1409286163/621495189483","gap_odds":1.99371503320676e-17,"gap_count":7.62488959285071e-24,"W":7.825046857119044e-05,"first":0.0005948840060577869,"second":0.002267573757441236},{"j":14,"t":"1/16384","k":"3/2","r":"1/20","nu":[[0.999908447265625,0.3076917917555368],[1.0000406900056138,0.6923082082444633]],"same":"1127428919/497196151599","gap_odds":2.4921358709786425e-18,"gap_count":2.3827889510635247e-25,"W":3.912516722281934e-05,"first":0.0005948839997297948,"second":0.0022675737114691524},{"j":15,"t":"1/32768","k":"3/2","r":"1/20","nu":[[0.9999542236328125,0.3076920497242683],[1.0000203450274452,0.6923079502757317]],"same":"22548578323/9943923032043","gap_odds":3.1151648884261282e-19,"gap_count":7.44623258411626e-27,"W":1.9562566845755627e-05,"first":0.0005948839981477967,"second":0.0022675736999761315},{"j":1,"t":"1/2","k":"7/4","r":"1/20","nu":[[0.125,0.24083769633507854],[1.2775862068965518,0.7591623036649214]],"same":"103/37023","gap_odds":1.994020516681662e-06,"gap_count":1.1157355128055177e-05,"W":0.4030420653547572,"first":0.0007364598411713703,"second":0.003390849727507219},{"j":2,"t":"1/4","k":"7/4","r":"1/20","nu":[[0.5625,0.24352331606217617],[1.1408390410958904,0.7564766839378239]],"same":"71/29631","gap_odds":2.456619052153167e-07,"gap_count":3.724877522095025e-07,"W":0.20048220242742565,"first":0.0006302740104924753,"second":0.002530564280424731},{"j":3,"t":"1/8","k":"7/4","r":"1/20","nu":[[0.78125,0.24484536082474226],[1.0709257679180888,0.7551546391752577]],"same":"1363/592683","gap_odds":3.048974430214538e-08,"gap_count":1.1922047803269327e-08,"W":0.09998273723655043,"first":0.0006037312541218884,"second":0.002332215286857381},{"j":4,"t":"1/16","k":"7/4","r":"1/20","nu":[[0.890625,0.2455012853470437],[1.0355887989778534,0.7544987146529563]],"same":"1079/474159","gap_odds":3.7977895057152905e-09,"gap_count":3.7623709993660244e-10,"W":0.04992694652343185,"first":0.0005970957963265715,"second":0.002283665092863343},{"j":5,"t":"1/32","k":"7/4","r":"1/20","nu":[[0.9453125,0.24582798459563543],[1.0178257978723404,0.7541720154043645]],"same":"21523/9483243","gap_odds":4.738904623643388e-10,"gap_count":1.180909479863678e-11,"W":0.024947388905579987,"first":0.0005954369463332962,"second":0.0022715922347532726},{"j":6,"t":"1/64","k":"7/4","r":"1/20","nu":[[0.97265625,0.24599101988454136],[1.0089207385155252,0.7540089801154586]],"same":"17207/7586607","gap_odds":5.91844193912876e-11,"gap_count":3.6979737089401493e-13,"W":0.01246967601301863,"first":0.0005950222347384413,"second":0.0022685780614175063},{"j":7,"t":"1/128","k":"7/4","r":"1/20","nu":[[0.986328125,0.2460724591215133],[1.0044623279024028,0.7539275408784867]],"same":"344083/151732203","gap_odds":7.394815263448891e-12,"gap_count":1.1567746048617537e-14,"W":0.006233833727927513,"first":0.0005949185568961939,"second":0.002267824770627477},{"j":8,"t":"1/256","k":"7/4","r":"1/20","nu":[[0.9931640625,0.2461131591601218],[1.0022316534562028,0.7538868408398782]],"same":"55051/24277155","gap_odds":9.241497684156992e-13,"gap_count":3.61670273559466e-16,"W":0.003116665835751011,"first":0.0005948926374391612,"second":0.0022676364637134864},{"j":9,"t":"1/512","k":"7/4","r":"1/20","nu":[[0.99658203125,0.2461335042872025],[1.0011159490848391,0.7538664957127975]],"same":"5505043/2427715563","gap_odds":1.1550609304733836e-13,"gap_count":1.1304959497213686e-17,"W":0.0015582701660021895,"first":0.0005948861575751236,"second":0.002267589387971451},{"j":10,"t":"1/1024","k":"7/4","r":"1/20","nu":[[0.998291015625,0.24614367562802997],[1.0005580051291654,0.75385632437197]],"same":"4404023/1942172463","gap_odds":1.4437472559161113e-14,"gap_count":3.5332299858952505e-19,"W":0.0007791193956802983,"first":0.000594884537609128,"second":0.002267577619097596},{"j":11,"t":"1/2048","k":"7/4","r":"1/20","nu":[[0.9991455078125,0.24614876099280836],[1.0002790102109644,0.7538512390071916]],"same":"88080403/38843449323","gap_odds":1.804634758488533e-15,"gap_count":1.1042014518882836e-20,"W":0.00038955577609089465,"first":0.0005948841326176299,"second":0.0022675746768829855},{"j":12,"t":"1/4096","k":"7/4","r":"1/20","nu":[[0.99957275390625,0.24615130359879406],[1.0001395070170396,0.7538486964012059]],"same":"70464311/31074759471","gap_odds":2.255762630224555e-16,"gap_count":3.45073425125731e-22,"W":0.00019477690761825198,"first":0.0005948840313697555,"second":0.002267573941329574},{"j":13,"t":"1/8192","k":"7/4","r":"1/20","nu":[[0.999786376953125,0.24615257488268671],[1.0000697539864043,0.7538474251173133]],"same":"1409286163/621495189483","gap_odds":2.8196840271465437e-17,"gap_count":1.078370807252276e-23,"W":9.738820870359195e-05,"first":0.0005948840060577869,"second":0.002267573757441236},{"j":14,"t":"1/16384","k":"7/4","r":"1/20","nu":[[0.9998931884765625,0.24615321051985808],[1.0000348771126728,0.7538467894801419]],"same":"1127428919/497196151599","gap_odds":3.5245929962070405e-18,"gap_count":3.369934319244763e-25,"W":4.869404307557056e-05,"first":0.0005948839997297948,"second":0.0022675737114691524},{"j":15,"t":"1/32768","k":"7/4","r":"1/20","nu":[[0.9999465942382812,0.24615352833725002],[1.000017438586204,0.75384647166275]],"same":"22548578323/9943923032043","gap_odds":4.405733721733152e-19,"gap_count":1.0531084659385463e-26,"W":2.434700621874869e-05,"first":0.0005948839981477967,"second":0.0022675736999761315}]};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),val=id=>+$(id).value;
+const fmt=(v,n=5)=>v.toFixed(n),count=v=>v.toLocaleString('en-US'),frac=v=>v.includes('/')?v.split('/').reduce((a,b)=>Number(a)/Number(b)):+v;
+const pct=(x,n=1)=>fmt(x*100,n)+'%',nice=x=>+x.toPrecision(4),round=(x,n=2)=>Math.round(10**n*x)/10**n;
+const pow=n=>String(n).split('').map(i=>i==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+i]).join('');
+const sci=x=>{const [a,b]=x.toExponential(3).split('e');return +b>=-3?fmt(x,6):a+' × 10'+pow(+b);};
+const html=(id,s)=>{$(id).innerHTML=s;}, txt=(id,s)=>{$(id).textContent=s;};
+const data=(id,items)=>html(id,items.map(([s,v,c=''])=>`<div><span>${s}</span><b class="${c}">${v}</b></div>`).join(''));
+const on=(ids,fn)=>ids.split(' ').forEach(k=>$(k).addEventListener('input',fn));
+const press=(k,v)=>$(k).querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.value===+v)));
+const group=(k,fn)=>$(k).querySelectorAll('[data-value]').forEach(b=>b.addEventListener('click',()=>fn(+b.dataset.value)));
+const sea='#006c60',rust='#a9431c',blue='#235b80',slate='#536b78';
+const table=(h,rows)=>`<table><thead><tr>${h.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map((t,i)=>i?'<td>'+t+'</td>':'<th scope="row">'+t+'</th>').join('')+'</tr>').join('')}</tbody></table>`;
+const line=(x,y,a,b,color=slate,extra='')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${color}" ${extra}/>`;
+const label=(x,y,v,align='middle',c='')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${align}">${v}</text>`;
+function frame(id,title,xlo,xhi,ylo,yhi,xt,yt,fn,hit,pad=46){
+  const dst=$(id),w=Math.max(dst.clientWidth,272),small=w<440,h=small?232:280,x0=pad,x1=w-(small?20:24),y0=13,y1=h-32;
+  const X=x=>round(x0+(x-xlo)*(x1-x0)/(xhi-xlo)),Y=y=>round(y1-(y-ylo)*(y1-y0)/(yhi-ylo));
+  const cursor=x=>line(X(x),y0,X(x),y1,blue,'stroke-dasharray="4 4"');
+  const curve=(pts,c,other='')=>`<path fill="none" stroke="${c}" stroke-width="2.35" stroke-linejoin="round" ${other} d="M${pts.map(([a,b])=>X(a)+','+Y(b)).join(' L')}"/>`;
+  const dot=(x,y,c,r=4.6)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" stroke="white" stroke-width="1.65" fill="${c}"/>`;
+  const grid=yt.map(([v,s])=>line(x0,Y(v),x1,Y(v),'#d9e3e6')+label(x0-8,Y(v)+4,s,'end')).join('');
+  const xtick=xt.map(([q,s])=>line(X(q),y1,X(q),y1+5,'#a0b6bd')+label(X(q),h-10,s)).join('');
+  html(id,`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}" class="${hit?'touch':''}"><title>${title}</title>${grid}${line(x0,y1,x1,y1,'#91acb4')}${xtick}${fn({X,Y,curve,cursor,dot,x0,x1,y0,y1,small})}</svg>`);
+  if(hit)dst.firstChild.addEventListener('click',e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    hit(xlo+Bid.clip(((e.clientX-r.left)/r.width*w-x0)/(x1-x0),0,1)*(xhi-xlo));
+  });
+}
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+function example(){
+  const {a,b}=DATA.bases;
+  const p=val('prior')/100,fee=val('fee')/1000;
+  txt('prior-v',pct(p,0));txt('fee-v',fmt(fee,3));press('quick-p',val('prior'));
+  const prices=[a,b].map(law=>Bid.price(law,p)),yes=prices.map(v=>v+1e-13>=fee);
+  data('price-data',[...prices.map((v,i)=>[(i?'乙':'甲')+'愿付上限',fmt(v,5)+'<em>'+(yes[i]?'购买':'拒绝')+'</em>',i?'up':'good']),['价差',fmt(Math.abs(prices[0]-prices[1]))]]);
+  const pts=range(401,i=>i/400).concat([1/3,2/5,3/5,2/3]).sort((x,y)=>x-y);
+  frame('price-chart','甲与乙愿付额，横轴为状态 1 的先验',0,1,0,.26,
+    range(6,i=>[i/5,i*20+'%']),range(6,i=>[i/20,fmt(i/20,2)]),
+    ({Y,curve,cursor,dot,x0,x1})=>line(x0,Y(fee),x1,Y(fee),slate,'stroke-dasharray="7 4" stroke-width="1.5"')+
+    [a,b].map((law,i)=>curve(pts.map(t=>[t,Bid.price(law,t)]),i?rust:sea)).join('')+cursor(p)+dot(p,prices[0],sea,6)+dot(p,prices[1],rust,4),
+    x=>{$('prior').value=Math.round(100*x);example();});
+  const lo=Math.min(...prices),hi=Math.max(...prices);
+  let msg=hi-lo<1e-13?`哪怕问到精确价格，此处也分不出来。${p===.5?'两者都是 17/120。把先验调到 60%，再把费用设为 0.150。':'先验消除了结果的不确定性。试试 40% 或 60%。'}`:
+    `能区分的费用要高于 ${fmt(lo,6)}，且至多为 ${fmt(hi,6)}。端点按未舍入的价格判定。`;
+  const head=yes[0]!==yes[1]?'一问就能区分。':'这次两人都'+(yes[0]?'购买。':'拒绝。');
+  html('price-call','<b>'+head+'</b>'+msg);
+}
+function matrices(){
+  html('price-table',table(['试验和信号','状态 0','状态 1','似然比'],[['甲 · 低','1/2','1/4','1/2'],['甲 · 高','1/2','3/4','3/2'],['乙 · 低','3/4','1/2','2/3'],['乙 · 高','1/4','1/2','2']]));
+  const tags=['1/2','5/6','7/6','3/2'];
+  const prices=DATA.multi.map(s=>Bid.triple(s,1,1));
+  html('tables',DATA.multi.map((a,i)=>{
+    const m=range(4,()=>[0,0,0,0]);
+    a.forEach(([x,y])=>m[Math.round(x*3-1.5)][Math.round(y*3-1.5)]++);
+    return `<div><div class="stat"><strong>${i?'乙表':'甲表'}</strong><b class="${i?'hot':'sea'}">${fmt(prices[i],6)}</b></div><div class="matrix"><span class="hd">÷6</span>${tags.map(v=>'<span class="hd">'+v+'</span>').join('')}${m.map((row,j)=>'<span class="hd">'+tags[j]+'</span>'+row.map(c=>'<span class="m'+c+'">'+c+'</span>').join('')).join('')}</div></div>`;
+  }).join(''));
+  html('three-call',`<b>甲表拒绝，乙表购买。</b>两套试验的上限相差 ${fmt(prices[1]-prices[0],6)}。`);
+}
+on('prior fee',example);
+group('quick-p',v=>{$('prior').value=v;example();});
+
+let mode=0,active=0,scan,noiseK=8;
+const meter=(tag,v,max,out,c=sea,select=false)=>`<div class="rate${select?' sel':''}">${tag}<div class="meter"><i style="width:${100*v/max}%;background:${c}"></i></div><b>${out}</b></div>`;
+function trace(){
+  const {K,h,delta,bins,pred,bills}=scan,i=val('location'),t=.5+i*h;
+  const q=bills[mode][i];active=Bid.clip(active,0,q.length-1);
+  press('mode',mode);txt('location-v',i+' / '+K);
+  html('location-info',`状态 1 的先验为 <b>${pct(1/(1+t),3)}</b>，状态 0 与状态 1 的先验比为 ${fmt(t,6)}。相邻档位的费用差为 ${fmt(delta/(1+t),9)}。`);
+  const explain=mode?'从整个可行区间的中点开始。':i>=2?`前两次最高成交档是 ${bins[i-2]}、${bins[i-1]}。向前推一格得到 ${pred[i]} 档。`:'这是开头两个位置之一，先从头二分。';
+  html('location-explain',explain+`最后确定愿付额在 <b>[${fmt(bins[i]*delta/(1+t),8)}, ${fmt((bins[i]+1)*delta/(1+t),8)})</b> 内。`);
+  txt('scan-count','共 '+q.length+' 次报价');
+  html('seq',q.map(({bit,k},j)=>`<button class="${bit?'y':'n'}" aria-pressed="${j===active}" data-i="${j}" aria-label="第 ${j+1} 次，第 ${k} 档，${bit?'购买':'拒绝'}">${k} · ${bit?'买':'拒'}</button>`).join(''));
+  const row=q[active];
+  html('location-ask',`第 <b>${active+1}</b> 次，把第 ${row.k} 档换算成费用为 <b>${fmt(row.fee,9)}</b>。回答是 <strong class="${row.bit?'sea':'hot'}">${row.bit?'购买':'拒绝'}</strong>。因此愿付上限${row.bit?'至少达到':'严格低于'}这个费用。`);
+}
+$('seq').onclick=e=>{
+  const b=e.target.closest('button');
+  if(b){active=+b.dataset.i;trace();$('seq').children[active].focus({preventScroll:true});}
+};
+on('location',()=>{active=0;trace();});
+group('mode',v=>{mode=v;active=0;trace();});
+function redrawScan(){
+  const {mu,fit}=scan;
+  const x=Array.from(new Set([.5,2,...mu.map(m=>m[0]),...fit.map(m=>m[0])])).sort((x,y)=>x-y);
+  const steps=law=>{
+    let a=0,i=0;
+    return x.map(t=>{
+      while(i<law.length&&law[i][0]<=t)a+=law[i++][1];
+      return a;
+    });
+  };
+  const u=steps(mu),v=steps(fit);
+  const ladder=steps=>x.flatMap((a,i)=>[[a,i?steps[i-1]:0],[a,steps[i]]]);
+  frame('scan-chart','横轴为似然比，纵轴为状态 0 下的累计概率',.5,2,0,1,
+    range(7,i=>[.5+i/4,''+(.5+i/4)]),range(5,i=>[i/4,25*i+'%']),
+    ({X,Y,curve})=>x.slice(0,-1).map((a,i)=>`<rect x="${X(a)}" width="${Math.max(0,X(x[i+1])-X(a))}" y="${Y(Math.max(u[i],v[i]))}" height="${Math.abs(Y(u[i])-Y(v[i]))}" fill="#dbddd0"/>`).join('')+
+    curve(ladder(u),sea)+curve(ladder(v),rust,'stroke-dasharray="6 3"'),null,43);
+}
+function sweep(){
+  const key=$('base').value,K=val('grids'),mu=DATA.bases[key];
+  if(!scan||scan.key!==key||scan.K!==K){
+    const old=val('location')/+$('location').max;
+    scan=Bid.scan(DATA.bins[key][K]);
+    const fit=Bid.reconstruct(scan.bins);
+    Object.assign(scan,{key,mu,fit,W:Bid.W(mu,fit)});
+    $('location').max=K;$('location').value=Math.round(old*K);active=0;
+  }
+  const {counts:[a,b],W}=scan;
+  data('scan-data',[['跨位置共问',count(a)+'<em class="unit">次</em>','good'],['少问比例',pct(1-a/b,1),'down'],['搬运距离 W₁',fmt(W,7),'up']]);
+  html('costs',meter('跨位置预估',a,Math.max(a,b),count(a))+meter('逐点二分',b,Math.max(a,b),count(b),blue));
+  html('cost-call',`共 ${K+1} 个位置。两条路径逐点给出了相同的最终档位。若把本例的全部收费档都列一遍，需要 ${count(scan.total)} 问。这是枚举的代价。`);
+  html('scan-call',`<b>横轴是似然比，纵轴是累计概率。</b>阴影面积为 ${fmt(W,7)}。正文对这次还原给出的保守上限为 ${fmt(285/(64*K)+.000000075,7)}。精度提高不保证每次换网格误差都下降。`);
+  html('dist-box','<div class="tableWrap">'+table(['可能的似然比','状态 0 下概率','状态 1 下概率'],mu.map(([x,w])=>[fmt(x,6),fmt(w,6),fmt(w*x,6)]))+'</div>');
+  redrawScan();trace();noise();
+}
+function noise(){
+  const r=DATA.noise.filter(r=>r.N===val('budget'));
+  const best=r.reduce((a,b)=>a.mean<b.mean?a:b),worst=Math.max(...r.map(a=>a.mean)),s=r.find(a=>a.K===noiseK);
+  html('noise-list',r.map(a=>meter(`<button data-step="${a.K}" aria-pressed="${a===s}">K = ${a.K}</button>`,a.mean,worst,fmt(a.mean,5),a===s?sea:blue,a===s)).join(''));
+  html('noise-call',`这些横条表示平均搬运距离，越短越好。在六个方案中，<b>K = ${best.K}</b> 的模拟均值最低，为 <b>${fmt(best.mean,5)}</b>。`);
+  html('noise-stat',`<p><strong>所选 K = ${s.K}</strong>，有 ${s.K+1} 个位置，每个重复 ${count(s.m)} 次，实际使用 ${count(s.used)} 次回答。</p><p>平均距离 ${fmt(s.mean,5)}，标准差 ${fmt(s.sd,5)}。中间一半模拟落在 ${fmt(s.quantiles[0],5)} 至 ${fmt(s.quantiles[2],5)} 之间，中位数为 ${fmt(s.quantiles[1],5)}。</p>`);
+}
+on('budget',noise);on('base grids',sweep);
+$('noise-list').addEventListener('click',e=>{
+  const el=e.target.closest('.rate');
+  if(el){noiseK=+el.querySelector('button').dataset.step;noise();$('noise-list').querySelector('[aria-pressed=true]').focus({preventScroll:true});}
+});
+
+function test(){
+  const c=val('first')/1000,d=val('second')/1000,e=val('slip')/1e5;
+  txt('first-v',fmt(c,3));txt('second-v',fmt(d,3));txt('slip-v',fmt(e,5));press('tem',val('slip'));
+  const {limit,z,eta,free,example:m}=Bid.region(c,d,e);
+  data('test-data',[['两次回答',m?'可以相容':'互相矛盾',m?'good':'up'],['第二次上界',fmt(limit,7),'good'],['购买所需下限',fmt(d-e,7),'up']]);
+  const ys=range(91,i=>[i/3000,Bid.edge(c+i/3000).limit]);
+  const min=Math.floor((Math.min(d-.03,ys[0][1])-.001)*100)/100;
+  const max=Math.ceil((Math.max(d,ys.at(-1)[1])+.001)*100)/100;
+  frame('test-chart','横轴为最多偏离幅度，纵轴为第二次理论愿付额',0,.03,min,max,
+    range(4,i=>[i/100,fmt(i/100,2)]),range(5,i=>[min+(max-min)*i/4,fmt(min+(max-min)*i/4,3)]),
+    ({curve,cursor,dot})=>curve(ys,sea)+curve([[0,d],[.03,d-.03]],rust)+cursor(e)+dot(e,limit,sea)+dot(e,d-e,rust)+
+    (eta!==null&&!free?dot(eta,d-eta,blue,4.3):''),x=>{$('slip').value=Math.round(x*1e5);test();},51);
+  html('trial-short',`第一条要求理论愿付额严格低于 <b>${fmt(c+e,5)}</b>。第二条要求理论愿付额至少为 <b>${fmt(d-e,5)}</b>。`);
+  $('test-call').className='call'+(m?'':' warm');
+  html('test-call',free?'<b>两条回答可以同时成立。</b>即使完全没有偏差，也有一套信号可解释这两个决定。':
+    eta===null?'<b>在当前滑块范围内都无法相容。</b>即使允许每次偏离 0.030，差距仍然过大。':
+    `<b>每次允许偏离的幅度必须严格超过约 ${fmt(eta,10)}。</b> 蓝点是两条线的交点。${m?'当前已经超过这个值。':'当前没有超过这个值。'}`);
+  if(m){
+    txt('cert-title','一套确实能给出两次回答的信号');
+    html('cert',`<p>在状态 0 下，似然比为 0.5 和 ${fmt(m.x,9)}，相应概率为 ${fmt(1-m.w,9)} 和 ${fmt(m.w,9)}。均值等于 1。</p>
+      <div class="tableWrap">${table(['询问','理论愿付额','决定所用值','费用'],[['第一次',fmt(m.p,9),fmt(m.r,9),fmt(c,3)],['第二次',fmt(m.q,9),fmt(m.s,9),fmt(d,3)]])}</div>
+      <p class="small">第一次向下偏移 ${fmt(e,5)}，第二次向上偏移 ${fmt(e,5)}。第一笔低于费用，第二笔达到费用。这只是一个可行解释。</p>`);
+  }else{
+    txt('cert-title','一条足以推翻共同解释的上界');
+    html('cert',`<p>若接受第一次确实拒绝，第二次理论愿付额必须严格低于约 <b>${fmt(limit,10)}</b>。即使再上调 ${fmt(e,5)}，仍无法支付 ${fmt(d,3)}。</p>
+      <p class="small">让似然比取 0.5 和 ${fmt(z,9)}，使其均值等于 1。这时第一次价格恰好是 ${fmt(c+e,5)}，第二次价格达到上界。可惜第一次即使下调到最低也只会与费用持平，仍应购买。</p>`);
+  }
+}
+group('tem',v=>{$('slip').value=v;test();});on('first second slip',test);
+function repeat(){
+  const j=val('level'),r=$('odds').value,k=$('shape').value,S=DATA.pairs.filter(t=>t.r===r&&t.k===k),a=S[j-1],t=frac(a.t);
+  txt('level-v',a.t);$('larger').disabled=j===1;$('halve').disabled=j===15;
+  data('repeat-data',[['多看一份的价差',sci(a.gap_count),'good'],['改先验的价差',sci(a.gap_odds),'up'],['搬运距离 W₁',fmt(a.W,7)]]);
+  const y0=5*Math.floor(Math.log10(Math.min(S.at(-1).gap_count,S.at(-1).gap_odds))/5),y1=0;
+  const xt=range(8,i=>[i*2+1,''+(2*i+1)]),yt=range((y1-y0)/5+1,i=>[y0+5*i,'10'+pow(y0+5*i)]);
+  const u=S.map(b=>[b.j,Math.log10(b.gap_count)]),v=S.map(b=>[b.j,Math.log10(b.gap_odds)]);
+  frame('repeat-chart','横轴为减半序号，纵轴为两套试验的第二口价差，采用十进对数',1,15,y0,y1,xt,yt,
+    ({curve,cursor,dot})=>curve(u,sea)+curve(v,rust)+cursor(j)+u.map(([x,y])=>dot(x,y,sea,x===j?5.6:3.4)).join('')+v.map(([x,y])=>dot(x,y,rust,x===j?5.6:3.4)).join(''),
+    x=>{$('level').value=Math.round(x);repeat();},46);
+  const ratio=a.gap_odds/a.gap_count,win=ratio>1?'改变先验':'多看一份',factor=Math.max(ratio,1/ratio);
+  const i=j<15?j:j-1,f=S[i-1],b=S[i];
+  html('repeat-call',`<b>此时${win}的价差更大，约为另一种的 ${count(nice(factor))} 倍。</b>横轴第 ${j} 格对应 t = ${a.t}。两套试验的第一口价严格相同，约为 ${fmt(frac(a.same),10)}。`);
+  html('pair-table',table(['试验','下端','上端','下端概率'],[['一',fmt(1-t,8),fmt(1+t,8),'0.5'],['二',fmt(a.nu[0][0],8),fmt(a.nu[1][0],8),fmt(a.nu[0][1],8)]]));
+  html('pair-side',`<p>概率均在状态 0 下计算。初始状态 1 的先验是 1/${Math.round(1/frac(r))+1}，改动后是 1/${Math.round(2/frac(r))+1}。</p><p>研究者能看到的只是价格。若每个候选价格都可上下偏离价差的一半，两种试验就可能报出同一个数。</p>`);
+  html('ratio-side',`幅度从 ${f.t} 缩到 ${b.t}，两套分布间距离缩小为原来的 1/${fmt(f.W/b.W,3)}。多看一份的价差缩小为 1/${fmt(f.gap_count/b.gap_count,3)}，改变先验的价差缩小为 1/${fmt(f.gap_odds/b.gap_odds,3)}。信号趋弱时，三个分母分别趋近 2、32 和 8。`);
+}
+on('odds shape level',repeat);$('halve').onclick=()=>{$('level').value=val('level')+1;repeat();};$('larger').onclick=()=>{$('level').value=val('level')-1;repeat();};
+function choice(){
+  const d=DATA.choice,n=val('copies'),s=val('sigma')/1000,fee=val('cost1')/1000;
+  const {a,b,g,alpha,beta,N,ratio}=Bid.comparison(d,n,s,fee);
+  txt('copies-v',n+' 份');txt('sigma-v',fmt(s,3));txt('cost1-v',fmt(fee,3));
+  press('quick-n',n);press('alt-c',val('cost1'));
+  const num=x=>x>.000001?fmt(x,9):sci(x);
+  data('choice-data',[['甲的价格',num(a),'good'],['乙的价格',num(b),'down'],['绝对价差',g?sci(g):'严格相等','up']]);
+  const pts=d.rows.map((v,i)=>[i+1,v[2]*1e7]);
+  const ticks=$( 'choice-chart').clientWidth<420?[1,14,32,50,65,80]:[1,8,14,22,32,40,50,60,70,80];
+  frame('choice-chart','每次看几份信号和两套候选的绝对差距',1,80,0,1.24,ticks.map(u=>[u,u]),[0,.3,.6,.9,1.2].map(v=>[v,v]),
+    ({curve,cursor,dot,X,Y})=>curve(pts,sea)+cursor(n)+dot(14,pts[13][1],sea,4.5)+dot(n,pts[n-1][1],rust,5.2)+label(X(14)+10,Y(1.10),'最高 · 14 份','start','hi'),
+    x=>{$('copies').value=Math.round(x);choice();},36);
+  html('choice-call',n<=3?'这个位置的价格严格相等。哪怕没有误差，也区分不了两套来源。':
+    n===14?'<b>这里的差距最大。</b> 整体上，线索越多，预测者越容易直接猜中结果。允许报告概率带来的额外收益会变小。':
+    '当前价差约为最大价差的 <b>1/'+count(nice(ratio))+'</b>。同一误差水平下，反复测这里的价格比测 14 份的价格更费次数。');
+  const prob=u=>u<.000001?'＜0.0001%':u>.999999?'＞99.9999%':pct(u,4);
+  html('chance',meter('甲误判为乙',alpha,1,prob(alpha),blue)+meter('乙误判为甲',beta,1,prob(beta),rust));
+  txt('n-real',count(N));txt('n-exact',s===.004?'已用有理区间校验相邻两个整数。':'按标准正态分位数计算，非默认标准差使用浮点近似。');
+  const ok=Math.max(alpha,beta)<=.05;
+  $('bite').className='call'+(ok?'':' warm');
+  html('bite',ok?'<b>改成各半先验后，问一次就够。</b> 你设置的费用让两类错误都不超过 5%。':
+    '<b>这笔费用下，一次回答还不够。</b> '+(1-Bid.normal(d.alt[2]/(2*s))>.05?'当前噪声较强，任何单一费用都无法让两类错误同时低于 5%。':'把费用调到两套价格的中间，约 0.172。'));
+  html('choice-table',table(['来源','信号','状态 0 下','状态 1 下','似然比'],d.tab.map((r,i)=>[i<2?'甲':'乙',i%2?'高':'低',...r.map(t=>fmt(t,8))])));
+}
+on('copies sigma cost1',choice);group('quick-n',v=>{$('copies').value=v;choice();});
+group('alt-c',v=>{$('cost1').value=v;choice();});
+const tabs=Array.from(document.querySelectorAll('#tabs [role=tab]')),redraw={price:example,scan:sweep,test,repeat,choice};
+let current='price';
+function show(k,move=false){
+  current=k;
+  for(const b of tabs){
+    const name=b.getAttribute('aria-controls'),sel=name===k;
+    b.tabIndex=sel?0:-1;b.setAttribute('aria-selected',String(sel));$(name).hidden=!sel;
+  }
+  redraw[k]();
+  if(move){$('tab-'+k).focus({preventScroll:true});window.scrollTo(0,0);}
+}
+tabs.forEach((b,i)=>{
+  b.addEventListener('click',()=>show(b.getAttribute('aria-controls')));
+  b.addEventListener('keydown',e=>{
+    const pos={Home:0,End:tabs.length-1,ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length}[e.key];
+    if(pos!==undefined){e.preventDefault();show(tabs[pos].getAttribute('aria-controls'),true);}
+  });
+});
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>show(b.dataset.goto,true));
+$('reset').onclick=()=>{
+  $(current).querySelectorAll('input').forEach(k=>k.value=k.defaultValue);
+  $(current).querySelectorAll('select').forEach(k=>k.selectedIndex=Math.max(0,Array.from(k.options).findIndex(s=>s.defaultSelected)));
+  if(current==='scan'){scan=null;mode=0;noiseK=8;$('location').max=64;$('location').value=23;}
+  show(current);
+};
+let frameId;
+window.addEventListener('resize',()=>{cancelAnimationFrame(frameId);frameId=requestAnimationFrame(()=>redraw[current]());});
+matrices();show(Object.keys(redraw).includes(location.hash.slice(1))?location.hash.slice(1):current);
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(Object.keys(redraw).includes(k))show(k,true);});
+})();
+
+</script>
+</body></html>

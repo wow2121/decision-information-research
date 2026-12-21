@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<title>什么问题值得研究十年？ · 问题与文献索引</title>
+<style>
+:root{--bg:#f6f7f5;--paper:#fff;--ink:#142f40;--mut:#4b626e;--teal:#00675f;--line:#d8e1df;--accent:var(--teal)}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);font:16px/1.67 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink)}
+main,header,footer{max-width:1130px;margin:auto;padding:0 34px}
+header{padding-top:35px}
+h1,h2,h3,p{margin:0}
+h1{font-weight:725;line-height:1.24;font-size:clamp(28px,4.4vw,44px);letter-spacing:.005em;margin:21px 0 11px}
+h2{font-size:22px;line-height:1.5;letter-spacing:.006em}
+h3{font:600 18px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;margin:6px 0}
+h3 span,.pdf{color:var(--accent)}
+a{color:var(--ink);text-decoration-line:none}
+a:hover{text-decoration:underline;text-underline-offset:.22em;color:var(--accent)}
+label{display:block;font-size:13px;color:var(--mut);font-weight:bold}
+button,input,select{font:inherit;color:var(--ink);background:var(--paper)}
+button,select,summary{cursor:pointer}
+button,select,input[type=search]{border:1px solid #c0cece;border-radius:6px}
+button{padding:6px 13px;font-size:.91rem;font-weight:600}
+button:hover{background:#e8f0ee}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+input,select{width:100%;padding:8px 10px;font-size:15px;font-weight:400;min-width:0;min-height:43px}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b26122;outline-offset:2px}
+[hidden]{display:none!important}
+#top,.kicker{font-weight:700;letter-spacing:.04em;color:var(--accent);font-size:.87rem}
+#top{display:flex;justify-content:space-between;border-bottom:2px solid var(--teal);padding-bottom:10px;gap:5px}
+#top a{color:var(--teal)}
+.intro,.desc,.caption{color:var(--mut);font-size:15px}
+.desc{font-size:13px;line-height:1.65}
+details{margin:21px 0 0;padding:13px 20px;border-radius:9px;border:1px solid #bed7cf;background:#edf5f2}
+summary{color:var(--teal);font-weight:bold}
+summary span{color:var(--mut);font-size:13px;font-weight:400;margin-left:8px}
+#lab{border-top:1px solid #c6d8d6;margin-top:13px;padding:16px 0 6px}
+#lab p{max-width:86ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:14px 0}
+#lab label{font-size:15px;color:var(--ink)}
+#lab output{color:var(--teal)}
+#lab input{padding:4px 0;width:100%;display:block;accent-color:var(--teal);cursor:pointer;min-height:33px}
+#lab .results{font-variant-numeric:tabular-nums;border-radius:5px;background:#fff;border-left:3px solid var(--teal);padding:16px 19px}
+#lab #result{font-weight:700;color:#004d4b;padding-bottom:5px}
+#risktext{color:#713111;font-weight:600;margin-top:6px}
+#lab .desc{margin-top:13px}
+#lab .tick{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.track{height:15px;background:#e3e8eb;border-radius:2px;position:relative;margin:17px 0 2px}
+.track i{display:block;position:absolute;left:0;width:100%;background:#a9d6cd;top:0;height:15px;border-radius:2px}
+.track b{position:absolute;display:block;height:25px;top:-5px;width:3px;background:#964119;margin-left:-1px}
+.controls{display:grid;gap:11px;grid-template-columns:minmax(250px,1.6fr) minmax(170px,1fr) minmax(180px,1fr);margin:23px 0 13px}
+.controls>*{min-width:0}
+.controls select,.controls input{margin-top:5px}
+.tabs,.by,#counter,.links{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.tabs{justify-content:space-between;margin-bottom:14px}
+#counter{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+#reset{border:0;border-bottom:1px solid var(--teal);border-radius:0;background:transparent;padding:1px 2px;color:var(--teal)}
+#resultcount{font-weight:700}
+.shelf{border:1px solid var(--line);border-radius:10px;background:white;margin:16px 0 25px;overflow:hidden;scroll-margin-top:10px}
+.F{--accent:#244f84}
+.S{--accent:#974018}
+.X{--accent:#5f4880}
+.chapter-head{background:#fcfcfa;border-top:4px solid var(--accent);padding:18px 172px 18px 23px;position:relative}
+.chapter-head .pdf{position:absolute;right:23px;top:30px;font-size:14px;font-weight:600}
+article{display:flex;gap:17px;align-items:flex-start;border-top:1px solid var(--line);padding:19px 23px 20px}
+article:hover{background:#fafbf9}
+.ref-code{font-size:16px;line-height:1.6;color:var(--accent);font-weight:750;min-width:55px}
+.reference{flex:1 1 auto;min-width:0}
+.reference p{font-size:15px;color:#2c4654}
+.by{font-size:13.5px;color:var(--mut);gap:4px 12px}
+.tag{font-size:12px;border-radius:4px;font-weight:600;color:#365b60;background:#edf3f3;padding:2px 7px}
+.draft{background:#fbefde;color:#79380e}
+.withdrawn{color:#8b1b11;background:#fbe5e1}
+.where{font-size:13.5px;color:var(--mut);margin-top:5px}
+#empty{padding:30px 20px;text-align:center;color:var(--mut)}
+footer{font-size:13px;color:var(--mut);padding-bottom:46px}
+.return{position:fixed;bottom:18px;right:16px;background:var(--ink);color:#fff;padding:8px 12px;font-size:14px;border-radius:20px;box-shadow:0 2px 8px #1233}
+.return:hover{color:white}
+@media(max-width:800px){
+main,header,footer{padding-inline:17px}header{padding-top:22px}
+.controls{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}
+.tabs,#top{align-items:flex-start;flex-wrap:wrap}.tabs{gap:10px}#top{font-size:12px}
+button{padding:6px 10px;font-size:14px}
+h2{font-size:19px}h3{font-size:17px}
+article{display:block;padding:15px 17px 17px}.ref-code{padding:0 0 5px;font-size:14px}
+.chapter-head{padding:12px 16px}.chapter-head .pdf{position:static;display:block;margin-top:5px}
+details{padding:12px 14px}summary span{display:block;margin-left:0}
+#lab .results{padding:12px}.grid{grid-template-columns:1fr;gap:15px}
+}
+@media(max-width:465px){.controls{grid-template-columns:1fr}.intro,.reference p{font-size:14px}.tabs{align-items:stretch}.return{bottom:6px;right:7px}}
+#start{background:white}
+#start .selectrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+#start select{max-width:230px}
+#qcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-bottom:8px}
+.q{display:flex;flex-direction:column;padding:15px;background:#f6f8f8;border-top:2px solid #97b7ae;font-size:14px;line-height:1.58}
+.q .qlabel,.q a{font-size:13px;color:#00675f;font-weight:bold}
+.q h3{font-size:17px;margin-top:7px}
+.q .test{padding:10px 0 13px;color:#455d69}
+.q .links{margin-top:auto;justify-content:space-between}
+.q button{font-size:13px;padding:5px 10px}
+#start+details{margin-top:12px}
+#survey{background:#f1f5fb;border-color:#c4d6df;margin-top:12px;--accent:#254f82}
+#survey summary,#survey a,#survey output{color:#254f82;font-weight:bold}
+#evidence{margin:13px 0 3px;border-top:1px solid #c4d6df;padding-top:12px}
+#survey input{accent-color:#254f82;min-height:25px;cursor:pointer}
+#survey input[type=checkbox]{width:16px;height:16px;min-height:0;margin:0 7px 0 0;vertical-align:-2px}
+#survey input[type=range]{display:block;padding:3px 0 1px}
+#survey label{color:#1c4059;font-size:15px}
+#survey .desc{margin:9px 0}
+#survey small{font-weight:400;display:flex;justify-content:space-between}
+#survey .box{background:white;padding:12px 15px;border-radius:5px}
+#flip{font-size:17px;font-weight:600;color:#1c4059;padding-left:9px;border-left:3px solid #254f82;margin:10px 0}
+#split{border-collapse:collapse;min-width:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#split th,#split td{text-align:right;padding:4px;border-bottom:1px solid #dbe6ed}
+#split th:first-child{text-align:left}
+#split td{background-image:linear-gradient(90deg,#dbe8f3 var(--size),transparent var(--size))}
+#split tr:first-child td{color:#154873;font-weight:bold}
+#split th{font-weight:500}
+#split thead th{font-weight:700}
+#split td{width:25%}
+@media(max-width:465px){#split td{width:25%}#split th,#split td{font-size:13px;padding-inline:2px}#survey .box{padding:9px}#flip{font-size:15px}}
+@media print{body{background:white}.controls,.tabs,.return,#cover-link,details,#empty{display:none}article{break-inside:avoid}.shelf{border:0}h3{font-size:15px}h2{break-after:avoid}.reference p,.by,.where{font-size:12px}.chapter-head{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div id="top"><span>研究选题　/　独立文献索引　·　2026.12.17</span><a id="cover-link" href="什么问题值得研究十年.pdf" rel="noopener" target="_blank">打开同目录 PDF ↗</a></div>
+<h1>什么问题值得研究十年？</h1>
+<p class="intro">经济学、金融学与统计学　·　24 个问题，184 条文献与资料。可离线检索，点击题名访问原文或出处。</p>
+<details id="start">
+<summary>先比较 24 个研究问题<span>按理论遇到的困难筛选，查看最先值得做的检验</span></summary>
+<div class="selectrow"><label for="cause">主要困难</label><select id="cause"><option value="">全部问题</option><option value="识别">识别</option><option value="行为反应">行为反应</option><option value="多重均衡">多重均衡</option><option value="价值判断">价值判断</option><option value="计算与结构">计算与结构</option><option value="统计保证">统计保证</option></select><span id="qc" class="desc" aria-live="polite">24 项</span></div>
+<div id="qcards"><div class="q" data-cause="识别"><div class="qlabel">E1　经济学　/　识别</div>
+    <h3>想法变难，还是增长变难？</h3><p>专利、可用技术与生产率的变化可能脱节。</p><p class="test"><strong>可先检验</strong>　改变同题的资助名额，记录任何一队首次达标的时间。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=5" rel="noopener" target="_blank">报告第 5 页 ↗</a><button type="button" class="locate" data-k="E1">看相关资料</button></div></div><div class="q" data-cause="行为反应"><div class="qlabel">E2　经济学　/　行为反应</div>
+    <h3>小试点的效果可以推广多远？</h3><p>扩张会改变价格、参与者和市场结构。</p><p class="test"><strong>可先检验</strong>　用低覆盖率的试点预报高覆盖率市场的价格与进入。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=7" rel="noopener" target="_blank">报告第 7 页 ↗</a><button type="button" class="locate" data-k="E2">看相关资料</button></div></div><div class="q" data-cause="多重均衡"><div class="qlabel">E3　经济学　/　多重均衡</div>
+    <h3>信息给定，能预测哪种均衡？</h3><p>个人知道多少与能否相互协调，是两件事。</p><p class="test"><strong>可先检验</strong>　保持个人准确率不变，改变信号同源程度，比较最差均衡。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=9" rel="noopener" target="_blank">报告第 9 页 ↗</a><button type="button" class="locate" data-k="E3">看相关资料</button></div></div><div class="q" data-cause="行为反应"><div class="qlabel">E4　经济学　/　行为反应</div>
+    <h3>改革怎样获得持续执行的能力？</h3><p>既有权力影响改革，改革又改变建设执行机构的激励。</p><p class="test"><strong>可先检验</strong>　区分法令生效、人员到岗、拨款与实际检查的时点。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=11" rel="noopener" target="_blank">报告第 11 页 ↗</a><button type="button" class="locate" data-k="E4">看相关资料</button></div></div><div class="q" data-cause="价值判断"><div class="qlabel">E5　经济学　/　价值判断</div>
+    <h3>各代利益应如何比较？</h3><p>在所有无限代序列上，代际匿名与强帕累托无法兼得实值表示。</p><p class="test"><strong>可先检验</strong>　固定可行政策，求不同伦理准则都能淘汰的选项。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=13" rel="noopener" target="_blank">报告第 13 页 ↗</a><button type="button" class="locate" data-k="E5">看相关资料</button></div></div><div class="q" data-cause="识别"><div class="qlabel">F1　金融学　/　识别</div>
+    <h3>今日买入为什么会影响价格？</h3><p>即时成交与预期持有路径常常同时变化。</p><p class="test"><strong>可先检验</strong>　比较同样首日交易、持有期不同的安排，分开公告与执行。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=15" rel="noopener" target="_blank">报告第 15 页 ↗</a><button type="button" class="locate" data-k="F1">看相关资料</button></div></div><div class="q" data-cause="识别"><div class="qlabel">F2　金融学　/　识别</div>
+    <h3>坏消息更可能，还是更难承受？</h3><p>同一状态价格可来自不同信念和风险负担。</p><p class="test"><strong>可先检验</strong>　用真实持仓和预期记录，检验谁在给边际交易定价。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=17" rel="noopener" target="_blank">报告第 17 页 ↗</a><button type="button" class="locate" data-k="F2">看相关资料</button></div></div><div class="q" data-cause="多重均衡"><div class="qlabel">F3　金融学　/　多重均衡</div>
+    <h3>恐慌能否单独压垮银行？</h3><p>撤走挤兑或救助之后的银行状态无法同时观察。</p><p class="test"><strong>可先检验</strong>　同时检验获救、幸存和倒闭银行在提款前的资产状况。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=19" rel="noopener" target="_blank">报告第 19 页 ↗</a><button type="button" class="locate" data-k="F3">看相关资料</button></div></div><div class="q" data-cause="识别"><div class="qlabel">F4　金融学　/　识别</div>
+    <h3>汇率如何传递宏观冲击？</h3><p>消息修订与风险承接都能产生相似的价格变化。</p><p class="test"><strong>可先检验</strong>　保持实时信息口径，用未参与估计的远期价格检验。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=21" rel="noopener" target="_blank">报告第 21 页 ↗</a><button type="button" class="locate" data-k="F4">看相关资料</button></div></div><div class="q" data-cause="行为反应"><div class="qlabel">F5　金融学　/　行为反应</div>
+    <h3>公共债务什么时候仍然安全？</h3><p>长期偿付与短期滚续，受不同的资源约束。</p><p class="test"><strong>可先检验</strong>　固定债务率，改变到期结构，跟踪下一次发行成本。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=23" rel="noopener" target="_blank">报告第 23 页 ↗</a><button type="button" class="locate" data-k="F5">看相关资料</button></div></div><div class="q" data-cause="计算与结构"><div class="qlabel">S1　统计学　/　计算与结构</div>
+    <h3>统计信息已足够，计算为何仍困难？</h3><p>某类算法的下界无法自动排除所有高效算法。</p><p class="test"><strong>可先检验</strong>　用已有反例检验一条预测高效算法边界的充分条件。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=25" rel="noopener" target="_blank">报告第 25 页 ↗</a><button type="button" class="locate" data-k="S1">看相关资料</button></div></div><div class="q" data-cause="识别"><div class="qlabel">S2　统计学　/　识别</div>
+    <h3>何时能把多种操作合成一个因果变量？</h3><p>改变同一总量的不同做法可能产生不同后果。</p><p class="test"><strong>可先检验</strong>　保留一种未见的政策组合，检验合并后是否改变决策。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=27" rel="noopener" target="_blank">报告第 27 页 ↗</a><button type="button" class="locate" data-k="S2">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">S3　统计学　/　统计保证</div>
+    <h3>总体覆盖可靠，谁仍然得不到保护？</h3><p>任意筛选人群之后要求条件覆盖，可能使区间失去用处。</p><p class="test"><strong>可先检验</strong>　固定最小群体和允许的选择过程，比较覆盖与长度。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=29" rel="noopener" target="_blank">报告第 29 页 ↗</a><button type="button" class="locate" data-k="S3">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">S4　统计学　/　统计保证</div>
+    <h3>先选赢家再推断，还剩多少证据？</h3><p>选择过程和推断使用同一份信息。</p><p class="test"><strong>可先检验</strong>　比较保留候选清单、独立留出与随机筛选的代价。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=31" rel="noopener" target="_blank">报告第 31 页 ↗</a><button type="button" class="locate" data-k="S4">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">S5　统计学　/　统计保证</div>
+    <h3>一条历史能支持哪种逐时预测？</h3><p>长期平均提高仍容许在罕见状态反复犯错。</p><p class="test"><strong>可先检验</strong>　同时约束群体回答率和误差，再改变记忆范围。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=33" rel="noopener" target="_blank">报告第 33 页 ↗</a><button type="button" class="locate" data-k="S5">看相关资料</button></div></div><div class="q" data-cause="价值判断"><div class="qlabel">B4　经济学　/　价值判断</div>
+    <h3>选择改变，福利是否提高？</h3><p>当下偏好、事后认可和自主权可能指向不同选择。</p><p class="test"><strong>可先检验</strong>　分别改变默认项和理解程度，观察主动改选与反悔。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=53" rel="noopener" target="_blank">报告第 53 页 ↗</a><button type="button" class="locate" data-k="B4">看相关资料</button></div></div><div class="q" data-cause="识别"><div class="qlabel">B1　经济学　/　识别</div>
+    <h3>局部天气能否解释全球气候损害？</h3><p>地区比较会消去共同变化，全球比较缺少另一颗地球。</p><p class="test"><strong>可先检验</strong>　用历史版本的预测检验事前误差，再讨论长期适用范围。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=54" rel="noopener" target="_blank">报告第 54 页 ↗</a><button type="button" class="locate" data-k="B1">看相关资料</button></div></div><div class="q" data-cause="计算与结构"><div class="qlabel">B1　经济学　/　计算与结构</div>
+    <h3>消费者有多项偏好，怎样设计价格菜单？</h3><p>多维类型缺少天然先后次序，激励约束彼此牵连。</p><p class="test"><strong>可先检验</strong>　改变成本与分布，检查哪些合并区域依然最优。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=54" rel="noopener" target="_blank">报告第 54 页 ↗</a><button type="button" class="locate" data-k="B1">看相关资料</button></div></div><div class="q" data-cause="行为反应"><div class="qlabel">B5　金融学　/　行为反应</div>
+    <h3>价格越有信息，谁还愿意研究？</h3><p>搜集信息需要回报，企业又会对价格作出反应。</p><p class="test"><strong>可先检验</strong>　对照管理者看价前的判断、融资条件和投资改动。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=55" rel="noopener" target="_blank">报告第 55 页 ↗</a><button type="button" class="locate" data-k="B5">看相关资料</button></div></div><div class="q" data-cause="行为反应"><div class="qlabel">B2　金融学　/　行为反应</div>
+    <h3>全市场的自救计划能否同时执行？</h3><p>单家可行的出售计划，合起来可能超过买方承接力。</p><p class="test"><strong>可先检验</strong>　找出最少哪几家同时卖出会让计划无法满足。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=56" rel="noopener" target="_blank">报告第 56 页 ↗</a><button type="button" class="locate" data-k="B2">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">B2　金融学　/　统计保证</div>
+    <h3>金融因子能经受数据版本检验吗？</h3><p>回溯修订与选择规则会制造或消除收益差。</p><p class="test"><strong>可先检验</strong>　冻结模型与样本，同时在历史版本和修订版中重算。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=56" rel="noopener" target="_blank">报告第 56 页 ↗</a><button type="button" class="locate" data-k="B2">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">B6　统计学　/　统计保证</div>
+    <h3>模型有误时，后验越来越窄说明什么？</h3><p>模型内的不确定性与真实抽样波动可能不同。</p><p class="test"><strong>可先检验</strong>　分别引入方差错误和外推错误，检查校准能解决哪一项。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=57" rel="noopener" target="_blank">报告第 57 页 ↗</a><button type="button" class="locate" data-k="B6">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">B3　统计学　/　统计保证</div>
+    <h3>拟合全部训练噪声为何仍能泛化？</h3><p>能插值的解有很多，优化规则决定噪声如何传到新样本。</p><p class="test"><strong>可先检验</strong>　固定数据分布和噪声结构，事前预测优化规则何时失败。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=58" rel="noopener" target="_blank">报告第 58 页 ↗</a><button type="button" class="locate" data-k="B3">看相关资料</button></div></div><div class="q" data-cause="统计保证"><div class="qlabel">B3　统计学　/　统计保证</div>
+    <h3>污染比例未知，置信区间还能多窄？</h3><p>保护较重污染可能使干净样本也付出代价。</p><p class="test"><strong>可先检验</strong>　增加少量可信核验，比较区间缩短与核验成本。</p>
+    <div class="links"><a href="什么问题值得研究十年.pdf#page=58" rel="noopener" target="_blank">报告第 58 页 ↗</a><button type="button" class="locate" data-k="B3">看相关资料</button></div></div></div>
+<p class="desc">分类按每个问题的一项主要困难划分，现实中可能同时存在几种。点击“看相关资料”会清空下方原有的检索条件。</p>
+</details>
+<details id="illustration">
+<summary>试算一个问题　知道每两家的情况，还会漏掉什么？<span>三家企业的联合记录　·　报告第 65 至 69 页</span></summary>
+<div id="lab">
+<p>只有三家都参加，参加者才能各得到 1。条件好时成本为 0.25，条件差时成本为 2。每家条件好的概率都是一半，任意两家同时好的概率都是四分之一。现在检验大家<strong>条件好才参加</strong>这条计划。</p>
+<div class="grid">
+<label>三家同时好的概率 h　<output id="hh" for="h">0.05</output>
+<input type="range" id="h" value="5" min="5" max="20" step="1"><span class="tick"><span>5%</span><span>额外假设的范围</span><span>20%</span></span></label>
+<label>每位参加者的统一补贴 s　<output id="ss" for="s">0.10</output>
+<input type="range" id="s" value="10" min="0" max="200" step="1"><span class="tick"><span>0.00</span><span>模型收益单位</span><span>2.00</span></span></label>
+</div>
+<div class="results" aria-live="polite"><div id="result"></div><div id="values"></div>
+<div class="track"><i id="window"></i><b id="point"></b></div>
+<div class="tick"><span>0</span><span>绿色为可支持区间，棕线为当前补贴</span><span>2</span></div>
+<p id="risktext"></p></div>
+<p class="desc">好条件者的参加净收益为 s + 2h − 0.25，差条件者为 s − 1.5 − 2h。前者非负且后者非正时，该计划是均衡。两种类型都只知道自己的条件。能成为均衡仍可能与其他均衡并存。数值用于检验逻辑，没有使用企业样本。</p>
+<div class="links" style="margin-top:12px"><button id="citya">甲城　h = 0.05</button><button id="cityb">乙城　h = 0.20</button><button id="playreset">恢复算例</button></div>
+</div></details>
+<details id="survey">
+<summary>用公开数据试算　企业同时选择三种动机的比例上升了吗？<span>中国上市公司调查　·　报告第 75 至 78 页</span></summary>
+<div id="evidence">
+<p>只看关注自家股价的答题企业。三种动机分别为<strong>学习投资信息、融资、董事会与股东压力</strong>。拖动人数时，各单项和各两项同选数都保持不变。灰蓝色条表示占当年答题者的比例。</p>
+<p class="desc" id="known">2019 年共有 3,320 家，其中 1,539 家同时选学习和融资。2022 年共有 4,420 家，其中 2,376 家同时选这两项。其余约束见报告第 77 页。</p>
+<label><input id="extra" type="checkbox">把公开匿名回答当作全样本的原样子集</label>
+<div class="grid">
+<label>2019 年同选三项　<output id="out19" for="xx19"></output><input type="range" min="457" max="627" step="1" value="457" id="xx19"><small><span id="min19"></span><span id="max19"></span></small></label>
+<label>2022 年同选三项　<output id="out22" for="xx22"></output><input type="range" min="676" max="881" step="1" value="881" id="xx22"><small><span id="min22"></span><span id="max22"></span></small></label>
+</div>
+<div class="links"><button type="button" id="rise">让占比升得最多</button><button type="button" id="fall">让占比降得最多</button></div>
+<p id="flip" aria-live="polite"></p>
+<div class="box">
+<table id="split"><thead><tr><th scope="col">三项中的选择</th><th scope="col">2019 年</th><th scope="col">2022 年</th></tr></thead><tbody id="array"></tbody><tfoot><tr><th scope="row">合计</th><td>3,320</td><td>4,420</td></tr></tfoot></table>
+</div>
+<p class="desc">每行只指这三项，允许另选其他理由。表中是与公开统计相容的构造人数，不能当作实际回答。程序逐一检验所有滑块位置，确保它们也能满足薪酬动机及其两两关系。区间反映只公布汇总信息带来的限制，不衡量抽样误差。</p>
+<p class="desc">数据依据为 <a href="https://www.sciencedirect.com/science/article/pii/S0304405X26000267" target="_blank" rel="noopener noreferrer">正式论文第 3 节与表 2</a>、<a href="https://data.mendeley.com/datasets/s3xyjnvzwm/2" target="_blank" rel="noopener noreferrer">Liu 提供的匿名子样本</a>。联合范围由本报告独立计算。<a href="什么问题值得研究十年.pdf#page=77" target="_blank" rel="noopener">查看推导 ↗</a></p>
+</div></details>
+</header>
+<main id="filters">
+<div class="controls">
+<label class="search">关键词<input id="search" type="search" placeholder="题目、作者、编号或词组，如 S2.3、均衡" autocomplete="off"></label>
+<label>按主题<select id="topic"><option value="">全部主题</option><option value="E1">E1　创新与增长</option><option value="E2">E2　政策与均衡</option><option value="E3">E3　战略互动</option><option value="E4">E4　政治经济学</option><option value="E5">E5　代际福利</option><option value="F1">F1　资产需求</option><option value="F2">F2　风险定价</option><option value="F3">F3　银行与危机</option><option value="F4">F4　国际金融</option><option value="F5">F5　公共金融</option><option value="S1">S1　统计与计算</option><option value="S2">S2　因果变量</option><option value="S3">S3　预测与不确定性</option><option value="S4">S4　选择后推断</option><option value="S5">S5　单条序列预测</option><option value="L">L　股价与企业</option><option value="H">H　项目竞争</option><option value="Y">Y　测量与行动</option><option value="G">G　联合记录</option><option value="V">V　信息与效用</option><option value="W">W　战略互动</option><option value="I">I　发明提前量</option><option value="J">J　消息与协调</option><option value="K">K　干预版本</option><option value="R">R　购债记录</option><option value="T">T　历史与弃答</option><option value="U">U　组内风险</option><option value="M">M　马尔可夫链</option><option value="B4">B4　选择与福利</option><option value="B1">B1　气候与定价</option><option value="B5">B5　信息生产</option><option value="B2">B2　金融系统</option><option value="B6">B6　模型错设</option><option value="B3">B3　学习与污染</option><option value="D">D　数据入口</option></select></label>
+<label>按资料类别<select id="type"><option value="">全部类别</option><option value="期刊与会议论文">期刊与会议论文　98</option><option value="工作稿与预印本">工作稿与预印本　59</option><option value="数据与官方资料">数据与官方资料　17</option><option value="讲义与报告">讲义与报告　9</option><option value="已撤回">已撤回　1</option></select></label>
+</div>
+<div class="tabs"><nav class="links" id="scopes" aria-label="按学科筛选"><button type="button" aria-pressed="true" data-scope="">全部</button><button data-scope="E" type="button" aria-pressed="false">经济学</button><button data-scope="F" type="button" aria-pressed="false">金融学</button><button data-scope="S" type="button" aria-pressed="false">统计学</button><button data-scope="X" type="button" aria-pressed="false">交叉与数据</button></nav>
+<div id="counter" aria-live="polite"><span id="resultcount">184 / 184 条</span><button id="reset" type="button">清空筛选</button></div></div>
+<div class="desc">编号与报告上标对应。检索时多个词用空格分开。标为工作稿、预印本或撤回的记录请先看版本与限制。同一研究的不同版本分别列出。报告页码要求 PDF 与此网页处于同一目录。</div>
+<noscript><p>浏览器关闭了脚本。所有文献仍在下方，可以用浏览器的查找功能定位。</p></noscript>
+<p id="empty" hidden>没有匹配记录。请更换关键词，或清空筛选后重试。</p>
+<section class="shelf E" id="s-E1" data-key="E1" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　E1　创新与增长</div>
+      <h2>想法变难了，还是增长变难了？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=5" target="_blank" rel="noopener">报告第 5 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="E1.1" id="ref-E1.1">
+          <div class="ref-code">E1.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bloom、Jones、Van Reenen 与 Webb</b><span>AER · 2020</span></div>
+          <h3><a href="https://web.stanford.edu/~chadj/IdeaPF.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Are Ideas Getting Harder to Find? <span aria-hidden="true">↗</span></a></h3>
+          <p>美国总量 TFP 增速与研究投入之比，以及若干具体技术的证据。</p><div class="where">核对位置　第 I–II 节，图 1–2，附录</div></div></article><article data-kind="工作稿与预印本" data-code="E1.2" id="ref-E1.2">
+          <div class="ref-code">E1.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Fort、Goldschlag、Liang、Schott 与 Zolas</b><span>NBER WP 35182 · 2026</span></div>
+          <h3><a href="https://www.nber.org/papers/w35182" target="_blank" rel="noreferrer noopener" title="打开资料来源">Growth is Getting Harder to Find, Not Ideas <span aria-hidden="true">↗</span></a></h3>
+          <p>45 年美国企业专利数据，拆分研发、专利与劳动生产率之间的关系。</p><div class="where">核对位置　摘要，参照 2 月稿引言及企业回归</div></div></article><article data-kind="期刊与会议论文" data-code="E1.3" id="ref-E1.3">
+          <div class="ref-code">E1.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Ekerdt 与 Wu</b><span>AER · 待刊</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20241592" target="_blank" rel="noreferrer noopener" title="打开资料来源">Self-Selection and the Diminishing Returns of Research <span aria-hidden="true">↗</span></a></h3>
+          <p>研究者的自我选择为投入质量的变化提供模型解释。</p><div class="where">核对位置　期刊摘要，1960–2021 年美国微观数据</div></div></article><article data-kind="期刊与会议论文" data-code="E1.4" id="ref-E1.4">
+          <div class="ref-code">E1.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Alston 与 Pardey</b><span>Annual Review of Resource Economics · 2026</span></div>
+          <h3><a href="https://www.annualreviews.org/content/journals/10.1146/annurev-resource-112024-022645" target="_blank" rel="noreferrer noopener" title="打开资料来源">Research-Driven Productivity Growth Redux: Are Ideas Really Getting Harder to Find? <span aria-hidden="true">↗</span></a></h3>
+          <p>从理论、度量和农业证据质疑生产率普遍急剧下降。</p><div class="where">核对位置　摘要，国民经济、农业与小麦育种</div></div></article><article data-kind="数据与官方资料" data-code="E1.5" id="ref-E1.5">
+          <div class="ref-code">E1.5</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>Bloom 等</b><span>作者网页 · 2020 年论文条目</span></div>
+          <h3><a href="https://web.stanford.edu/~chadj/papers.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Replication files for Are Ideas Getting Harder to Find? <span aria-hidden="true">↗</span></a></h3>
+          <p>作者提供的代码和数据入口，可核对总量构造。</p><div class="where">核对位置　作者论文目录，题名下 Replication Files</div></div></article><article data-kind="工作稿与预印本" data-code="E1.6" id="ref-E1.6">
+          <div class="ref-code">E1.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Ganguli、Lin、Meursault 与 Reynolds</b><span>NBER WP 35499 · 2026</span></div>
+          <h3><a href="https://www.nber.org/papers/w35499" target="_blank" rel="noreferrer noopener" title="打开资料来源">Spreading Out Across Expanding Idea Space <span aria-hidden="true">↗</span></a></h3>
+          <p>专利文本和冲突记录提供同步发明的证据，不能直接读出反事实提前量。</p><div class="where">核对位置　摘要，同年 3 月稿引言的专利干涉记录</div></div></article></section>
+<section class="shelf E" id="s-E2" data-key="E2" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　E2　政策与均衡</div>
+      <h2>小范围奏效，全面实行会怎样？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=7" target="_blank" rel="noopener">报告第 7 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="E2.1" id="ref-E2.1">
+          <div class="ref-code">E2.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Andrabi 等</b><span>AER · 2020</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20180924" target="_blank" rel="noreferrer noopener" title="打开资料来源">Upping the Ante: The Equilibrium Effects of Unconditional Grants to Private Schools <span aria-hidden="true">↗</span></a></h3>
+          <p>政策覆盖改变学校反应。两处理组各自的显著性不能代替组间检验。</p><div class="where">核对位置　摘要，一校与全村私校资助两组</div></div></article><article data-kind="期刊与会议论文" data-code="E2.2" id="ref-E2.2">
+          <div class="ref-code">E2.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Munro、Kuang 与 Wager</b><span>AER · 2025</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20230039" target="_blank" rel="noreferrer noopener" title="打开资料来源">Treatment Effects in Market Equilibrium <span aria-hidden="true">↗</span></a></h3>
+          <p>单一大市场、价格传导、边际政策变化和随机价格扰动。</p><div class="where">核对位置　期刊摘要，长稿第 4 节连续政策效应</div></div></article><article data-kind="工作稿与预印本" data-code="E2.3" id="ref-E2.3">
+          <div class="ref-code">E2.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Munro</b><span>预印本 · 2026-12 修订</span><span>arXiv v4 · 2026-12-01</span></div>
+          <h3><a href="https://arxiv.org/abs/2504.07217" target="_blank" rel="noreferrer noopener" title="打开资料来源">Causal Inference under Interference through Designed Markets <span aria-hidden="true">↗</span></a></h3>
+          <p>策略无关的门槛式分配机制给全覆盖反事实增加结构。</p><div class="where">核对位置　第 2.1 节，学校匹配应用</div></div></article><article data-kind="工作稿与预印本" data-code="E2.4" id="ref-E2.4">
+          <div class="ref-code">E2.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Faridani 与 Niehaus</b><span>NBER WP 33319 · 2026 修订</span></div>
+          <h3><a href="https://www.nber.org/papers/w33319" target="_blank" rel="noreferrer noopener" title="打开资料来源">Linear Estimation of Global Average Treatment Effects <span aria-hidden="true">↗</span></a></h3>
+          <p>在有空间溢出的设定中研究估计全体处理效应的设计和收敛率。</p><div class="where">核对位置　摘要，空间衰减、分组和线性模型</div></div></article><article data-kind="工作稿与预印本" data-code="E2.5" id="ref-E2.5">
+          <div class="ref-code">E2.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Minton 与 Mulligan</b><span>NBER WP 33228 · 2024</span></div>
+          <h3><a href="https://www.nber.org/papers/w33228" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Market Interpretation of Treatment Effects <span aria-hidden="true">↗</span></a></h3>
+          <p>市场中的组间差异与全覆盖政策效果甚至可能异号。</p><div class="where">核对位置　摘要，需求替代与规模效应</div></div></article></section>
+<section class="shelf E" id="s-E3" data-key="E3" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　E3　战略互动</div>
+      <h2>规则和利益已知，能预测哪种均衡吗？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=9" target="_blank" rel="noopener">报告第 9 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="E3.1" id="ref-E3.1">
+          <div class="ref-code">E3.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Morris 与 Shin</b><span>Advances in Economics and Econometrics · 2003</span></div>
+          <h3><a href="https://economics.mit.edu/sites/default/files/publications/morris-globalgamestheoryandapplications.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Global Games: Theory and Applications <span aria-hidden="true">↗</span></a></h3>
+          <p>微小私人信号噪声可在特定协调博弈中约束选择。</p><div class="where">核对位置　第 3 章，导论与基本模型</div></div></article><article data-kind="期刊与会议论文" data-code="E3.2" id="ref-E3.2">
+          <div class="ref-code">E3.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bergemann 与 Morris</b><span>Theoretical Economics · 2016</span></div>
+          <h3><a href="https://economics.mit.edu/sites/default/files/publications/paper_79_bce.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bayes Correlated Equilibrium and the Comparison of Information Structures in Games <span aria-hidden="true">↗</span></a></h3>
+          <p>用服从约束刻画在给定信息之上可能还有信号时的预测集合。</p><div class="where">核对位置　定理 1，额外信息与可实现结果</div></div></article><article data-kind="工作稿与预印本" data-code="E3.3" id="ref-E3.3">
+          <div class="ref-code">E3.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Veiel</b><span>作者工作稿 · 2025-06</span></div>
+          <h3><a href="https://veiel.com/wp-content/uploads/Limits-of-Global-Games.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Limits of Global Games <span aria-hidden="true">↗</span></a></h3>
+          <p>多维对称噪声下，战略互补本身不足以保证极限唯一。</p><div class="where">核对位置　引言与第 4 节，双人多行动模型</div></div></article><article data-kind="工作稿与预印本" data-code="E3.4" id="ref-E3.4">
+          <div class="ref-code">E3.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Golden</b><span>预印本 · 2026</span><span>arXiv v1 · 2026-07-25</span></div>
+          <h3><a href="https://arxiv.org/abs/2607.23360" target="_blank" rel="noreferrer noopener" title="打开资料来源">Low-Rank Payoffs and Limit Uniqueness in Global Games <span aria-hidden="true">↗</span></a></h3>
+          <p>在其双人超模模型中，特定的秩一结构可排除循环。尚待独立核验。</p><div class="where">核对位置　摘要与引言，秩一条件及三行动反例</div></div></article><article data-kind="工作稿与预印本" data-code="E3.5" id="ref-E3.5">
+          <div class="ref-code">E3.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Morris 与 Ui</b><span>预印本 · 2026-09 修订</span><span>arXiv v6 · 2026-09-11</span></div>
+          <h3><a href="https://arxiv.org/abs/2502.19075" target="_blank" rel="noreferrer noopener" title="打开资料来源">Incomplete Information Robustness <span aria-hidden="true">↗</span></a></h3>
+          <p>研究小幅改变信息设定时哪些结果仍可由邻近均衡支持。</p><div class="where">核对位置　摘要，信念不变的贝叶斯相关均衡</div></div></article></section>
+<section class="shelf E" id="s-E4" data-key="E4" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　E4　政治经济学</div>
+      <h2>一项改革怎样获得持续执行的力量？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=11" target="_blank" rel="noopener">报告第 11 页 ↗</a></div>
+      <article data-kind="讲义与报告" data-code="E4.1" id="ref-E4.1">
+          <div class="ref-code">E4.1</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>瑞典皇家科学院经济学奖委员会</b><span>科学背景报告 · 2024</span></div>
+          <h3><a href="https://www.nobelprize.org/uploads/2024/10/advanced-economicsciencesprize2024.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Scientific Background to the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2024 <span aria-hidden="true">↗</span></a></h3>
+          <p>综述制度比较研究的证据与承诺问题。</p><div class="where">核对位置　制度的影响、延续与变迁两节</div></div></article><article data-kind="期刊与会议论文" data-code="E4.2" id="ref-E4.2">
+          <div class="ref-code">E4.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Acemoglu 与 Robinson</b><span>AER · 2008</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.98.1.267" target="_blank" rel="noreferrer noopener" title="打开资料来源">Persistence of Power, Elites, and Institutions <span aria-hidden="true">↗</span></a></h3>
+          <p>法定权力变化可能引发对事实权力的反向投资。</p><div class="where">核对位置　模型摘要，权力替代</div></div></article><article data-kind="期刊与会议论文" data-code="E4.3" id="ref-E4.3">
+          <div class="ref-code">E4.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Acemoglu、Naidu、Restrepo 与 Robinson</b><span>JPE · 2019</span></div>
+          <h3><a href="https://www.journals.uchicago.edu/doi/10.1086/700936" target="_blank" rel="noreferrer noopener" title="打开资料来源">Democracy Does Cause Growth <span aria-hidden="true">↗</span></a></h3>
+          <p>长期人均 GDP 水平约提高 20% 是其模型和样本下的平均估计。</p><div class="where">核对位置　摘要和动态面板主结果</div></div></article><article data-kind="期刊与会议论文" data-code="E4.4" id="ref-E4.4">
+          <div class="ref-code">E4.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Cervellati、Meyerheim 与 Sunde</b><span>Economic Journal · 2026</span></div>
+          <h3><a href="https://doi.org/10.1093/ej/ueaf112" target="_blank" rel="noreferrer noopener" title="打开资料来源">Income, Democracy and Growth: Reconciling Evidence and Theory <span aria-hidden="true">↗</span></a></h3>
+          <p>检验人口转型顺序与收入、制度效果的异质性。</p><div class="where">核对位置　期刊摘要，长稿引言的分组结果</div></div></article><article data-kind="期刊与会议论文" data-code="E4.5" id="ref-E4.5">
+          <div class="ref-code">E4.5</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Mastrorocco 与 Teso</b><span>Review of Economic Studies · 2026 在线</span></div>
+          <h3><a href="https://doi.org/10.1093/restud/rdag061" target="_blank" rel="noreferrer noopener" title="打开资料来源">State Capacity as an Organizational Problem <span aria-hidden="true">↗</span></a></h3>
+          <p>19 世纪美国行政监督成本、政府在场与任务特征。</p><div class="where">核对位置　摘要、引言及铁路通达与监督成本的设计</div></div></article></section>
+<section class="shelf E" id="s-E5" data-key="E5" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　E5　代际福利</div>
+      <h2>未来一代的利益该占多少分量？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=13" target="_blank" rel="noopener">报告第 13 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="E5.1" id="ref-E5.1">
+          <div class="ref-code">E5.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Basu 与 Mitra</b><span>Econometrica · 2003</span></div>
+          <h3><a href="https://pages.nyu.edu/debraj/TapanMitra/Papers/Basu-Mitra%20Econometrica-2003.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Aggregating Infinite Utility Streams with Intergenerational Equity: The Impossibility of Being Paretian <span aria-hidden="true">↗</span></a></h3>
+          <p>在完整无限效用流域，有限置换匿名性、强帕累托与实值表示的冲突。</p><div class="where">核对位置　第 2 节，定理 1</div></div></article><article data-kind="期刊与会议论文" data-code="E5.2" id="ref-E5.2">
+          <div class="ref-code">E5.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Pivato 与 Fleurbaey</b><span>Journal of Mathematical Economics · 2024</span></div>
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0304406824000818" target="_blank" rel="noreferrer noopener" title="打开资料来源">Intergenerational Equity and Infinite-Population Ethics: A Survey <span aria-hidden="true">↗</span></a></h3>
+          <p>不可能定理之外还有超越准则、渐近准则与不完备关系等路径。</p><div class="where">核对位置　摘要，正反两类结论</div></div></article><article data-kind="期刊与会议论文" data-code="E5.3" id="ref-E5.3">
+          <div class="ref-code">E5.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Drupp、Freeman、Groom 与 Nesje</b><span>AEJ: Economic Policy · 2018</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/pol.20160240" target="_blank" rel="noreferrer noopener" title="打开资料来源">Discounting Disentangled <span aria-hidden="true">↗</span></a></h3>
+          <p>规范分歧与对部分数值的共识可以同时出现。</p><div class="where">核对位置　摘要，折现方法与可接受区间</div></div></article><article data-kind="期刊与会议论文" data-code="E5.4" id="ref-E5.4">
+          <div class="ref-code">E5.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Millner</b><span>AER · 2020</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20161007" target="_blank" rel="noreferrer noopener" title="打开资料来源">Nondogmatic Social Discounting <span aria-hidden="true">↗</span></a></h3>
+          <p>允许未来修订规范判断，在特定条件下可得到长期一致。</p><div class="where">核对位置　摘要，长期社会折现率</div></div></article><article data-kind="工作稿与预印本" data-code="E5.5" id="ref-E5.5">
+          <div class="ref-code">E5.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Dubey、Laguzzi 与 Ruscitti</b><span>预印本 · 2026-10</span><span>arXiv v1 · 2026-10-28</span></div>
+          <h3><a href="https://arxiv.org/abs/2610.38824" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Existence of Anonymous, Stationary, Monotone Social Welfare Functions Satisfying Restricted Dominance: An Answer to an Open Question in Intergenerational Equity <span aria-hidden="true">↗</span></a></h3>
+          <p>削弱严格改善要求后给出存在性结果，未推翻强帕累托下的结论。</p><div class="where">核对位置　定义与主构造，受限支配性质</div></div></article></section>
+<section class="shelf F" id="s-F1" data-key="F1" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　F1　资产需求</div>
+      <h2>一笔买盘能把市值推高多少？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=15" target="_blank" rel="noopener">报告第 15 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="F1.1" id="ref-F1.1">
+          <div class="ref-code">F1.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Koijen 与 Yogo</b><span>JPE · 2019</span></div>
+          <h3><a href="https://www.journals.uchicago.edu/doi/10.1086/701683" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Demand System Approach to Asset Pricing <span aria-hidden="true">↗</span></a></h3>
+          <p>用异质资产需求与市场出清连接投资者持仓和价格。</p><div class="where">核对位置　摘要及持仓需求模型</div></div></article><article data-kind="工作稿与预印本" data-code="F1.2" id="ref-F1.2">
+          <div class="ref-code">F1.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Gabaix 与 Koijen</b><span>NBER WP 28967 · 2021 版本</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w28967/w28967.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis <span aria-hidden="true">↗</span></a></h3>
+          <p>总股市资金流冲击的工具变量估计，文中举出 7.1 与 5.3 两个规格。</p><div class="where">核对位置　摘要，乘数估计的主成分控制对比</div></div></article><article data-kind="工作稿与预印本" data-code="F1.3" id="ref-F1.3">
+          <div class="ref-code">F1.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>van Binsbergen、David 与 Opp</b><span>NBER WP 34528 · 2026 修订</span></div>
+          <h3><a href="https://www.nber.org/papers/w34528" target="_blank" rel="noreferrer noopener" title="打开资料来源">How (Not) to Identify Demand Elasticities in Dynamic Asset Markets <span aria-hidden="true">↗</span></a></h3>
+          <p>外生的价格变动仍须满足动态识别限制。</p><div class="where">核对位置　6 月版摘要，动态价格路径与偏差修正</div></div></article><article data-kind="工作稿与预印本" data-code="F1.4" id="ref-F1.4">
+          <div class="ref-code">F1.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>He、Kondor 与 Li</b><span>NBER WP 34450 · 2026 修订</span></div>
+          <h3><a href="https://www.nber.org/papers/w34450" target="_blank" rel="noreferrer noopener" title="打开资料来源">Demand Elasticity in Dynamic Asset Pricing <span aria-hidden="true">↗</span></a></h3>
+          <p>供给冲击可改变未来收益的联合分布，连带移动需求曲线。</p><div class="where">核对位置　7 月版摘要及末节，内生风险与对冲</div></div></article><article data-kind="工作稿与预印本" data-code="F1.5" id="ref-F1.5">
+          <div class="ref-code">F1.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Fuchs、Fukuda 与 Neuhann</b><span>作者工作稿 · 2026-05</span></div>
+          <h3><a href="https://websfukuda.com/wp-content/uploads/2026/05/FFN_trilemma_2026_05_08.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Trilemma for Asset Demand Estimation <span aria-hidden="true">↗</span></a></h3>
+          <p>讨论无套利、以支付为对象的偏好和无模型识别的兼容限制。</p><div class="where">核对位置　摘要、引言，偏好和持仓的映射</div></div></article><article data-kind="工作稿与预印本" data-code="F1.6" id="ref-F1.6">
+          <div class="ref-code">F1.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Chaudhry 与 Li</b><span>会议稿 · 2025-08</span></div>
+          <h3><a href="https://portal.northernfinanceassociation.org/viewp.php?n=2240193984" target="_blank" rel="noreferrer noopener" title="打开资料来源">Endogenous Elasticities: Price Multipliers Are Smaller for Larger Demand Shocks <span aria-hidden="true">↗</span></a></h3>
+          <p>个股层面乘数随冲击大小变化，不能直接外推到总股市。</p><div class="where">核对位置　摘要与三类需求冲击</div></div></article></section>
+<section class="shelf F" id="s-F2" data-key="F2" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　F2　风险定价</div>
+      <h2>坏消息更可能发生，还是更难承受？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=17" target="_blank" rel="noopener">报告第 17 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="F2.1" id="ref-F2.1">
+          <div class="ref-code">F2.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Borovička、Hansen 与 Scheinkman</b><span>Journal of Finance · 2016</span></div>
+          <h3><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.12404" target="_blank" rel="noreferrer noopener" title="打开资料来源">Misspecified Recovery <span aria-hidden="true">↗</span></a></h3>
+          <p>由价格恢复的概率与真实状态转移概率可能不同。</p><div class="where">核对位置　定价算子和鞅成分，长稿导言</div></div></article><article data-kind="工作稿与预印本" data-code="F2.2" id="ref-F2.2">
+          <div class="ref-code">F2.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Adam 与 Nagel</b><span>NBER WP 29977 · 2022</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w29977/w29977.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Expectations Data in Asset Pricing <span aria-hidden="true">↗</span></a></h3>
+          <p>调查预期、测量误差和边际投资者之间的区别。</p><div class="where">核对位置　摘要与预期异质性部分</div></div></article><article data-kind="期刊与会议论文" data-code="F2.3" id="ref-F2.3">
+          <div class="ref-code">F2.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Giglio、Maggiori、Stroebel 与 Utkus</b><span>AER · 2021</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20200243" target="_blank" rel="noreferrer noopener" title="打开资料来源">Five Facts about Beliefs and Portfolios <span aria-hidden="true">↗</span></a></h3>
+          <p>将投资者信念与持仓和交易配对，区分是否交易与交易方向。</p><div class="where">核对位置　摘要，事实 1 和 2</div></div></article><article data-kind="期刊与会议论文" data-code="F2.4" id="ref-F2.4">
+          <div class="ref-code">F2.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Tsakas</b><span>Review of Economic Studies · 2026</span></div>
+          <h3><a href="https://academic.oup.com/restud/article/93/1/697/8114609" target="_blank" rel="noreferrer noopener" title="打开资料来源">Belief Identification by Proxy <span aria-hidden="true">↗</span></a></h3>
+          <p>不额外改变当事人利益的代理状态为个人信念识别提供信息。</p><div class="where">核对位置　摘要，代理状态的条件</div></div></article><article data-kind="工作稿与预印本" data-code="F2.5" id="ref-F2.5">
+          <div class="ref-code">F2.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Goetzmann、Kim 与 Shiller</b><span>NBER WP 35708 · 2026</span></div>
+          <h3><a href="https://www.nber.org/papers/w35708" target="_blank" rel="noreferrer noopener" title="打开资料来源">“Non-Marginal” Investor Beliefs <span aria-hidden="true">↗</span></a></h3>
+          <p>参与者构成能影响调查均值与期权价格之间的差异。</p><div class="where">核对位置　摘要，参与代理和崩盘预期</div></div></article><article data-kind="工作稿与预印本" data-code="F2.6" id="ref-F2.6">
+          <div class="ref-code">F2.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Atkeson、Perri 与 Heathcote</b><span>NBER WP 34923 · 2026</span></div>
+          <h3><a href="https://www.nber.org/papers/w34923" target="_blank" rel="noreferrer noopener" title="打开资料来源">Why People Disagree About What Drives Stock Prices <span aria-hidden="true">↗</span></a></h3>
+          <p>长期预期收益能否从一个世纪的年度数据中估准，另有限样本困难。</p><div class="where">核对位置　摘要，一阶近似与长期预期收益</div></div></article></section>
+<section class="shelf F" id="s-F3" data-key="F3" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　F3　银行与危机</div>
+      <h2>挤兑让银行倒闭，还是银行本来就撑不住？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=19" target="_blank" rel="noopener">报告第 19 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="F3.1" id="ref-F3.1">
+          <div class="ref-code">F3.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Diamond 与 Dybvig</b><span>JPE · 1983</span></div>
+          <h3><a href="https://www.journals.uchicago.edu/doi/10.1086/261155" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bank Runs, Deposit Insurance, and Liquidity <span aria-hidden="true">↗</span></a></h3>
+          <p>期限转换满足流动性需求，在模型中也容许挤兑均衡。</p><div class="where">核对位置　摘要，活期合同与多重均衡</div></div></article><article data-kind="工作稿与预印本" data-code="F3.2" id="ref-F3.2">
+          <div class="ref-code">F3.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Drechsler、Savov、Schnabl 与 Wang</b><span>NBER WP 31138 · 2024 修订</span></div>
+          <h3><a href="https://www.nber.org/papers/w31138" target="_blank" rel="noreferrer noopener" title="打开资料来源">Deposit Franchise Runs <span aria-hidden="true">↗</span></a></h3>
+          <p>低成本存款本身是有价值的关系资产，流失会摧毁这项价值。</p><div class="where">核对位置　摘要，存款特许权的内生损失</div></div></article><article data-kind="讲义与报告" data-code="F3.3" id="ref-F3.3">
+          <div class="ref-code">F3.3</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Correia、Luck 与 Verner</b><span>纽约联储研究报告 1198 · 2026</span></div>
+          <h3><a href="https://www.newyorkfed.org/research/staff_reports/sr1198" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bank Runs With and Without Bank Failure <span aria-hidden="true">↗</span></a></h3>
+          <p>同时纳入幸存和失败银行，辨别挤兑的发生与后果。</p><div class="where">核对位置　摘要，1863–1934 年报纸档案</div></div></article><article data-kind="讲义与报告" data-code="F3.4" id="ref-F3.4">
+          <div class="ref-code">F3.4</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Cipriani、Eisenbach 与 Kovner</b><span>纽约联储研究报告 1104 · 2026 修订</span></div>
+          <h3><a href="https://www.newyorkfed.org/research/staff_reports/sr1104.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Tracing Bank Runs in Real Time <span aria-hidden="true">↗</span></a></h3>
+          <p>比较挤兑与倒闭数量，并追踪幸存银行如何替换融资。</p><div class="where">核对位置　摘要，2023 年 3 月银行间高频支付记录</div></div></article><article data-kind="期刊与会议论文" data-code="F3.5" id="ref-F3.5">
+          <div class="ref-code">F3.5</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Ennis 与 Keister</b><span>AER · 2009</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.99.4.1588" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bank Runs and Institutions: The Perils of Intervention <span aria-hidden="true">↗</span></a></h3>
+          <p>预期政策反应本身可改变储户挤兑激励。</p><div class="where">核对位置　摘要，事后有效的干预与事前激励</div></div></article><article data-kind="期刊与会议论文" data-code="F3.6" id="ref-F3.6">
+          <div class="ref-code">F3.6</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Anderson、Hachem 与 Zhang</b><span>AEJ: Macroeconomics · 待刊</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/mac.20240384" target="_blank" rel="noreferrer noopener" title="打开资料来源">Liquidity Reallocation and Run Resolution <span aria-hidden="true">↗</span></a></h3>
+          <p>流动性总量低时，银行间竞争配置可能不能达到受约束的有效水平。</p><div class="where">核对位置　摘要，银行间资金再分配模型</div></div></article></section>
+<section class="shelf F" id="s-F4" data-key="F4" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　F4　国际金融</div>
+      <h2>汇率为何像噪声，却又能传递经济冲击？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=21" target="_blank" rel="noopener">报告第 21 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="F4.1" id="ref-F4.1">
+          <div class="ref-code">F4.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Engel 与 West</b><span>JPE · 2005</span></div>
+          <h3><a href="https://www.journals.uchicago.edu/doi/10.1086/429137" target="_blank" rel="noreferrer noopener" title="打开资料来源">Exchange Rates and Fundamentals <span aria-hidden="true">↗</span></a></h3>
+          <p>在特定持久性和贴现条件下，基本面驱动的价格也可接近随机游走。</p><div class="where">核对位置　摘要，现值模型的极限</div></div></article><article data-kind="期刊与会议论文" data-code="F4.2" id="ref-F4.2">
+          <div class="ref-code">F4.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Itskhoki 与 Mukhin</b><span>IMF Economic Review · 2025</span></div>
+          <h3><a href="https://www.nber.org/papers/w32008" target="_blank" rel="noreferrer noopener" title="打开资料来源">What Drives the Exchange Rate? <span aria-hidden="true">↗</span></a></h3>
+          <p>同时比较宏观和金融变量，对冲击来源施加联合限制。</p><div class="where">核对位置　工作稿 32008 的摘要与近自给设定</div></div></article><article data-kind="工作稿与预印本" data-code="F4.3" id="ref-F4.3">
+          <div class="ref-code">F4.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Chahrour 等</b><span>NBER WP 32596 · 2024</span></div>
+          <h3><a href="https://www.nber.org/papers/w32596" target="_blank" rel="noreferrer noopener" title="打开资料来源">Exchange Rate Disconnect Revisited <span aria-hidden="true">↗</span></a></h3>
+          <p>美国生产率预期冲击经货币超额收益传导，模型下合计解释过半波动。</p><div class="where">核对位置　长稿引言，预期中的真实消息与噪声</div></div></article><article data-kind="工作稿与预印本" data-code="F4.4" id="ref-F4.4">
+          <div class="ref-code">F4.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Chernov、Haddad 与 Itskhoki</b><span>NBER WP 32436 · 2025 修订</span></div>
+          <h3><a href="https://www.nber.org/papers/w32436" target="_blank" rel="noreferrer noopener" title="打开资料来源">What Do Financial Markets Say about the Exchange Rate? <span aria-hidden="true">↗</span></a></h3>
+          <p>用两国居民可交易的风险成分约束国际风险分担。</p><div class="where">核对位置　摘要，共同可交易风险的作用</div></div></article><article data-kind="工作稿与预印本" data-code="F4.5" id="ref-F4.5">
+          <div class="ref-code">F4.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Hacioglu Hoke 等</b><span>NBER WP 34588 · 2026</span></div>
+          <h3><a href="https://www.nber.org/papers/w34588" target="_blank" rel="noreferrer noopener" title="打开资料来源">Topography of the FX Derivatives Market: A View from London <span aria-hidden="true">↗</span></a></h3>
+          <p>区分投机、套保及中介角色，提供交易传导的独立观测。</p><div class="where">核对位置　摘要，约一亿笔交易与对冲流量</div></div></article></section>
+<section class="shelf F" id="s-F5" data-key="F5" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　F5　公共金融</div>
+      <h2>政府能发行多少仍被当作安全资产的债？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=23" target="_blank" rel="noopener">报告第 23 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="F5.1" id="ref-F5.1">
+          <div class="ref-code">F5.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Blanchard</b><span>AER · 2019</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.109.4.1197" target="_blank" rel="noreferrer noopener" title="打开资料来源">Public Debt and Low Interest Rates <span aria-hidden="true">↗</span></a></h3>
+          <p>低安全利率使滚续更可能，同时需考虑被替代资本和风险。</p><div class="where">核对位置　摘要，财政成本和福利成本</div></div></article><article data-kind="工作稿与预印本" data-code="F5.2" id="ref-F5.2">
+          <div class="ref-code">F5.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Kocherlakota</b><span>NBER WP 30409 · 2022</span></div>
+          <h3><a href="https://www.nber.org/papers/w30409" target="_blank" rel="noreferrer noopener" title="打开资料来源">Infinite Debt Rollover in Stochastic Economies <span aria-hidden="true">↗</span></a></h3>
+          <p>其设定中相关比较涉及无限期限零息债收益率。</p><div class="where">核对位置　摘要，随机利率下的期限选择</div></div></article><article data-kind="工作稿与预印本" data-code="F5.3" id="ref-F5.3">
+          <div class="ref-code">F5.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Jiang、Lustig、Van Nieuwerburgh 与 Xiaolan</b><span>NBER 工作稿 · 2022</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w29902/w29902.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Measuring U.S. Fiscal Capacity Using Discounted Cash Flow Analysis <span aria-hidden="true">↗</span></a></h3>
+          <p>用有风险的政府盈余现金流衡量财政空间。</p><div class="where">核对位置　摘要，财政现金流贴现与 GDP 风险溢价</div></div></article><article data-kind="工作稿与预印本" data-code="F5.4" id="ref-F5.4">
+          <div class="ref-code">F5.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Elenev、Landvoigt 与 Van Nieuwerburgh</b><span>NBER WP 34397 · 2025</span></div>
+          <h3><a href="https://www.nber.org/papers/w34397" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Austerity Threshold <span aria-hidden="true">↗</span></a></h3>
+          <p>财政调整方式会改变模型中保持债务安全所需的条件。</p><div class="where">核对位置　引言，美国家庭、中介与财政反应的校准</div></div></article><article data-kind="工作稿与预印本" data-code="F5.5" id="ref-F5.5">
+          <div class="ref-code">F5.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Caballero</b><span>作者工作稿 · 2026-06</span></div>
+          <h3><a href="https://economics.mit.edu/sites/default/files/2026-06/public_debt_safe_rates_Public.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Safe-Debt Laffer Curve <span aria-hidden="true">↗</span></a></h3>
+          <p>财政偿付和金融中介承接风险共同决定安全资产供给。</p><div class="where">核对位置　摘要与引言，吸收滚续风险的金融能力</div></div></article><article data-kind="工作稿与预印本" data-code="F5.6" id="ref-F5.6">
+          <div class="ref-code">F5.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Abel 与 Panageas</b><span>NBER WP 30554 · 2024 修订</span></div>
+          <h3><a href="https://www.nber.org/papers/w30554" target="_blank" rel="noreferrer noopener" title="打开资料来源">Running Primary Deficits Forever in a Dynamically Efficient Economy: Feasibility and Optimality <span aria-hidden="true">↗</span></a></h3>
+          <p>在部分动态有效经济中也可以永久滚续，不能简化为确定性推理。</p><div class="where">核对位置　摘要，随机世代交叠模型</div></div></article></section>
+<section class="shelf S" id="s-S1" data-key="S1" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　S1　统计与计算</div>
+      <h2>信息已经够了，为什么仍然算不出来？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=25" target="_blank" rel="noopener">报告第 25 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="S1.1" id="ref-S1.1">
+          <div class="ref-code">S1.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Berthet 与 Rigollet</b><span>Annals of Statistics · 2013</span><span>arXiv v3 · 2013-09-19</span></div>
+          <h3><a href="https://arxiv.org/pdf/1202.5070" target="_blank" rel="noreferrer noopener" title="打开资料来源">Optimal Detection of Sparse Principal Components in High Dimension <span aria-hidden="true">↗</span></a></h3>
+          <p>区分最优检验的信号门槛与计算可行性。</p><div class="where">核对位置　摘要和检验界，稀疏最大特征值</div></div></article><article data-kind="期刊与会议论文" data-code="S1.2" id="ref-S1.2">
+          <div class="ref-code">S1.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Berthet 与 Rigollet</b><span>COLT · 2013</span></div>
+          <h3><a href="https://proceedings.mlr.press/v30/Berthet13.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Complexity Theoretic Lower Bounds for Sparse Principal Component Detection <span aria-hidden="true">↗</span></a></h3>
+          <p>高效检验的限制依赖平均情形难度假设及具体分布类。</p><div class="where">核对位置　摘要及条件性下界</div></div></article><article data-kind="工作稿与预印本" data-code="S1.3" id="ref-S1.3">
+          <div class="ref-code">S1.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Wein</b><span>综述预印本 · 2025 起</span><span>arXiv v1 · 2025-06-12</span></div>
+          <h3><a href="https://arxiv.org/abs/2506.10748" target="_blank" rel="noreferrer noopener" title="打开资料来源">Computational Complexity of Statistics: New Insights from Low-Degree Polynomials <span aria-hidden="true">↗</span></a></h3>
+          <p>低次多项式下界的用途及其外推到一般算法时的限制。</p><div class="where">核对位置　第 3.4 节及开放问题</div></div></article><article data-kind="期刊与会议论文" data-code="S1.4" id="ref-S1.4">
+          <div class="ref-code">S1.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Jia 与 Vijayaraghavan</b><span>COLT · 2026</span></div>
+          <h3><a href="https://proceedings.mlr.press/v336/jia26a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Low-Degree Method Fails to Predict Robust Subspace Recovery <span aria-hidden="true">↗</span></a></h3>
+          <p>给出低次方法不足而另有多项式时间算法的情形。</p><div class="where">核对位置　摘要，稳健子空间恢复的一个检验特例</div></div></article><article data-kind="工作稿与预印本" data-code="S1.5" id="ref-S1.5">
+          <div class="ref-code">S1.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Mao</b><span>预印本 · 2026-10 修订</span><span>arXiv v2 · 2026-10-28</span></div>
+          <h3><a href="https://arxiv.org/abs/2607.20318" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Polynomial-Time Low-Degree Conjecture is False <span aria-hidden="true">↗</span></a></h3>
+          <p>文稿声称对相应的多项式时间版本给出反例，和已发表的应用反例分开看。</p><div class="where">核对位置　摘要和第 1 节，所指的二元检验猜想</div></div></article><article data-kind="工作稿与预印本" data-code="S1.6" id="ref-S1.6">
+          <div class="ref-code">S1.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Maleki 等</b><span>多人综述预印本 · 2026</span><span>arXiv v2 · 2026-05-24</span></div>
+          <h3><a href="https://arxiv.org/abs/2605.05076" target="_blank" rel="noreferrer noopener" title="打开资料来源">High-Dimensional Statistics: Reflections on Progress and Open Problems <span aria-hidden="true">↗</span></a></h3>
+          <p>更广泛的高维统计问题背景，供比较不同难度证据。</p><div class="where">核对位置　摘要，高维统计挑战与算法障碍</div></div></article></section>
+<section class="shelf S" id="s-S2" data-key="S2" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　S2　因果变量</div>
+      <h2>我们凭什么把某个量叫作原因？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=27" target="_blank" rel="noopener">报告第 27 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="S2.1" id="ref-S2.1">
+          <div class="ref-code">S2.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Rubenstein 等</b><span>UAI · 2017</span></div>
+          <h3><a href="https://proceedings.mlr.press/r15/rubenstein-17a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Causal Consistency of Structural Equation Models <span aria-hidden="true">↗</span></a></h3>
+          <p>微观与宏观层次对相应干预应给出一致的分布预测。</p><div class="where">核对位置　摘要与精确变换定义</div></div></article><article data-kind="期刊与会议论文" data-code="S2.2" id="ref-S2.2">
+          <div class="ref-code">S2.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Locatello 等</b><span>ICML · 2019</span></div>
+          <h3><a href="https://proceedings.mlr.press/v97/locatello19a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations <span aria-hidden="true">↗</span></a></h3>
+          <p>无归纳偏置的无监督解耦通常不唯一，不直接等同于因果图不可识别。</p><div class="where">核对位置　摘要及理论反例</div></div></article><article data-kind="期刊与会议论文" data-code="S2.3" id="ref-S2.3">
+          <div class="ref-code">S2.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Li、Kaba 与 Ravanbakhsh</b><span>AISTATS · 2025</span></div>
+          <h3><a href="https://proceedings.mlr.press/v258/li25g.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">On the Identifiability of Causal Abstractions <span aria-hidden="true">↗</span></a></h3>
+          <p>根据可行的干预子集，刻画可识别的抽象层次。</p><div class="where">核对位置　摘要，干预前后配对和可识别粒度</div></div></article><article data-kind="期刊与会议论文" data-code="S2.4" id="ref-S2.4">
+          <div class="ref-code">S2.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Varici 等</b><span>JMLR · 2025</span></div>
+          <h3><a href="https://jmlr.org/beta/papers/v26/24-0194.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Score-Based Causal Representation Learning: Linear and General Transformations <span aria-hidden="true">↗</span></a></h3>
+          <p>在论文正则条件下，特定硬干预提供恢复信息。</p><div class="where">核对位置　摘要，线性与一般变换的充分条件</div></div></article><article data-kind="工作稿与预印本" data-code="S2.5" id="ref-S2.5">
+          <div class="ref-code">S2.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Lee、Jin 与 Aragam</b><span>预印本 · 2026-03</span><span>arXiv v1 · 2026-03-26</span></div>
+          <h3><a href="https://arxiv.org/abs/2603.25796" target="_blank" rel="noreferrer noopener" title="打开资料来源">Beyond Identifiability: Learning Causal Representations with Few Environments and Finite Samples <span aria-hidden="true">↗</span></a></h3>
+          <p>研究多节点干预、未知目标和对数级环境数下的恢复。</p><div class="where">核对位置　线性模型设定与有限样本界</div></div></article><article data-kind="工作稿与预印本" data-code="S2.6" id="ref-S2.6">
+          <div class="ref-code">S2.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Cao 等</b><span>预印本 · 2026-12</span><span>arXiv v1 · 2026-12-04</span></div>
+          <h3><a href="https://arxiv.org/abs/2612.07642" target="_blank" rel="noreferrer noopener" title="打开资料来源">Logarithmic Interventions Suffice for Nonlinear Causal Representation Learning <span aria-hidden="true">↗</span></a></h3>
+          <p>在可逆与忠实性等条件下讨论多节点干预。尚待独立验证。</p><div class="where">核对位置　摘要，同一对象配对与终端响应条件</div></div></article></section>
+<section class="shelf S" id="s-S3" data-key="S3" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　S3　预测与不确定性</div>
+      <h2>总体有九成把握，哪些人却完全落空？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=29" target="_blank" rel="noopener">报告第 29 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="S3.1" id="ref-S3.1">
+          <div class="ref-code">S3.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Lei 与 Wasserman</b><span>JRSS B · 2014</span></div>
+          <h3><a href="https://www.stat.cmu.edu/~ryantibs/statml/lectures/Lei-Wasserman.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Distribution-Free Prediction Bands for Non-Parametric Regression <span aria-hidden="true">↗</span></a></h3>
+          <p>明确区分边际覆盖、局部覆盖和附加正则性。</p><div class="where">核对位置　条件覆盖的局限与局部预测带</div></div></article><article data-kind="期刊与会议论文" data-code="S3.2" id="ref-S3.2">
+          <div class="ref-code">S3.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Barber、Candès、Ramdas 与 Tibshirani</b><span>Information and Inference · 2021</span></div>
+          <h3><a href="https://www.stat.cmu.edu/~ryantibs/papers/limits.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Limits of Distribution-Free Conditional Predictive Inference <span aria-hidden="true">↗</span></a></h3>
+          <p>无分布限制的精确逐点覆盖，以及覆盖所有大集合的宽度代价。</p><div class="where">核对位置　第 2 节、第 3.1 定理及第 4 节</div></div></article><article data-kind="期刊与会议论文" data-code="S3.3" id="ref-S3.3">
+          <div class="ref-code">S3.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Gibbs、Cherian 与 Candès</b><span>JRSS B · 2025</span></div>
+          <h3><a href="https://academic.oup.com/jrsssb/article/87/4/1100/8058684" target="_blank" rel="noreferrer noopener" title="打开资料来源">Conformal Prediction with Conditional Guarantees <span aria-hidden="true">↗</span></a></h3>
+          <p>限定条件目标后可同时对预定子群给出有限样本保证。</p><div class="where">核对位置　摘要，第 2 节的有限维转移类</div></div></article><article data-kind="期刊与会议论文" data-code="S3.4" id="ref-S3.4">
+          <div class="ref-code">S3.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Braun、Holzmüller、Jordan 与 Bach</b><span>ICML · 2026</span></div>
+          <h3><a href="https://proceedings.mlr.press/v306/braun26c.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Conditional Coverage Diagnostics for Conformal Prediction <span aria-hidden="true">↗</span></a></h3>
+          <p>用分类器发现覆盖偏差。未发现偏差不等于没有偏差。</p><div class="where">核对位置　摘要，按分类风险诊断条件覆盖</div></div></article><article data-kind="工作稿与预印本" data-code="S3.5" id="ref-S3.5">
+          <div class="ref-code">S3.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Colombo</b><span>预印本 · 2026-11</span><span>arXiv v1 · 2026-11-24</span></div>
+          <h3><a href="https://arxiv.org/abs/2611.33023" target="_blank" rel="noreferrer noopener" title="打开资料来源">PAC-style Bounds on the Conditional Validity of Conformal Predictors <span aria-hidden="true">↗</span></a></h3>
+          <p>控制输入分布中坏点的概率，和对每个点给保证有差别。</p><div class="where">核对位置　摘要，概率式界与条件覆盖方差</div></div></article><article data-kind="工作稿与预印本" data-code="S3.6" id="ref-S3.6">
+          <div class="ref-code">S3.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Min、Peng 与 Zou</b><span>预印本 · 2026-12 修订</span><span>arXiv v4 · 2026-12-13</span></div>
+          <h3><a href="https://arxiv.org/abs/2605.11602" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Unified Theory of Conditional Coverage in Conformal Prediction with Applications <span aria-hidden="true">↗</span></a></h3>
+          <p>研究渐近有效和模型选择，须与有限样本无条件限制区分。</p><div class="where">核对位置　摘要，渐近条件覆盖和误差来源</div></div></article></section>
+<section class="shelf S" id="s-S4" data-key="S4" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　S4　选择后推断</div>
+      <h2>看完数据才决定问什么，还能给出多强证据？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=31" target="_blank" rel="noopener">报告第 31 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="S4.1" id="ref-S4.1">
+          <div class="ref-code">S4.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Leeb 与 Pötscher</b><span>Annals of Statistics · 2006</span></div>
+          <h3><a href="https://projecteuclid.org/journals/annals-of-statistics/volume-34/issue-5/Can-one-estimate-the-conditional-distribution-of-post-model-selection/10.1214/009053606000000821.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Can One Estimate the Conditional Distribution of Post-Model-Selection Estimators? <span aria-hidden="true">↗</span></a></h3>
+          <p>某些选择后估计量的条件分布不可一致地估计，限制有具体目标。</p><div class="where">核对位置　摘要、局部极小极大下界</div></div></article><article data-kind="期刊与会议论文" data-code="S4.2" id="ref-S4.2">
+          <div class="ref-code">S4.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Berk、Brown、Buja、Zhang 与 Zhao</b><span>Annals of Statistics · 2013</span><span>arXiv v1 · 2013-06-05</span></div>
+          <h3><a href="https://arxiv.org/pdf/1306.1059" target="_blank" rel="noreferrer noopener" title="打开资料来源">Valid Post-Selection Inference <span aria-hidden="true">↗</span></a></h3>
+          <p>同时推断保护预先界定的线性回归候选族中的模型选择。</p><div class="where">核对位置　摘要，PoSI 构造</div></div></article><article data-kind="期刊与会议论文" data-code="S4.3" id="ref-S4.3">
+          <div class="ref-code">S4.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Andrews、Kitagawa 与 McCloskey</b><span>QJE · 2024</span></div>
+          <h3><a href="https://academic.oup.com/qje/article/139/1/305/7276491" target="_blank" rel="noreferrer noopener" title="打开资料来源">Inference on Winners <span aria-hidden="true">↗</span></a></h3>
+          <p>区分选择过的方案和最佳方案，讨论对赢家的偏差校正和覆盖。</p><div class="where">核对位置　摘要与第 III 节，条件及无条件目标</div></div></article><article data-kind="工作稿与预印本" data-code="S4.4" id="ref-S4.4">
+          <div class="ref-code">S4.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Neufeld、Perry 与 Witten</b><span>综述预印本 · 2026-04</span><span>arXiv v1 · 2026-04-10</span></div>
+          <h3><a href="https://arxiv.org/abs/2604.09779" target="_blank" rel="noreferrer noopener" title="打开资料来源">Inference Conditional on Selection: A Review <span aria-hidden="true">↗</span></a></h3>
+          <p>讨论数据也被用来决定统计问题时的选择性推断。</p><div class="where">核对位置　引言和选择事件条件化</div></div></article><article data-kind="工作稿与预印本" data-code="S4.5" id="ref-S4.5">
+          <div class="ref-code">S4.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Banerjee</b><span>预印本 · 2026-04</span><span>arXiv v1 · 2026-04-29</span></div>
+          <h3><a href="https://arxiv.org/abs/2604.26706" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Leakage Bound for Confidence Sets after Black-Box Selection <span aria-hidden="true">↗</span></a></h3>
+          <p>用推断数据在给定选择前后的分布差异约束平均失覆盖。</p><div class="where">核对位置　摘要，总变差与信息量上界</div></div></article><article data-kind="工作稿与预印本" data-code="S4.6" id="ref-S4.6">
+          <div class="ref-code">S4.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Bakshi、Gao、Gao 与 Panigrahi</b><span>预印本 · 2026-07</span><span>arXiv v1 · 2026-07-20</span></div>
+          <h3><a href="https://arxiv.org/abs/2607.18545" target="_blank" rel="noreferrer noopener" title="打开资料来源">Flexible Inference for Winners with Conditional Validity <span aria-hidden="true">↗</span></a></h3>
+          <p>重新设计筛选规则以权衡选择质量和条件推断。</p><div class="where">核对位置　摘要，适应性指数随机化</div></div></article></section>
+<section class="shelf S" id="s-S5" data-key="S5" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　S5　单条序列预测</div>
+      <h2>只有一条历史，何时能够相信下一次预测？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=33" target="_blank" rel="noopener">报告第 33 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="S5.1" id="ref-S5.1">
+          <div class="ref-code">S5.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Morvai 与 Weiss</b><span>Annals of Probability · 2011</span></div>
+          <h3><a href="https://projecteuclid.org/journals/annals-of-probability/volume-39/issue-3/Nonparametric-sequential-prediction-for-stationary-processes/10.1214/10-AOP576.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Nonparametric Sequential Prediction for Stationary Processes <span aria-hidden="true">↗</span></a></h3>
+          <p>有界平稳遍历过程可控制时间平均误差，全类逐时强相合则有反例。</p><div class="where">核对位置　摘要及引言，时间平均误差与逐时误差</div></div></article><article data-kind="期刊与会议论文" data-code="S5.2" id="ref-S5.2">
+          <div class="ref-code">S5.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Morvai 与 Weiss</b><span>Statistics &amp; Probability Letters · 2005</span></div>
+          <h3><a href="https://math.bme.hu/~morvai/publications/papers/MorvaiWeissStatProbabLett2005ARX.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Limitations on Intermittent Forecasting <span aria-hidden="true">↗</span></a></h3>
+          <p>在全类有效与有限阶马尔可夫情形最终从不弃报之间存在冲突。</p><div class="where">核对位置　摘要和主定理，择时预测的限制</div></div></article><article data-kind="期刊与会议论文" data-code="S5.3" id="ref-S5.3">
+          <div class="ref-code">S5.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Morvai 与 Weiss</b><span>ALEA · 2024</span></div>
+          <h3><a href="https://alea.impa.br/articles/v21/21-42.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Countable Alphabet Stationary Processes with at Least One Memory Word and Intermittent Estimation with Universal Rates <span aria-hidden="true">↗</span></a></h3>
+          <p>在受限过程类上可以取得密度为一的预测时点和收敛率。</p><div class="where">核对位置　摘要及有限阶马尔可夫链特例</div></div></article><article data-kind="期刊与会议论文" data-code="S5.4" id="ref-S5.4">
+          <div class="ref-code">S5.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Han、Jiang 与 Wu</b><span>COLT · 2024</span></div>
+          <h3><a href="https://proceedings.mlr.press/v247/han24a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Prediction from Compression for Models with Infinite Memory, with Applications to Hidden Markov and Renewal Processes <span aria-hidden="true">↗</span></a></h3>
+          <p>针对隐马尔可夫和更新过程给出下一步预测的相对熵风险界。</p><div class="where">核对位置　摘要，压缩冗余和记忆项</div></div></article><article data-kind="工作稿与预印本" data-code="S5.5" id="ref-S5.5">
+          <div class="ref-code">S5.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Wieck-Sosa 与 Shalizi</b><span>预印本 · 2026-11 修订</span><span>arXiv v4 · 2026-11-17</span></div>
+          <h3><a href="https://arxiv.org/abs/2609.38524" target="_blank" rel="noreferrer noopener" title="打开资料来源">Generative Sequence Modeling for Infinite Memory Processes via Predictive States <span aria-hidden="true">↗</span></a></h3>
+          <p>在特定压缩和正则条件下研究无限记忆过程的预测率。</p><div class="where">核对位置　引言，低维预测状态与正则条件</div></div></article></section>
+<section class="shelf F" id="s-L" data-key="L" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　L　股价与企业</div>
+      <h2>如何用中国上市公司调查检验股价反馈？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=75" target="_blank" rel="noopener">报告第 75 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="L.1" id="ref-L.1">
+          <div class="ref-code">L.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bond、Edmans 与 Goldstein</b><span>Annual Review of Financial Economics · 2012</span></div>
+          <h3><a href="https://faculty.washington.edu/apbond/research/annurev-financial-110311-101826.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Real Effects of Financial Markets <span aria-hidden="true">↗</span></a></h3>
+          <p>能预测现金流与能为企业增加有用信息，已有明确的理论区分。</p><div class="where">核对位置　第 343 至 344 页，预测与向实体决策者揭示信息</div></div></article><article data-kind="期刊与会议论文" data-code="L.2" id="ref-L.2">
+          <div class="ref-code">L.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Goldstein</b><span>Review of Finance · 2023</span></div>
+          <h3><a href="https://finance.wharton.upenn.edu/~itayg/Files/informationrealeffect-published.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Information in Financial Markets and Its Real Effects <span aria-hidden="true">↗</span></a></h3>
+          <p>价格既反映又影响实体决策，信息供给的变化可能改变两种效率。</p><div class="where">核对位置　第 3.2 节，市场效率与实体效率</div></div></article><article data-kind="期刊与会议论文" data-code="L.3" id="ref-L.3">
+          <div class="ref-code">L.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Goldstein、Liu 与 Yang</b><span>Journal of Financial Economics · 2026</span></div>
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0304405X26000267" target="_blank" rel="noreferrer noopener" title="打开资料来源">Market Feedback: Evidence from the Horse’s Mouth <span aria-hidden="true">↗</span></a></h3>
+          <p>2019 与 2022 年调查的问题、计数、频率和相关系数。报告中的联合范围为独立推算。</p><div class="where">核对位置　第 2.1、3.2、3.4 节与表 2 的 A、B 部分</div></div></article><article data-kind="数据与官方资料" data-code="L.4" id="ref-L.4">
+          <div class="ref-code">L.4</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>Liu</b><span>数据目录 · Mendeley Data 2026 年 V2</span></div>
+          <h3><a href="https://data.mendeley.com/datasets/s3xyjnvzwm/2" target="_blank" rel="noreferrer noopener" title="打开资料来源">Data and Program for “Market Feedback: Evidence from the Horse’s Mouth” <span aria-hidden="true">↗</span></a></h3>
+          <p>只重算公开回答。问卷全量、商业数据和模拟回归文件与这两份表分开看。</p><div class="where">核对位置　作者说明、Data 中两份匿名子表、SAS-3 与 SAS-8 的题项对应</div></div></article><article data-kind="讲义与报告" data-code="L.5" id="ref-L.5">
+          <div class="ref-code">L.5</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Dobra 与 Fienberg</b><span>CMU 研究报告 · 734</span></div>
+          <h3><a href="https://www.stat.cmu.edu/tr/tr734/tr734.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bounds for Cell Entries in Contingency Tables Induced by Fixed Marginal Totals <span aria-hidden="true">↗</span></a></h3>
+          <p>从多个已知边际表计算内部格子的精确整数上下界，已有成熟研究。</p><div class="where">核对位置　摘要，重叠的边际表与整数界</div></div></article></section>
+<section class="shelf E" id="s-H" data-key="H" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　H　项目竞争</div>
+      <h2>抽签能决定下一笔经费投向哪里吗？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=73" target="_blank" rel="noopener">报告第 73 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="H.1" id="ref-H.1">
+          <div class="ref-code">H.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Dasgupta 与 Maskin</b><span>Economic Journal · 1987</span></div>
+          <h3><a href="https://maskin.scholars.harvard.edu/sites/g/files/omnuum10606/files/maskin/files/the_simple_economics_of_research_portfolios.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Simple Economics of Research Portfolios <span aria-hidden="true">↗</span></a></h3>
+          <p>并行研发有社会价值，赢者独得会改变个人的项目选择。</p><div class="where">核对位置　引言，同时发现与平行研究组合</div></div></article><article data-kind="期刊与会议论文" data-code="H.2" id="ref-H.2">
+          <div class="ref-code">H.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Boudreau、Lacetera 与 Lakhani</b><span>Management Science · 2011</span></div>
+          <h3><a href="https://doi.org/10.1287/mnsc.1110.1322" target="_blank" rel="noreferrer noopener" title="打开资料来源">Incentives and Problem Uncertainty in Innovation Contests: An Empirical Analysis <span aria-hidden="true">↗</span></a></h3>
+          <p>竞争减弱努力激励与并行搜索增加成功机会可能共存。</p><div class="where">核对位置　摘要，9,661 项软件竞赛</div></div></article><article data-kind="讲义与报告" data-code="H.3" id="ref-H.3">
+          <div class="ref-code">H.3</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Ruegg 与 Jordan</b><span>美国能源部背景报告 · 2007</span></div>
+          <h3><a href="https://www1.eere.energy.gov/ba/pba/pdfs/evaluation_methods_r_and_d.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Overview of Evaluation Methods for R&amp;D Programs <span aria-hidden="true">↗</span></a></h3>
+          <p>两次研究分别询问获奖者假想的反事实和落选者真实的后续行为。不能直接相减。</p><div class="where">核对位置　表 2-9 与表 2-10，ATP 资助和落选调查</div></div></article><article data-kind="期刊与会议论文" data-code="H.4" id="ref-H.4">
+          <div class="ref-code">H.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Barnett 等</b><span>Science and Public Policy · 2024</span></div>
+          <h3><a href="https://academic.oup.com/spp/article/51/6/1042/7729313" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Impact of Winning Funding on Researcher Productivity, Results from a Randomized Trial <span aria-hidden="true">↗</span></a></h3>
+          <p>入围后随机分配资金，考察研究者的产出。评价单位不同于一项技术最早被谁实现。</p><div class="where">核对位置　新西兰探索资助的抽签机制和研究者随访</div></div></article><article data-kind="期刊与会议论文" data-code="H.5" id="ref-H.5">
+          <div class="ref-code">H.5</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Baird 等</b><span>Review of Economics and Statistics · 2018</span></div>
+          <h3><a href="https://hsrc.himmelfarb.gwu.edu/sphhs_global_facpubs/615/" target="_blank" rel="noreferrer noopener" title="打开资料来源">Optimal Design of Experiments in the Presence of Interference <span aria-hidden="true">↗</span></a></h3>
+          <p>两阶段随机化能有计划地改变同组其他成员受到处理的状况。</p><div class="where">核对位置　摘要，随机分配组内处理比例</div></div></article><article data-kind="期刊与会议论文" data-code="H.6" id="ref-H.6">
+          <div class="ref-code">H.6</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Royston 与 Parmar</b><span>BMC Medical Research Methodology · 2013</span></div>
+          <h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3922847/" target="_blank" rel="noreferrer noopener" title="打开资料来源">Restricted Mean Survival Time: An Alternative to the Hazard Ratio for the Design and Analysis of Randomized Trials with a Time-to-Event Outcome <span aria-hidden="true">↗</span></a></h3>
+          <p>只借用限定观察期内累计等待时间的统计定义。</p><div class="where">核对位置　方法部分，截断时间期望与曲线面积</div></div></article></section>
+<section class="shelf S" id="s-Y" data-key="Y" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　Y　测量与行动</div>
+      <h2>知道两两记录，怎样减少政策误判？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=71" target="_blank" rel="noopener">报告第 71 页 ↗</a></div>
+      <article data-kind="工作稿与预印本" data-code="Y.1" id="ref-Y.1">
+          <div class="ref-code">Y.1</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Berrett</b><span>预印本 · 2025-06 修订</span><span>arXiv v2 · 2025-06-18</span></div>
+          <h3><a href="https://arxiv.org/abs/2409.05729" target="_blank" rel="noreferrer noopener" title="打开资料来源">Efficient Estimation with Incomplete Data via Generalised ANOVA Decompositions <span aria-hidden="true">↗</span></a></h3>
+          <p>在相应假设下可求线性统计目标的渐近效率界。单靠组合数据降低方差已有系统理论。</p><div class="where">核对位置　摘要与第 1 节，多组局部记录与完整记录</div></div></article><article data-kind="工作稿与预印本" data-code="Y.2" id="ref-Y.2">
+          <div class="ref-code">Y.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Opocher</b><span>预印本 · 2026-05 修订</span><span>arXiv v2 · 2026-05-05</span></div>
+          <h3><a href="https://arxiv.org/abs/2604.07181" target="_blank" rel="noreferrer noopener" title="打开资料来源">Better Measurement or Larger Samples? Data Collection for Policy Learning with Unobserved Heterogeneity <span aria-hidden="true">↗</span></a></h3>
+          <p>测量潜在特征与扩大样本的取舍、最坏风险下的最优设计条件，已有正式研究。</p><div class="where">核对位置　摘要、第 1 节，固定预算下的采集选择</div></div></article><article data-kind="期刊与会议论文" data-code="Y.3" id="ref-Y.3">
+          <div class="ref-code">Y.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Montiel Olea、Qiu 与 Stoye</b><span>Review of Economic Studies · 2026</span></div>
+          <h3><a href="https://doi.org/10.1093/restud/rdag015" target="_blank" rel="noreferrer noopener" title="打开资料来源">Decision Theory for Treatment Choice Problems with Partial Identification <span aria-hidden="true">↗</span></a></h3>
+          <p>所研究的一类高斯问题中，严重部分识别可能带来多条最优随机化规则。</p><div class="where">核对位置　摘要，部分识别与最小最大遗憾</div></div></article></section>
+<section class="shelf X" id="s-G" data-key="G" data-area="X">
+      <div class="chapter-head"><div class="kicker">交叉与数据　/　G　联合记录</div>
+      <h2>哪些参与者需要出现在同一条记录中？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=65" target="_blank" rel="noopener">报告第 65 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="G.1" id="ref-G.1">
+          <div class="ref-code">G.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Arditti、Como 与 Fagnani</b><span>IEEE Transactions on Control of Network Systems · 2024</span></div>
+          <h3><a href="https://iris.polito.it/handle/11583/2982598" target="_blank" rel="noreferrer noopener" title="打开资料来源">On the Separability of Functions and Games <span aria-hidden="true">↗</span></a></h3>
+          <p>函数与策略博弈的最小加法分解已有专门理论。</p><div class="where">核对位置　摘要，最小超图与战略等价</div></div></article><article data-kind="工作稿与预印本" data-code="G.2" id="ref-G.2">
+          <div class="ref-code">G.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Oliehoek、Whiteson 与 Spaan</b><span>作者工作稿 · 2011</span></div>
+          <h3><a href="https://www.st.ewi.tudelft.nl/~mtjspaan/pub/Oliehoek11arxiv.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Exploiting Agent and Type Independence in Collaborative Graphical Bayesian Games <span aria-hidden="true">↗</span></a></h3>
+          <p>在共同收益问题中，用局部收益及相应局部类型概率表示博弈。</p><div class="where">核对位置　第 3.2 节，定义 3.1 及其后说明</div></div></article><article data-kind="期刊与会议论文" data-code="G.3" id="ref-G.3">
+          <div class="ref-code">G.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Jiang 与 Leyton-Brown</b><span>NeurIPS · 2010</span></div>
+          <h3><a href="https://proceedings.neurips.cc/paper/2010/file/847cc55b7032108eee6dd897f3bca8a5-Paper.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bayesian Action-Graph Games <span aria-hidden="true">↗</span></a></h3>
+          <p>用行动图、类型依赖结构与贝叶斯网络表示博弈。</p><div class="where">核对位置　摘要及结构化表示方法</div></div></article><article data-kind="期刊与会议论文" data-code="G.4" id="ref-G.4">
+          <div class="ref-code">G.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Liu、Vuong 与 Xu</b><span>Journal of Econometrics · 2017</span></div>
+          <h3><a href="https://doi.org/10.1016/j.jeconom.2017.08.007" target="_blank" rel="noreferrer noopener" title="打开资料来源">Rationalization and Identification of Binary Games with Correlated Types <span aria-hidden="true">↗</span></a></h3>
+          <p>从选择数据识别相关类型与收益，需要结构或外生信息。</p><div class="where">核对位置　摘要，单调纯策略均衡与外生变动</div></div></article><article data-kind="工作稿与预印本" data-code="G.5" id="ref-G.5">
+          <div class="ref-code">G.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Giglio</b><span>研究稿 · 2014-04</span></div>
+          <h3><a href="https://www.esrb.europa.eu/pub/pdf/other/cds_spreads_2014.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Credit Default Swap Spreads and Systemic Financial Risk <span aria-hidden="true">↗</span></a></h3>
+          <p>单家、两家违约概率相同仍容许不同的多家同时违约风险。这一事实已有金融学先例。</p><div class="where">核对位置　第 3.1 节三家银行示例及后续线性规划</div></div></article><article data-kind="讲义与报告" data-code="G.6" id="ref-G.6">
+          <div class="ref-code">G.6</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Bagchi</b><span>概率论讲义 · 2017</span></div>
+          <h3><a href="https://www.cse.iitd.ac.in/~bagchi/courses/COL202_17-18/2017COL202note-independence.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Mutual Independence, Pairwise Independence and k-wise Independence: Events versus Random Variables <span aria-hidden="true">↗</span></a></h3>
+          <p>低阶独立性与相互独立的基础差别。</p><div class="where">核对位置　第 1 节，各种独立性的定义与限制</div></div></article></section>
+<section class="shelf X" id="s-V" data-key="V" data-area="X">
+      <div class="chapter-head"><div class="kicker">交叉与数据　/　V　信息与效用</div>
+      <h2>保持决策质量的变量合并已做到哪一步？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=51" target="_blank" rel="noopener">报告第 51 页 ↗</a></div>
+      <article data-kind="讲义与报告" data-code="V.1" id="ref-V.1">
+          <div class="ref-code">V.1</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>QuantEcon</b><span>教材讲义</span></div>
+          <h3><a href="https://python.quantecon.org/blackwell_kihlstrom.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Blackwell’s Theorem on Comparing Experiments <span aria-hidden="true">↗</span></a></h3>
+          <p>对所有相应单人决策问题的价值比较，等价于信号的随机变换关系。</p><div class="where">核对位置　第 30 章，定理 30.1</div></div></article><article data-kind="期刊与会议论文" data-code="V.2" id="ref-V.2">
+          <div class="ref-code">V.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Kinney 与 Watson</b><span>PGM · 2020</span></div>
+          <h3><a href="https://proceedings.mlr.press/v138/kinney20a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Causal Feature Learning for Utility-Maximizing Agents <span aria-hidden="true">↗</span></a></h3>
+          <p>已有以保留特定主体最大期望效用为出发点的因果变量合并。</p><div class="where">核对位置　第 4 节，效用相关的因果特征合并</div></div></article><article data-kind="期刊与会议论文" data-code="V.3" id="ref-V.3">
+          <div class="ref-code">V.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Givan、Dean 与 Greig</b><span>Artificial Intelligence · 2003</span></div>
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0004370202003764" target="_blank" rel="noreferrer noopener" title="打开资料来源">Equivalence Notions and Model Minimization in Markov Decision Processes <span aria-hidden="true">↗</span></a></h3>
+          <p>通过指定状态等价条件，减少决策模型规模。</p><div class="where">核对位置　摘要，等价关系与状态缩并</div></div></article><article data-kind="期刊与会议论文" data-code="V.4" id="ref-V.4">
+          <div class="ref-code">V.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Abel、Hershkowitz 与 Littman</b><span>ICML · 2016</span></div>
+          <h3><a href="https://proceedings.mlr.press/v48/abel16.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Near Optimal Behavior via Approximate State Abstraction <span aria-hidden="true">↗</span></a></h3>
+          <p>若干状态抽象标准下已有行为损失界。</p><div class="where">核对位置　摘要，近似聚合与价值损失</div></div></article><article data-kind="期刊与会议论文" data-code="V.5" id="ref-V.5">
+          <div class="ref-code">V.5</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Madaleno、Misra 与 Markham</b><span>CLeaR · 2026</span></div>
+          <h3><a href="https://proceedings.mlr.press/v323/madaleno26b.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Coarsening Causal DAG Models <span aria-hidden="true">↗</span></a></h3>
+          <p>针对有向无环图，在特定干预信息下识别和直接学习较粗的图。</p><div class="where">核对位置　摘要及第 2 节，干预下的图合并</div></div></article><article data-kind="工作稿与预印本" data-code="V.6" id="ref-V.6">
+          <div class="ref-code">V.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Dyer 等</b><span>预印本 · 2025-09</span><span>arXiv v1 · 2025-09-04</span></div>
+          <h3><a href="https://arxiv.org/abs/2509.04296" target="_blank" rel="noreferrer noopener" title="打开资料来源">Using Causal Abstractions to Accelerate Decision-Making in Complex Bandit Problems <span aria-hidden="true">↗</span></a></h3>
+          <p>通过较低成本的抽象环境筛选候选干预，再回到原决策环境。</p><div class="where">核对位置　摘要及跨层决策算法</div></div></article></section>
+<section class="shelf X" id="s-W" data-key="W" data-area="X">
+      <div class="chapter-head"><div class="kicker">交叉与数据　/　W　战略互动</div>
+      <h2>多人会改变行动时，政策比较怎样做？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=52" target="_blank" rel="noopener">报告第 52 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="W.1" id="ref-W.1">
+          <div class="ref-code">W.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Gensbittel 等</b><span>Theoretical Economics · 2022</span></div>
+          <h3><a href="https://onlinelibrary.wiley.com/doi/full/10.3982/TE4782" target="_blank" rel="noreferrer noopener" title="打开资料来源">Value-Based Distance Between Information Structures <span aria-hidden="true">↗</span></a></h3>
+          <p>零和博弈可以比较信息结构所造成的最大价值差。</p><div class="where">核对位置　摘要和引言，所有有界零和博弈的价值差</div></div></article><article data-kind="期刊与会议论文" data-code="W.2" id="ref-W.2">
+          <div class="ref-code">W.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Mishra、Fox 与 Wooldridge</b><span>UAI · 2024</span></div>
+          <h3><a href="https://proceedings.mlr.press/v244/mishra24a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Characterising Interventions in Causal Games <span aria-hidden="true">↗</span></a></h3>
+          <p>干预前后能否改变策略属于模型的一部分。</p><div class="where">核对位置　摘要，策略选择与干预次序</div></div></article><article data-kind="工作稿与预印本" data-code="W.3" id="ref-W.3">
+          <div class="ref-code">W.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Kline 与 Tamer</b><span>预印本 · 2024-10</span><span>arXiv v1 · 2024-10-16</span></div>
+          <h3><a href="https://arxiv.org/abs/2410.12731" target="_blank" rel="noreferrer noopener" title="打开资料来源">Counterfactual Analysis in Empirical Games <span aria-hidden="true">↗</span></a></h3>
+          <p>参数仅部分识别或存在多个均衡时，已有反事实集合推断方法。</p><div class="where">核对位置　摘要，反事实预测分布集合</div></div></article><article data-kind="已撤回" data-code="W.4" id="ref-W.4">
+          <div class="ref-code">W.4</div><div class="reference">
+          <div class="by"><span class="tag withdrawn">已撤回</span><b>Bergemann、Morris 与 Veiel</b><span>已撤回 · 2026-12-12</span><span>arXiv v2 · 2026-12-12</span></div>
+          <h3><a href="https://arxiv.org/abs/2411.09149" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Strategic Topology on Information Structures <span aria-hidden="true">↗</span></a></h3>
+          <p>仅作版本风险记录。作者称证明存在未解决的问题。未使用撤回稿结论。</p><div class="where">核对位置　arXiv 版本历史与作者备注，v2</div></div></article></section>
+<section class="shelf E" id="s-I" data-key="I" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　I　发明提前量</div>
+      <h2>竞争者缺席时，一项创新会迟到多久？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=36" target="_blank" rel="noopener">报告第 36 页 ↗</a></div>
+      <article data-kind="工作稿与预印本" data-code="I.1" id="ref-I.1">
+          <div class="ref-code">I.1</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Jones 与 Summers</b><span>NBER WP 27863 · 2020</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w27863/w27863.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Calculation of the Social Returns to Innovation <span aria-hidden="true">↗</span></a></h3>
+          <p>总量的平均社会回报与单个边际项目带来的新增价值不同。</p><div class="where">核对位置　摘要及扩展，扩散滞后与国际溢出</div></div></article><article data-kind="期刊与会议论文" data-code="I.2" id="ref-I.2">
+          <div class="ref-code">I.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Hill 与 Stein</b><span>JPE · 2025</span></div>
+          <h3><a href="https://www.journals.uchicago.edu/doi/full/10.1086/733398" target="_blank" rel="noreferrer noopener" title="打开资料来源">Scooped! Estimating Rewards for Priority in Science <span aria-hidden="true">↗</span></a></h3>
+          <p>估计发表优先权与引用和职业结果的关系。</p><div class="where">核对位置　摘要，独立研究团队的优先权竞争</div></div></article><article data-kind="期刊与会议论文" data-code="I.3" id="ref-I.3">
+          <div class="ref-code">I.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Hegde、Herkenhoff 与 Zhu</b><span>JPE · 2023</span></div>
+          <h3><a href="https://www.journals.uchicago.edu/doi/10.1086/723636" target="_blank" rel="noreferrer noopener" title="打开资料来源">Patent Publication and Innovation <span aria-hidden="true">↗</span></a></h3>
+          <p>公开时间改变后续引用与研发重叠，可能移动竞争者的完成时点。</p><div class="where">核对位置　引言、第 V 节与结论，美欧同族专利</div></div></article><article data-kind="数据与官方资料" data-code="I.4" id="ref-I.4">
+          <div class="ref-code">I.4</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>Bloom、Jones、Van Reenen 与 Webb</b><span>论文在线附录 · 2019-09</span></div>
+          <h3><a href="https://web.stanford.edu/~chadj/IdeaPFDataAppendix.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Online Appendix to Are Ideas Getting Harder to Find? <span aria-hidden="true">↗</span></a></h3>
+          <p>Gordon、BLS 与 NIPA 的拼接方式，以及对不同投入价格的检验。</p><div class="where">核对位置　第 2、3 节，尤其第 2 页的指标口径与数据年份</div></div></article><article data-kind="数据与官方资料" data-code="I.5" id="ref-I.5">
+          <div class="ref-code">I.5</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>Bloom、Jones、Van Reenen 与 Webb</b><span>AEA 官方存档 · 2020 年 V2</span></div>
+          <h3><a href="https://doi.org/10.3886/E111743V2" target="_blank" rel="noreferrer noopener" title="打开资料来源">Data and Code for Are Ideas Getting Harder to Find? <span aria-hidden="true">↗</span></a></h3>
+          <p>指向发表版本的存档。此次复算取作者网页压缩包，未声称两者逐字节相同。</p><div class="where">核对位置　总项目 DOI，版本登记与作者网页文件分开</div></div></article></section>
+<section class="shelf E" id="s-J" data-key="J" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　J　消息与协调</div>
+      <h2>什么样的消息能帮助市场协调？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=47" target="_blank" rel="noopener">报告第 47 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="J.1" id="ref-J.1">
+          <div class="ref-code">J.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Monderer 与 Samet</b><span>Games and Economic Behavior · 1989</span></div>
+          <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/0899825689900171" target="_blank" rel="noreferrer noopener" title="打开资料来源">Approximating Common Knowledge with Common Beliefs <span aria-hidden="true">↗</span></a></h3>
+          <p>能否用较弱的共同信念逼近共同知识，需要控制彼此对信息的推理。</p><div class="where">核对位置　摘要，共同信念与共同知识</div></div></article><article data-kind="期刊与会议论文" data-code="J.2" id="ref-J.2">
+          <div class="ref-code">J.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Hellwig</b><span>Journal of Economic Theory · 2002</span></div>
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0022053102929479" target="_blank" rel="noreferrer noopener" title="打开资料来源">Public Information, Private Information, and the Multiplicity of Equilibria in Coordination Games <span aria-hidden="true">↗</span></a></h3>
+          <p>公共、私人信息对高阶信念和多重均衡的影响。</p><div class="where">核对位置　摘要，信号精度的相对变化</div></div></article><article data-kind="期刊与会议论文" data-code="J.3" id="ref-J.3">
+          <div class="ref-code">J.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Morris、Oyama 与 Takahashi</b><span>Econometrica · 2024</span></div>
+          <h3><a href="https://economics.mit.edu/sites/default/files/2024-07/paper_105_smallest%20equilibrium%20implementation.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Implementation via Information Design in Binary-Action Supermodular Games <span aria-hidden="true">↗</span></a></h3>
+          <p>存在一个支持结果的均衡、最小均衡实施与全部均衡实施有不同条件。</p><div class="where">核对位置　摘要、引言及补充材料 B.1 的讨论</div></div></article><article data-kind="工作稿与预印本" data-code="J.4" id="ref-J.4">
+          <div class="ref-code">J.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Brooks、Du 与 Haberman</b><span>工作稿 · 2025-07</span></div>
+          <h3><a href="https://benjaminbrooks.net/downloads/bdh_boundedinfo.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Robust Predictions with Bounded Information <span aria-hidden="true">↗</span></a></h3>
+          <p>玩家信息约束可影响允许的行动分布，也可能影响服从约束本身。</p><div class="where">核对位置　摘要及引言，信息上界与可行性</div></div></article></section>
+<section class="shelf S" id="s-K" data-key="K" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　K　干预版本</div>
+      <h2>让同一个量发生变化的不同做法能否合并？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=49" target="_blank" rel="noopener">报告第 49 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="K.1" id="ref-K.1">
+          <div class="ref-code">K.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>VanderWeele 与 Hernán</b><span>Journal of Causal Inference · 2013</span></div>
+          <h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4219328/" target="_blank" rel="noreferrer noopener" title="打开资料来源">Causal Inference Under Multiple Versions of Treatment <span aria-hidden="true">↗</span></a></h3>
+          <p>同一处理的不同版本可以有不同因果效应，要辨明版本如何分配。</p><div class="where">核对位置　关于干预版本和混杂的讨论</div></div></article><article data-kind="期刊与会议论文" data-code="K.2" id="ref-K.2">
+          <div class="ref-code">K.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Knaeble、Lin、Kummerfeld 与 Frank</b><span>Observational Studies · 2026</span></div>
+          <h3><a href="https://experts.umn.edu/en/publications/sensitivity-analysis-of-the-consistency-assumption/" target="_blank" rel="noreferrer noopener" title="打开资料来源">Sensitivity Analysis of the Consistency Assumption <span aria-hidden="true">↗</span></a></h3>
+          <p>针对一致性偏离和隐藏版本，已存在敏感性分析。</p><div class="where">核对位置　摘要，隐藏的处理版本</div></div></article><article data-kind="工作稿与预印本" data-code="K.3" id="ref-K.3">
+          <div class="ref-code">K.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Yoshikawa 与 Kawano</b><span>预印本 · 2026-09 修订</span><span>arXiv v2 · 2026-09-19</span></div>
+          <h3><a href="https://arxiv.org/abs/2601.00287" target="_blank" rel="noreferrer noopener" title="打开资料来源">Identification and Estimation under Multiple Versions of Treatment: Mixture-of-Experts Approach <span aria-hidden="true">↗</span></a></h3>
+          <p>借助混合模型估计未知处理版本的效应，需要模型设定。</p><div class="where">核对位置　摘要及版本特定效应的模型</div></div></article><article data-kind="期刊与会议论文" data-code="K.4" id="ref-K.4">
+          <div class="ref-code">K.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Felekis、Damoulas 与 Giampouras</b><span>ICML · 2026</span></div>
+          <h3><a href="https://proceedings.mlr.press/v306/felekis26a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Distributionally Robust Causal Abstractions <span aria-hidden="true">↗</span></a></h3>
+          <p>训练因果抽象时，已有方法显式处理外生分布偏离。</p><div class="where">核对位置　摘要，外生分布变化与 Wasserstein 不确定集合</div></div></article></section>
+<section class="shelf F" id="s-R" data-key="R" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　R　购债记录</div>
+      <h2>如何逐日核对国债买入计划与交易表？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=37" target="_blank" rel="noopener">报告第 37 页 ↗</a></div>
+      <article data-kind="数据与官方资料" data-code="R.1" id="ref-R.1">
+          <div class="ref-code">R.1</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>购债计划 · 2013-01</span></div>
+          <h3><a href="https://www.newyorkfed.org/markets/tot_operation_schedule_130131.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Tentative Outright Treasury Operation Schedule, January 2013 <span aria-hidden="true">↗</span></a></h3>
+          <p>逐日预计面值区间、证券种类、到期区间和结算日。</p><div class="where">核对位置　18 个操作日</div></div></article><article data-kind="数据与官方资料" data-code="R.2" id="ref-R.2">
+          <div class="ref-code">R.2</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>购债计划 · 2013-02</span></div>
+          <h3><a href="https://www.newyorkfed.org/markets/tot_operation_schedule_130228.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Tentative Outright Treasury Operation Schedule, February 2013 <span aria-hidden="true">↗</span></a></h3>
+          <p>约 440 亿美元的月计划，明确提及上月购入超出原定节奏。</p><div class="where">核对位置　18 个操作日及月初说明</div></div></article><article data-kind="数据与官方资料" data-code="R.3" id="ref-R.3">
+          <div class="ref-code">R.3</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>购债计划 · 2013-03</span></div>
+          <h3><a href="https://www.newyorkfed.org/markets/tot_operation_schedule_130331.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Tentative Outright Treasury Operation Schedule, March 2013 <span aria-hidden="true">↗</span></a></h3>
+          <p>逐日预计面值区间、证券种类、到期区间和结算日。</p><div class="where">核对位置　18 个操作日</div></div></article><article data-kind="数据与官方资料" data-code="R.4" id="ref-R.4">
+          <div class="ref-code">R.4</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>原始交易表 · 2013</span></div>
+          <h3><a href="https://www.newyorkfed.org/medialibrary/media/markets/DFA/tsy_data_2013_q1.xls" target="_blank" rel="noreferrer noopener" title="原始交易表，点击下载 XLS">U.S. Treasury Securities, 2013 Q1 <span aria-hidden="true">↗</span></a></h3>
+          <p>按交易日、面值和证券标识重算。</p><div class="where">核对位置　交易表与定义表</div></div></article><article data-kind="数据与官方资料" data-code="R.5" id="ref-R.5">
+          <div class="ref-code">R.5</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>公告 · 2018-02-20</span></div>
+          <h3><a href="https://www.newyorkfed.org/markets/opolicy/operating_policy_180220" target="_blank" rel="noreferrer noopener" title="打开资料来源">Statement Regarding Treasury Securities Small Value Exercise <span aria-hidden="true">↗</span></a></h3>
+          <p>为测试操作准备情况实施的小额交易。</p><div class="where">核对位置　2 月 22 日操作的授权、目的与上限</div></div></article><article data-kind="数据与官方资料" data-code="R.6" id="ref-R.6">
+          <div class="ref-code">R.6</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>原始交易表 · 2018</span></div>
+          <h3><a href="https://www.newyorkfed.org/medialibrary/media/markets/DFA/tsy_data_2018_q1.xls" target="_blank" rel="noreferrer noopener" title="原始交易表，点击下载 XLS">U.S. Treasury Securities, 2018 Q1 <span aria-hidden="true">↗</span></a></h3>
+          <p>与操作测试公告配对，防止错误编码。</p><div class="where">核对位置　交易表与定义表</div></div></article></section>
+<section class="shelf S" id="s-T" data-key="T" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　T　历史与弃答</div>
+      <h2>哪些关于预测与弃报的思路已有先例？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=39" target="_blank" rel="noopener">报告第 39 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="T.1" id="ref-T.1">
+          <div class="ref-code">T.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Ryabko 与 Monarev</b><span>Journal of Statistical Planning and Inference · 2005</span></div>
+          <h3><a href="https://doi.org/10.1016/j.jspi.2004.02.010" target="_blank" rel="noreferrer noopener" title="打开资料来源">Using Information Theory Approach to Randomness Testing <span aria-hidden="true">↗</span></a></h3>
+          <p>任意固定长度的均匀短块可以与长期依赖共存。只借用统计学背景。</p><div class="where">核对位置　第 3 节，短块分布的构造</div></div></article><article data-kind="期刊与会议论文" data-code="T.2" id="ref-T.2">
+          <div class="ref-code">T.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Ost 与 Takahashi</b><span>JMLR · 2023</span></div>
+          <h3><a href="https://jmlr.org/beta/papers/v24/22-0266.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Sparse Markov Models for High-Dimensional Inference <span aria-hidden="true">↗</span></a></h3>
+          <p>选出稀疏的相关滞后并估计转移概率存在正面结果，需要具体模型条件。</p><div class="where">核对位置　摘要，稀疏滞后和转移混合模型</div></div></article><article data-kind="期刊与会议论文" data-code="T.3" id="ref-T.3">
+          <div class="ref-code">T.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Qiao 与 Valiant</b><span>COLT · 2019</span></div>
+          <h3><a href="https://proceedings.mlr.press/v99/qiao19a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Theory of Selective Prediction <span aria-hidden="true">↗</span></a></h3>
+          <p>选择预测时点与未来窗口并估算统计量，目标不同于当期下一步条件概率。</p><div class="where">核对位置　摘要，预测窗口可选</div></div></article><article data-kind="期刊与会议论文" data-code="T.4" id="ref-T.4">
+          <div class="ref-code">T.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Zaoui、Denis 与 Hebiri</b><span>NeurIPS · 2020</span></div>
+          <h3><a href="https://proceedings.neurips.cc/paper/2020/hash/e8219d4c93f6c55c6b10fe6bfe997c6c-Abstract.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Regression with Reject Option and Application to kNN <span aria-hidden="true">↗</span></a></h3>
+          <p>设定拒答率后，按条件风险决定是否回答已有直接先例。</p><div class="where">核对位置　选择性回归的最优规则</div></div></article><article data-kind="期刊与会议论文" data-code="T.5" id="ref-T.5">
+          <div class="ref-code">T.5</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Neu 与 Zhivotovskiy</b><span>COLT · 2020</span></div>
+          <h3><a href="https://proceedings.mlr.press/v125/neu20a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Fast Rates for Online Prediction with Abstention <span aria-hidden="true">↗</span></a></h3>
+          <p>累计后悔相对专家，不能直接替代单次概率误差。</p><div class="where">核对位置　摘要，专家建议、错分与弃权代价</div></div></article></section>
+<section class="shelf S" id="s-U" data-key="U" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　U　组内风险</div>
+      <h2>怎样检验罕见情形与选择性预测？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=42" target="_blank" rel="noopener">报告第 42 页 ↗</a></div>
+      <article data-kind="讲义与报告" data-code="U.1" id="ref-U.1">
+          <div class="ref-code">U.1</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Wu</b><span>耶鲁大学讲义</span></div>
+          <h3><a href="https://www.stat.yale.edu/~yw562/teaching/it-stats.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Information-Theoretic Methods in High-Dimensional Statistics <span aria-hidden="true">↗</span></a></h3>
+          <p>两点法的平方损失版本。笔记中的条件化推导以此为基础。</p><div class="where">核对位置　讲义第 66 页起，第 10.1 节，定理 10.2，式 (10.3)</div></div></article><article data-kind="期刊与会议论文" data-code="U.2" id="ref-U.2">
+          <div class="ref-code">U.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Jones、Sagawa、Koh、Kumar 与 Liang</b><span>ICLR · 2021</span></div>
+          <h3><a href="https://openreview.net/pdf?id=N0M_4BkQ05i" target="_blank" rel="noreferrer noopener" title="打开资料来源">Selective Classification Can Magnify Disparities Across Groups <span aria-hidden="true">↗</span></a></h3>
+          <p>允许拒答时，总体准确率上升可以伴随群体差距扩大。</p><div class="where">核对位置　摘要与实验，分群准确率</div></div></article><article data-kind="期刊与会议论文" data-code="U.3" id="ref-U.3">
+          <div class="ref-code">U.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Shah 等</b><span>ICML · 2022</span></div>
+          <h3><a href="https://proceedings.mlr.press/v162/shah22a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Selective Regression under Fairness Criteria <span aria-hidden="true">↗</span></a></h3>
+          <p>选择性回归中已有人关注回答率降低、少数群体表现变差的情形。</p><div class="where">核对位置　摘要，分组回归表现</div></div></article><article data-kind="期刊与会议论文" data-code="U.4" id="ref-U.4">
+          <div class="ref-code">U.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Casacuberta 与 Kanade</b><span>NeurIPS · 2025</span></div>
+          <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/3826a7e2a07ee41ca42eaf57ed337df4-Abstract-Conference.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Selective Omniprediction and Fair Abstention <span aria-hidden="true">↗</span></a></h3>
+          <p>可以在给定的损失与群体框架里同时学习回答与弃报策略。</p><div class="where">核对位置　摘要，固定弃报成本和多群体学习</div></div></article><article data-kind="工作稿与预印本" data-code="U.5" id="ref-U.5">
+          <div class="ref-code">U.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Stradiotti 等</b><span>预印本 · 2026-02</span><span>arXiv v1 · 2026-02-04</span></div>
+          <h3><a href="https://arxiv.org/abs/2602.04714" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bounded-Abstention Multi-horizon Time-series Forecasting <span aria-hidden="true">↗</span></a></h3>
+          <p>研究连续未来时间段上的选择，与估计当下下一步概率有别。</p><div class="where">核对位置　摘要，多期预测和选择回答的范围</div></div></article><article data-kind="期刊与会议论文" data-code="U.6" id="ref-U.6">
+          <div class="ref-code">U.6</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Gupta 与 Liu</b><span>Journal of Risk and Financial Management · 2026</span></div>
+          <h3><a href="https://www.mdpi.com/1911-8074/19/8/609" target="_blank" rel="noreferrer noopener" title="打开资料来源">Selective Prediction and the Persistence Illusion: A Diagnostic Decomposition of VIX Regime Classification <span aria-hidden="true">↗</span></a></h3>
+          <p>对比持续性基准与模型在共同回答日期的表现，转换子样本很小。</p><div class="where">核对位置　摘要、表 6，状态持续与切换</div></div></article><article data-kind="工作稿与预印本" data-code="U.7" id="ref-U.7">
+          <div class="ref-code">U.7</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Chen 与 Ma</b><span>预印本 · 2026-12</span><span>arXiv v1 · 2026-12-11</span></div>
+          <h3><a href="https://arxiv.org/abs/2612.18822" target="_blank" rel="noreferrer noopener" title="打开资料来源">When Do Unlabeled States Improve Markov Prediction? <span aria-hidden="true">↗</span></a></h3>
+          <p>预测从平稳分布独立抽取的状态的后继，区别于训练轨迹末端的下一步。</p><div class="where">核对位置　摘要，测试点的抽取方式</div></div></article><article data-kind="讲义与报告" data-code="U.8" id="ref-U.8">
+          <div class="ref-code">U.8</div><div class="reference">
+          <div class="by"><span class="tag ">讲义与报告</span><b>Han 与 Wu</b><span>作者教程</span></div>
+          <h3><a href="https://yanjunhan2021.github.io/paper/BITS.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Next-symbol Prediction from Compression: Statistical and Computational Foundations <span aria-hidden="true">↗</span></a></h3>
+          <p>预测的目标随已观察历史变化，压缩方法能够给出风险界。</p><div class="where">核对位置　摘要、有限记忆和无限记忆模型</div></div></article></section>
+<section class="shelf S" id="s-M" data-key="M" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　M　马尔可夫链</div>
+      <h2>整张转移矩阵与下一步预测有何区别？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=45" target="_blank" rel="noopener">报告第 45 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="M.1" id="ref-M.1">
+          <div class="ref-code">M.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Han、Jana 与 Wu</b><span>IEEE Transactions on Information Theory · 2023</span></div>
+          <h3><a href="https://par.nsf.gov/servlets/purl/10539616" target="_blank" rel="noreferrer noopener" title="打开资料来源">Optimal Prediction of Markov Chains With and Without Spectral Gap <span aria-hidden="true">↗</span></a></h3>
+          <p>谱隙和记忆阶数对相对熵预测风险有影响。对二元高阶情形不能照抄一阶结论。</p><div class="where">核对位置　摘要、定理 2、高阶链讨论</div></div></article><article data-kind="期刊与会议论文" data-code="M.2" id="ref-M.2">
+          <div class="ref-code">M.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Wolfer 与 Kontorovich</b><span>ALT · 2019</span></div>
+          <h3><a href="https://proceedings.mlr.press/v98/wolfer19a.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Minimax Learning of Ergodic Markov Chains <span aria-hidden="true">↗</span></a></h3>
+          <p>估整张转移矩阵的样本代价依赖最小平稳概率与链的混合性质。</p><div class="where">核对位置　摘要，单轨迹学习有限转移矩阵</div></div></article></section>
+<section class="shelf E" id="s-B4" data-key="B4" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　B4　选择与福利</div>
+      <h2>选择改变了，福利就提高了吗？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=53" target="_blank" rel="noopener">报告第 53 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="B4.1" id="ref-B4.1">
+          <div class="ref-code">B4.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bernheim 与 Rangel</b><span>QJE · 2009</span></div>
+          <h3><a href="https://www.rnl.caltech.edu/publications/pdf/bernheim2009.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Beyond Revealed Preference: Choice-Theoretic Foundations for Behavioral Welfare Economics <span aria-hidden="true">↗</span></a></h3>
+          <p>选择不一致时可以保留部分有福利含义的比较。</p><div class="where">核对位置　摘要与定义，无歧义选择关系</div></div></article><article data-kind="工作稿与预印本" data-code="B4.2" id="ref-B4.2">
+          <div class="ref-code">B4.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Bernheim、Kim 与 Taubinsky</b><span>NBER WP 32200 · 2024 起</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w32200/w32200.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Welfare and the Act of Choosing <span aria-hidden="true">↗</span></a></h3>
+          <p>行动本身也会改变福利。文献索引保留实际核对的工作稿。</p><div class="where">核对位置　摘要，再分配实验和选择的心理效用</div></div></article><article data-kind="期刊与会议论文" data-code="B4.3" id="ref-B4.3">
+          <div class="ref-code">B4.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Allcott、Cohen、Morrison 与 Taubinsky</b><span>AER · 2025</span></div>
+          <h3><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20231304" target="_blank" rel="noreferrer noopener" title="打开资料来源">When Do “Nudges” Increase Welfare? <span aria-hidden="true">↗</span></a></h3>
+          <p>平均行为变化不足以确定轻推干预的社会收益。</p><div class="where">核对位置　摘要，税收、传导与选择扭曲的离散程度</div></div></article><article data-kind="期刊与会议论文" data-code="B4.4" id="ref-B4.4">
+          <div class="ref-code">B4.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Lecouteux 与 Mitrouchev</b><span>Economics &amp; Philosophy · 2025 线上版</span></div>
+          <h3><a href="https://www.cambridge.org/core/journals/economics-and-philosophy/article/inferring-welfare-from-inconsistent-choices-how-values-matter/168D2B7BD39EC0B45D4D342BD030AE23" target="_blank" rel="noreferrer noopener" title="打开资料来源">Inferring Welfare from Inconsistent Choices: How Values Matter <span aria-hidden="true">↗</span></a></h3>
+          <p>比较不同福利推论隐含的价值判断。</p><div class="where">核对位置　结论及消费者自主性的讨论</div></div></article></section>
+<section class="shelf E" id="s-B1" data-key="B1" data-area="E">
+      <div class="chapter-head"><div class="kicker">经济学　/　B1　气候与定价</div>
+      <h2>局部天气与全球损害、多维消费者与菜单设计</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=54" target="_blank" rel="noopener">报告第 54 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="B1.1" id="ref-B1.1">
+          <div class="ref-code">B1.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bilal 与 Känzig</b><span>QJE · 2026</span></div>
+          <h3><a href="https://doi.org/10.1093/qje/qjag011" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Macroeconomic Impact of Climate Change: Global Versus Local Temperature <span aria-hidden="true">↗</span></a></h3>
+          <p>全球时间序列与本地天气估计量的差异。</p><div class="where">核对位置　摘要和全球温度冲击设计</div></div></article><article data-kind="工作稿与预印本" data-code="B1.2" id="ref-B1.2">
+          <div class="ref-code">B1.2</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Lemoine、Hausman 与 Shrader</b><span>NBER WP 34348 · 2025</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w34348/w34348.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">A Guide to Climate Damages <span aria-hidden="true">↗</span></a></h3>
+          <p>把天气的当期、滞后与跨地影响区分开。</p><div class="where">核对位置　摘要，跨时空渠道</div></div></article><article data-kind="工作稿与预印本" data-code="B1.3" id="ref-B1.3">
+          <div class="ref-code">B1.3</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Emmerling 等</b><span>IMF WP 26/85 · 2026</span></div>
+          <h3><a href="https://www.elibrary.imf.org/view/journals/001/2026/085/article-A001-en.xml" target="_blank" rel="noreferrer noopener" title="打开资料来源">When Forecasts Meet Reality: Assessing Climate Damage Functions <span aria-hidden="true">↗</span></a></h3>
+          <p>历史预测检验提供约束，不能直接验证世纪末路径。</p><div class="where">核对位置　摘要，预测误差比较</div></div></article><article data-kind="期刊与会议论文" data-code="B1.4" id="ref-B1.4">
+          <div class="ref-code">B1.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Daskalakis、Deckelbaum 与 Tzamos</b><span>Econometrica · 2017</span><span>arXiv v3 · 2017-09-05</span></div>
+          <h3><a href="https://arxiv.org/abs/1409.4150" target="_blank" rel="noreferrer noopener" title="打开资料来源">Strong Duality for a Multiple-Good Monopolist <span aria-hidden="true">↗</span></a></h3>
+          <p>多商品问题已有一般性的最优性判据。</p><div class="where">核对位置　论文摘要与主判据，链接为作者版</div></div></article><article data-kind="工作稿与预印本" data-code="B1.5" id="ref-B1.5">
+          <div class="ref-code">B1.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>McCann、Rankin 与 Zhang</b><span>预印本 · 2026-10 修订</span><span>arXiv v4 · 2026-10-23</span></div>
+          <h3><a href="https://arxiv.org/abs/2412.15505" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Monopolist’s Free Boundary Problem in the Plane <span aria-hidden="true">↗</span></a></h3>
+          <p>在 C¹,¹ 正则条件下，描述指定垄断者模型中一族平面正方形区域的解。</p><div class="where">核对位置　第 4 版摘要，正方形类型域与正则性假设</div></div></article></section>
+<section class="shelf F" id="s-B5" data-key="B5" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　B5　信息生产</div>
+      <h2>价格越有信息，谁还愿意研究？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=55" target="_blank" rel="noopener">报告第 55 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="B5.1" id="ref-B5.1">
+          <div class="ref-code">B5.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Grossman 与 Stiglitz</b><span>AER · 1980</span></div>
+          <h3><a href="https://www.pims.math.ca/files/Grossman_Stiglitz1980.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">On the Impossibility of Informationally Efficient Markets <span aria-hidden="true">↗</span></a></h3>
+          <p>有成本的信息获取使充分揭示的价格与获取激励发生冲突。</p><div class="where">核对位置　第 393 页起，净信息收益与获取成本</div></div></article><article data-kind="期刊与会议论文" data-code="B5.2" id="ref-B5.2">
+          <div class="ref-code">B5.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Gârleanu 与 Pedersen</b><span>Journal of Finance · 2018</span></div>
+          <h3><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.12696" target="_blank" rel="noreferrer noopener" title="打开资料来源">Efficiently Inefficient Markets for Assets and Asset Management <span aria-hidden="true">↗</span></a></h3>
+          <p>知情研究有成本，中介和搜寻摩擦一起影响均衡。</p><div class="where">核对位置　摘要，搜寻基金经理、费用与价格效率</div></div></article><article data-kind="期刊与会议论文" data-code="B5.3" id="ref-B5.3">
+          <div class="ref-code">B5.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Coles、Heath 与 Ringgenberg</b><span>Journal of Financial Economics · 2022</span></div>
+          <h3><a href="https://doi.org/10.1016/j.jfineco.2022.05.007" target="_blank" rel="noreferrer noopener" title="打开资料来源">On Index Investing <span aria-hidden="true">↗</span></a></h3>
+          <p>所研究的指数投资变化减少信息生产，价格信息量未见相应下降。</p><div class="where">核对位置　摘要，搜索、文件访问和分析师报告</div></div></article><article data-kind="工作稿与预印本" data-code="B5.4" id="ref-B5.4">
+          <div class="ref-code">B5.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Corgnet 等</b><span>ESI WP 24-02 · 2024</span></div>
+          <h3><a href="https://digitalcommons.chapman.edu/esi_working_papers/398/" target="_blank" rel="noreferrer noopener" title="打开资料来源">How Does Passive Investing Effect the Informational Efficiency of Prices? <span aria-hidden="true">↗</span></a></h3>
+          <p>实验设计中指数资金提高流动性，但降低信息效率。</p><div class="where">核对位置　校方存档摘要，指数追踪交易实验</div></div></article><article data-kind="期刊与会议论文" data-code="B5.5" id="ref-B5.5">
+          <div class="ref-code">B5.5</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bai、Philippon 与 Savov</b><span>Journal of Financial Economics · 2016</span></div>
+          <h3><a href="https://pages.stern.nyu.edu/asavov/alexisavov/Alexi_Savov_files/BaiPhilipponSavov2016.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Have Financial Markets Become More Informative? <span aria-hidden="true">↗</span></a></h3>
+          <p>可比公司的一年期信息含量相对稳定，中长期有所提高。</p><div class="where">核对位置　发表版摘要与引言，按预测期限比较</div></div></article><article data-kind="工作稿与预印本" data-code="B5.6" id="ref-B5.6">
+          <div class="ref-code">B5.6</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Bai、Philippon 与 Savov</b><span>NBER WP 19728 · 早期稿</span></div>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w19728/revisions/w19728.rev0.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Have Financial Markets Become More Informative? <span aria-hidden="true">↗</span></a></h3>
+          <p>只追踪版本差异，早期总括说法不能代替期刊版的分期限结论。</p><div class="where">核对位置　该 PDF 摘要，与同名发表版对读</div></div></article></section>
+<section class="shelf F" id="s-B2" data-key="B2" data-area="F">
+      <div class="chapter-head"><div class="kicker">金融学　/　B2　金融系统</div>
+      <h2>全市场流动性与风险因子的可重复性</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=56" target="_blank" rel="noopener">报告第 56 页 ↗</a></div>
+      <article data-kind="工作稿与预印本" data-code="B2.1" id="ref-B2.1">
+          <div class="ref-code">B2.1</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Aldasoro、Hüser 与 Kok</b><span>BIS WP 908 · 2020</span></div>
+          <h3><a href="https://www.bis.org/publications/working-paper-908-contagion-accounting" target="_blank" rel="noreferrer noopener" title="打开资料来源">Contagion Accounting <span aria-hidden="true">↗</span></a></h3>
+          <p>抛售引起的共同持仓损失可在压力情景中放大风险。</p><div class="where">核对位置　摘要，直接敞口与共同资产</div></div></article><article data-kind="数据与官方资料" data-code="B2.2" id="ref-B2.2">
+          <div class="ref-code">B2.2</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>英格兰银行</b><span>情景研究 · 2024</span></div>
+          <h3><a href="https://www.bankofengland.co.uk/financial-stability/boe-system-wide-exploratory-scenario-exercise/boe-swes-exercise-final-report" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Bank of England’s System-Wide Exploratory Scenario Exercise Final Report <span aria-hidden="true">↗</span></a></h3>
+          <p>多个机构对融资和资产承接的预期未必能同时满足。</p><div class="where">核对位置　执行摘要，机构行为相互矛盾</div></div></article><article data-kind="期刊与会议论文" data-code="B2.3" id="ref-B2.3">
+          <div class="ref-code">B2.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Pérignon 等</b><span>Review of Financial Studies · 2024</span></div>
+          <h3><a href="https://doi.org/10.1093/rfs/hhae029" target="_blank" rel="noreferrer noopener" title="打开资料来源">Computational Reproducibility in Finance: Evidence from 1,000 Tests <span aria-hidden="true">↗</span></a></h3>
+          <p>相同代码和原始数据的计算复现，与经济规律成立是两件事。</p><div class="where">核对位置　摘要，六个研究问题和 168 支团队</div></div></article><article data-kind="期刊与会议论文" data-code="B2.4" id="ref-B2.4">
+          <div class="ref-code">B2.4</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Akey、Robertson 与 Simutin</b><span>Review of Finance · 2026</span></div>
+          <h3><a href="https://doi.org/10.1093/rof/rfag002" target="_blank" rel="noreferrer noopener" title="打开资料来源">Noisy Factors? The Retroactive Impact of Methodological Changes on the Fama–French Factors <span aria-hidden="true">↗</span></a></h3>
+          <p>历史因子收益会随构造方法变化，影响评价和定价检验。</p><div class="where">核对位置　摘要，数据版本与因子计算方式</div></div></article></section>
+<section class="shelf S" id="s-B6" data-key="B6" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　B6　模型错设</div>
+      <h2>模型设错以后，可以相信后验区间吗？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=57" target="_blank" rel="noopener">报告第 57 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="B6.1" id="ref-B6.1">
+          <div class="ref-code">B6.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Kleijn 与 van der Vaart</b><span>Annals of Statistics · 2006</span></div>
+          <h3><a href="https://projecteuclid.org/journals/annals-of-statistics/volume-34/issue-2/Misspecification-in-infinite-dimensional-Bayesian-statistics/10.1214/009053606000000029.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Misspecification in Infinite-Dimensional Bayesian Statistics <span aria-hidden="true">↗</span></a></h3>
+          <p>在一定条件下，后验集中于最小化相对熵的模型附近。</p><div class="where">核对位置　摘要与后验集中条件</div></div></article><article data-kind="期刊与会议论文" data-code="B6.2" id="ref-B6.2">
+          <div class="ref-code">B6.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Kleijn 与 van der Vaart</b><span>Electronic Journal of Statistics · 2012</span></div>
+          <h3><a href="https://pure.uva.nl/ws/files/1850322/114737_376240.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Bernstein–von Mises Theorem under Misspecification <span aria-hidden="true">↗</span></a></h3>
+          <p>模型错设时，后验形状与抽样不确定性可以不同。</p><div class="where">核对位置　摘要、局部渐近正态性与置信区域</div></div></article><article data-kind="期刊与会议论文" data-code="B6.3" id="ref-B6.3">
+          <div class="ref-code">B6.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Syring 与 Martin</b><span>Biometrika · 2019</span></div>
+          <h3><a href="https://doi.org/10.1093/biomet/asy054" target="_blank" rel="noreferrer noopener" title="打开资料来源">Calibrating General Posterior Credible Regions <span aria-hidden="true">↗</span></a></h3>
+          <p>利用尺度参数和再抽样校准特定可信区域。</p><div class="where">核对位置　摘要，后验尺度和频率覆盖校准</div></div></article><article data-kind="工作稿与预印本" data-code="B6.4" id="ref-B6.4">
+          <div class="ref-code">B6.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Frazier、Drovandi 与 Kohn</b><span>预印本 · 2026-03 修订</span><span>arXiv v3 · 2026-03-10</span></div>
+          <h3><a href="https://arxiv.org/abs/2311.15485" target="_blank" rel="noreferrer noopener" title="打开资料来源">Calibrated Generalized Bayesian Inference <span aria-hidden="true">↗</span></a></h3>
+          <p>以替代更新方法在其条件下校正不确定性。</p><div class="where">核对位置　摘要，一般损失与近似模型的后验调整</div></div></article><article data-kind="工作稿与预印本" data-code="B6.5" id="ref-B6.5">
+          <div class="ref-code">B6.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Jewson</b><span>综述预印本 · 2026-10</span><span>arXiv v1 · 2026-10-08</span></div>
+          <h3><a href="https://arxiv.org/abs/2610.11173" target="_blank" rel="noreferrer noopener" title="打开资料来源">Bayesian Inference under Model Misspecification <span aria-hidden="true">↗</span></a></h3>
+          <p>分开考虑估计目标、损失和不确定性。</p><div class="where">核对位置　摘要，对变分解释及广义贝叶斯方法的整理</div></div></article></section>
+<section class="shelf S" id="s-B3" data-key="B3" data-area="S">
+      <div class="chapter-head"><div class="kicker">统计学　/　B3　学习与污染</div>
+      <h2>过拟合为何能泛化，污染为何让区间变宽？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=58" target="_blank" rel="noopener">报告第 58 页 ↗</a></div>
+      <article data-kind="期刊与会议论文" data-code="B3.1" id="ref-B3.1">
+          <div class="ref-code">B3.1</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Bartlett、Long、Lugosi 与 Tsigler</b><span>PNAS · 2020</span><span>arXiv v3 · 2020-01-29</span></div>
+          <h3><a href="https://arxiv.org/abs/1906.11300" target="_blank" rel="noreferrer noopener" title="打开资料来源">Benign Overfitting in Linear Regression <span aria-hidden="true">↗</span></a></h3>
+          <p>线性问题中某些过拟合可以伴随良好预测表现。</p><div class="where">核对位置　摘要，最小范数插值与协方差有效秩</div></div></article><article data-kind="期刊与会议论文" data-code="B3.2" id="ref-B3.2">
+          <div class="ref-code">B3.2</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Xu 与 Chen</b><span>ICML · 2025</span></div>
+          <h3><a href="https://proceedings.mlr.press/v267/xu25d.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">Rethinking Benign Overfitting in Two-Layer Neural Networks <span aria-hidden="true">↗</span></a></h3>
+          <p>噪声生成条件对两层网络结论很重要。</p><div class="where">核对位置　摘要，特征和噪声异质性</div></div></article><article data-kind="期刊与会议论文" data-code="B3.3" id="ref-B3.3">
+          <div class="ref-code">B3.3</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Luo 与 Gao</b><span>Annals of Statistics · 2026</span><span>arXiv v2 · 2025-06-03</span></div>
+          <h3><a href="https://arxiv.org/abs/2410.22647" target="_blank" rel="noreferrer noopener" title="打开资料来源">Adaptive Robust Confidence Intervals <span aria-hidden="true">↗</span></a></h3>
+          <p>未知污染程度可能使诚实的自适应区间显著变宽。</p><div class="where">核对位置　摘要，高斯均值和未知污染比例，链接为作者版</div></div></article><article data-kind="工作稿与预印本" data-code="B3.4" id="ref-B3.4">
+          <div class="ref-code">B3.4</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>Diakonikolas 等</b><span>预印本 · 2026-10</span><span>arXiv v1 · 2026-10-11</span></div>
+          <h3><a href="https://arxiv.org/abs/2610.15723" target="_blank" rel="noreferrer noopener" title="打开资料来源">Adaptive Robust Confidence Sets in High Dimensions <span aria-hidden="true">↗</span></a></h3>
+          <p>高维最优直径与统计查询框架内的限制。</p><div class="where">核对位置　摘要，高维高斯和统计查询模型</div></div></article></section>
+<section class="shelf X" id="s-D" data-key="D" data-area="X">
+      <div class="chapter-head"><div class="kicker">交叉与数据　/　D　数据入口</div>
+      <h2>公开数据究竟能验证到哪一步？</h2><a class="pdf" href="什么问题值得研究十年.pdf#page=59" target="_blank" rel="noopener">报告第 59 页 ↗</a></div>
+      <article data-kind="数据与官方资料" data-code="D.1" id="ref-D.1">
+          <div class="ref-code">D.1</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>USDA ERS</b><span>官方数据目录</span></div>
+          <h3><a href="https://www.ers.usda.gov/data-products/agricultural-productivity-in-the-united-states" target="_blank" rel="noreferrer noopener" title="打开资料来源">Agricultural Productivity in the United States <span aria-hidden="true">↗</span></a></h3>
+          <p>美国农业产出、投入和全要素生产率指数。</p><div class="where">核对位置　National Tables，表 1</div></div></article><article data-kind="数据与官方资料" data-code="D.2" id="ref-D.2">
+          <div class="ref-code">D.2</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>USDA ERS</b><span>官方数据目录</span></div>
+          <h3><a href="https://ers.usda.gov/data-products/agricultural-and-food-research-and-development-expenditures-in-the-united-states" target="_blank" rel="noreferrer noopener" title="打开资料来源">Agricultural and Food Research and Development Expenditures in the United States <span aria-hidden="true">↗</span></a></h3>
+          <p>数据年份因分项而异，需留意合作研发的重复计数修正。</p><div class="where">核对位置　公共、私人研发分项与 2025 年更正记录</div></div></article><article data-kind="数据与官方资料" data-code="D.3" id="ref-D.3">
+          <div class="ref-code">D.3</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>USPTO</b><span>官方数据目录</span></div>
+          <h3><a href="https://www.uspto.gov/ip-policy/economic-research/research-datasets/patent-claims-research-dataset" target="_blank" rel="noreferrer noopener" title="打开资料来源">Patent Claims Research Dataset <span aria-hidden="true">↗</span></a></h3>
+          <p>专利权利要求文本和结构入口，不能代表全部发明。</p><div class="where">核对位置　授权与公开申请的年份范围</div></div></article><article data-kind="数据与官方资料" data-code="D.4" id="ref-D.4">
+          <div class="ref-code">D.4</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>国家统计局、科学技术部、财政部</b><span>官方统计 · 2025</span></div>
+          <h3><a href="https://www.stats.gov.cn/sj/zxfb/202509/t20250929_1961429.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">2024 年全国科技经费投入统计公报 <span aria-hidden="true">↗</span></a></h3>
+          <p>分行业规上工业企业研发和地区研发经费的统计边界。</p><div class="where">核对位置　附表 1 和附表 2</div></div></article><article data-kind="工作稿与预印本" data-code="D.5" id="ref-D.5">
+          <div class="ref-code">D.5</div><div class="reference">
+          <div class="by"><span class="tag draft">工作稿与预印本</span><b>D’Amico 与 King</b><span>FEDS 2010-52 · 2010 稿</span></div>
+          <h3><a href="https://www.federalreserve.gov/Pubs/feds/2010/201052/201052pap.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">Flow and Stock Effects of Large-Scale Treasury Purchases <span aria-hidden="true">↗</span></a></h3>
+          <p>2009 年美国国债操作，日内或操作日变化与持续效应的口径不同。</p><div class="where">核对位置　摘要及操作日与存量效应区分</div></div></article><article data-kind="数据与官方资料" data-code="D.6" id="ref-D.6">
+          <div class="ref-code">D.6</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>纽约联储</b><span>官方数据目录</span></div>
+          <h3><a href="https://www.newyorkfed.org/markets/omo_transaction_data" target="_blank" rel="noreferrer noopener" title="打开资料来源">Historical Transaction Data <span aria-hidden="true">↗</span></a></h3>
+          <p>逐笔金额是面值，不能当作市值。2010 年 7 月 22 日起。</p><div class="where">核对位置　U.S. Treasury Securities，字段与起始日</div></div></article><article data-kind="数据与官方资料" data-code="D.7" id="ref-D.7">
+          <div class="ref-code">D.7</div><div class="reference">
+          <div class="by"><span class="tag ">数据与官方资料</span><b>中国人民银行</b><span>官方报告 · 2024</span></div>
+          <h3><a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/5347949/afbfa5df25ee45889d916a2819b60a43/2024110815410752868.pdf" target="_blank" rel="noreferrer noopener" title="打开资料来源">中国货币政策执行报告，2024 年第三季度 <span aria-hidden="true">↗</span></a></h3>
+          <p>核对净买入、操作与结果公布的时间口径。</p><div class="where">核对位置　正文第 10 页，国债买卖</div></div></article><article data-kind="期刊与会议论文" data-code="D.8" id="ref-D.8">
+          <div class="ref-code">D.8</div><div class="reference">
+          <div class="by"><span class="tag ">期刊与会议论文</span><b>Fleming、Liu、Podjasek 与 Schurmeier</b><span>纽约联储 Economic Policy Review · 2022</span></div>
+          <h3><a href="https://www.newyorkfed.org/research/epr/2022/epr_2022_mfp_fleming.html" target="_blank" rel="noreferrer noopener" title="打开资料来源">The Federal Reserve’s Market Functioning Purchases <span aria-hidden="true">↗</span></a></h3>
+          <p>旨在恢复市场运转的操作与常态资产购买的机制可能不同。</p><div class="where">核对位置　摘要及 2020 年市场环境</div></div></article></section>
+</main>
+<footer>本索引根据研究主题有目的地选取来源，无法穷尽所有语言、期刊和工作论文。版本信息反映本次核对时间。部分页面可能要求机构访问。XLS 链接指向纽约联储的原始交易表。</footer>
+<a href="#top" class="return" id="back" hidden>↑ 顶部</a>
+<script>
+const byId=id=>document.getElementById(id);
+const normal=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const groups=Array.from(document.querySelectorAll('section.shelf')).map(section=>{
+ const heading=section.querySelector('.chapter-head').innerText;
+ const refs=Array.from(section.querySelectorAll('article')).map(item=>({item,text:normal(heading+' '+item.innerText+' '+item.querySelector('a').href)}));
+ return {section,refs};
+});
+const buttons=Array.from(document.querySelectorAll('[data-scope]'));
+const search=byId('search'), topic=byId('topic'), type=byId('type');
+let scope='';
+function update(){
+ const terms=normal(search.value.trim()).split(/\s+/).filter(Boolean);
+ let total=0;
+ for(const {section,refs} of groups){
+  const show=(!scope||section.dataset.area===scope)&&(!topic.value||topic.value===section.dataset.key);
+  let found=0;
+  for(const {item,text} of refs){
+   const ok=show&&(!type.value||type.value===item.dataset.kind)&&terms.every(q=>/^[a-z]\d?\.\d+$/.test(q)?q===item.dataset.code.toLowerCase():text.includes(q));
+   item.hidden=!ok;
+   if(ok)found++;
+  }
+  section.hidden=!found;
+  total+=found;
+ }
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)));
+ byId('resultcount').textContent=total+' / 184 条';
+ byId('empty').hidden=!!total;
+}
+search.addEventListener('input',update);
+topic.addEventListener('change',()=>{if(topic.value)scope='';update()});
+type.addEventListener('change',update);
+buttons.forEach(b=>b.addEventListener('click',()=>{scope=b.dataset.scope;topic.value='';update()}));
+byId('reset').onclick=()=>{scope='';topic.value='';type.value='';search.value='';update();search.focus()};
+addEventListener('scroll',()=>{byId('back').hidden=window.scrollY<340},{passive:true});
+const H=byId('h'),S=byId('s'), dec=x=>(x/100).toFixed(2);
+function game(){
+ const h=Number(H.value),s=Number(S.value),lo=25-2*h,hi=150+2*h,ok=lo<=s&&s<=hi;
+ byId('hh').textContent=dec(h);byId('ss').textContent=dec(s);
+ byId('result').textContent=ok?'这条计划可以成为均衡。':(s<lo?'这条计划无法成为均衡，好条件者也会想退出。':'这条计划无法成为均衡，差条件者也会想参加。');
+ byId('values').textContent='好条件下的参加净收益为 '+dec(s-lo)+'，差条件下为 '+dec(s-hi)+'。可支持该计划的净补贴范围为 ['+dec(lo)+', '+dec(hi)+']。';
+ byId('window').style.left=Math.max(0,lo/2)+'%';byId('window').style.width=(hi-Math.max(0,lo))/2+'%';byId('point').style.left=(s/2)+'%';
+ byId('risktext').textContent=s>190?'在给定范围内，没有任何 h 能支持该计划。':s>=15&&s<=160?'在给定范围内，所有 h 都能支持该计划。':('在给定范围内，是否可行取决于三方记录。h 至少要达到 '+(Math.max(25-s,s-150)/200).toFixed(3)+'。');
+}
+H.oninput=S.oninput=game;
+byId('citya').onclick=()=>{H.value=5;game()};byId('cityb').onclick=()=>{H.value=20;game()};
+byId('playreset').onclick=()=>{H.value=5;S.value=10;game()};
+byId('cause').onchange=()=>{
+ const kind=byId('cause').value;
+ let n=0;
+ document.querySelectorAll('.q').forEach(node=>{node.hidden=!!kind&&node.dataset.cause!==kind;if(!node.hidden)n++});
+ byId('qc').textContent=n+' 项';
+};
+document.querySelectorAll('.locate').forEach(b=>b.onclick=()=>{
+ scope='';type.value='';search.value='';topic.value=b.dataset.k;
+ update();byId('start').open=false;
+ topic.focus({preventScroll:true});byId('filters').scrollIntoView();
+});
+const law=[[3320,2496,2193,1183,1539,811,829,457,627,464,625],[4420,3553,3038,1519,2376,1110,1085,676,881,679,877]];
+const years=['19','22'],reasons=['三项都选','学习、融资','学习、压力','融资、压力','只选学习','只选融资','只选压力','三项都没选'];
+const survey=(preset=0)=>{
+ const rows=[],pct=[],totals=[];
+ law.forEach(([n,a,b,d,ab,ad,bd,low,high,subLow,subHigh],i)=>{
+  const key=years[i],slider=byId('xx'+key),extra=byId('extra').checked;
+  slider.min=extra?subLow:low;slider.max=extra?subHigh:high;
+  if(preset)slider.value=(preset>0)===(i===0)?slider.min:slider.max;
+  const x=Math.max(+slider.min,Math.min(+slider.max,+slider.value));
+  pct.push(100*x/n);totals.push(n);
+  byId('out'+key).textContent=x+' 家  ·  '+pct[i].toFixed(2)+'%';
+  byId('min'+key).textContent=slider.min+' 家';byId('max'+key).textContent=slider.max+' 家';
+  rows.push([x,ab-x,ad-x,bd-x,a-ab-ad+x,b-ab-bd+x,d-ad-bd+x,n-a-b-d+ab+ad+bd-x]);
+ });
+ const delta=pct[1]-pct[0],diff=Math.abs(delta).toFixed(3);
+ byId('flip').textContent='在这组相容的回答中，三项同选比例'+(delta===0?'持平':(delta>0?'上升':'下降')+' '+diff+' 个百分点')+'。换一种组合，方向可以反过来。';
+ byId('array').innerHTML=reasons.map((title,j)=>'<tr><th scope="row">'+title+'</th>'+rows.map((r,i)=>'<td style="--size:'+100*r[j]/totals[i]+'%">'+r[j].toLocaleString('en-US')+'</td>').join('')+'</tr>').join('');
+};
+byId('xx19').oninput=byId('xx22').oninput=byId('extra').onchange=()=>survey();
+byId('rise').onclick=()=>survey(1);byId('fall').onclick=()=>survey(-1);
+survey(1);
+game();update();
+</script>
+</body></html>

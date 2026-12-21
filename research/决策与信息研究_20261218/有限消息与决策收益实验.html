@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>有限消息与决策收益 · 交互计算</title>
+<style>
+:root{--ink:#163243;--deep:#073a43;--muted:#516879;--paper:#f5f6f3;--teal:#006d60;--pale:#e6f2ed;--border:#d7e0dd;--warm:#a64219;--blue:#415d9c;--num:'Cascadia Mono','Consolas',monospace;--head:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--paper);color:var(--ink);font:15px/1.66 var(--head);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,figure,ul{margin:0}
+a,button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--border);background:#fff;border-radius:7px}
+button:hover{border-color:#7da298;color:#00584c}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #c7610c;outline-offset:3px}
+header{background:var(--deep);color:#fff}
+header>div,main,footer{max-width:1224px;margin:0 auto;padding-left:30px;padding-right:30px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:27px;padding-bottom:29px}
+small,.micro{font-size:.81rem;letter-spacing:.03em}
+.kicker{font:600 .82rem var(--head);letter-spacing:.17em;color:#baddd5;display:flex;align-items:center;gap:12px}
+.mark{display:inline-flex;align-items:flex-end;gap:4px;height:18px}
+.mark i{width:6px;height:7px;background:#a5e9cb;border-radius:3px 3px 1px 1px}.mark i:nth-child(2){height:12px}.mark i:last-child{height:17px}
+h1{font-size:clamp(1.73rem,3vw,2.22rem);font-weight:700;line-height:1.32;letter-spacing:.045em;margin:11px 0 0}
+header p{color:#cce0e0;text-align:right;font-size:.87rem;line-height:1.9}
+header b{color:#fff;font-size:.9rem;letter-spacing:.075em}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:21px 0;gap:8px}
+nav button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.96rem;font-weight:650;border-radius:8px;white-space:nowrap}
+nav button span{color:var(--muted);font:500 .83rem var(--num)}
+nav button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+nav button[aria-pressed=true] span{color:#c1f0e2}
+.box{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 3px 9px rgba(20,49,53,.025)}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+aside{padding:20px 21px 19px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+h2,h3{font-weight:700;line-height:1.55}
+h2{font-size:1.38rem;letter-spacing:.012em}
+h3{font-size:1.022rem}
+#reset{padding:5px 9px;font-size:.81rem;line-height:1.35;background:#fff}
+.slider{display:block;margin:21px 0 6px}
+.slider[hidden],.scenario[hidden]{display:none}
+.slider>span{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+label b{font-size:.93rem}
+output{font-family:var(--num);font-size:1.07rem;line-height:1.5;font-weight:650;color:var(--teal)}
+input[type=range]{width:100%;display:block;accent-color:var(--teal);margin:6px 0 0;cursor:pointer;height:27px}
+input[type=range]:disabled{cursor:default;opacity:.55}
+.bounds{color:var(--muted);font-size:.77rem}
+.picks{display:flex;gap:7px;margin:9px 0 0;flex-wrap:wrap}
+.picks button{font-size:.806rem;padding:5px 9px;min-height:33px;flex-grow:1}
+.picks button[aria-pressed=true]{background:var(--pale);border-color:#7bbcaf;color:#074f44;font-weight:600}
+.presets{margin-top:21px;padding-top:17px;border-top:1px solid var(--border)}
+.presets>span,.tag{color:var(--muted);font-size:.81rem;font-weight:600;letter-spacing:.055em}
+#about{font-size:.865rem;line-height:1.83;color:var(--muted);padding-top:18px}
+article{padding:25px 27px;min-width:0}
+article .titleline{display:flex;gap:18px;justify-content:space-between;align-items:flex-start}
+#source{flex-shrink:0;color:var(--teal);font-size:.79rem;padding-top:5px;text-align:right}
+#summary{font-size:.93rem;color:var(--muted);margin-top:5px}
+.results{display:grid;grid-template-columns:1.13fr 1fr 1fr;gap:10px;margin:21px 0}
+.result{border:1px solid var(--border);border-radius:9px;padding:13px 15px;background:#fbfcfb}
+.result:first-child{background:var(--pale);border-color:#c9e4d8}
+.result:first-child strong{color:var(--teal)}
+.result[role=alert]{background:#fff2e9;border-color:#f1d9ce}.result[role=alert] strong{color:var(--warm)}
+.result span{display:block;color:var(--muted);font-size:.855rem;font-weight:590}
+.result strong{display:block;line-height:1.42;font:650 clamp(1.1rem,2.28vw,1.79rem)/1.5 var(--num);letter-spacing:-.035em;margin:4px 0 3px;overflow-wrap:anywhere}
+.result strong.txt{font-family:var(--head);font-size:1.31rem;letter-spacing:.02em;line-height:1.87}
+.result small{font-size:.775rem;letter-spacing:0;color:var(--muted)}
+figure{margin:3px 0 19px}
+#plot{width:100%;line-height:0}
+#plot svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--head)}
+#legend{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:2px;margin-top:5px}
+#legend span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.813rem}
+#legend i{display:inline-block;width:18px;border-top:3px solid}
+#legend .dots{border-top-style:dashed}
+figcaption{line-height:1.75;color:var(--muted);font-size:.842rem}
+.axislabel{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.78rem;padding:1px 0 2px}
+#take{font-size:.93rem;border-left:3px solid var(--teal);padding:10px 14px;line-height:1.9;background:#f1f7f5}
+#take em{font-weight:650;font-style:normal;color:#005f52}
+#take.warn{border-color:var(--warm);background:#fff6ef}
+#take.warn em{color:var(--warm)}
+details{padding:16px 0 0;margin-top:17px;border-top:1px solid var(--border)}
+summary{cursor:pointer;font-weight:650;color:#234959;list-style:none;font-size:.94rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';font-size:1.2rem;color:var(--teal)}
+details[open] summary:after{content:'－'}
+#method{font-size:.891rem;line-height:1.9;padding:9px 0 3px}
+#method p+p{margin-top:10px}
+#method code{white-space:normal;font: 1em/1.6 var(--num);background:#edf3f4;padding:1px 4px;color:var(--deep);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:13px;font-size:.89rem}
+th{color:var(--muted);font-weight:600;font-size:.86rem}
+td,th{padding:8px 9px;border-bottom:1px solid #e6ecea}
+td:first-child,th:first-child{text-align:left}
+tr.hot{background:var(--pale);color:#005b50;font-weight:650}
+footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);padding-top:19px;padding-bottom:26px;font-size:.807rem}
+footer span:last-child{text-align:right}
+@media(max-width:980px){header>div,main,footer{padding-left:20px;padding-right:20px}.layout{grid-template-columns:251px minmax(0,1fr);gap:13px}nav{gap:5px}nav button{gap:6px;font-size:.89rem}article{padding:20px}aside{padding:17px}.result{padding:11px 9px}.result span{font-size:.8rem}.results{gap:6px}article .titleline{display:block}#source{text-align:left;margin-bottom:0;padding:0}header>div{padding-top:20px;padding-bottom:22px}}
+@media(max-width:770px){
+  .layout{display:flex;flex-direction:column;gap:14px}
+  .box{width:100%;min-width:0}
+  aside{padding:14px 17px 15px}
+  #controls{display:grid;grid-template-columns:1fr 1fr;gap:0 19px}
+  #controls .slider{margin:14px 0 0;min-width:0}
+  #about{padding-top:10px;font-size:.835rem}
+  nav{grid-template-columns:repeat(3,1fr);margin:14px 0;gap:7px}
+  nav button{min-height:44px}
+  .presets{margin-top:13px;padding-top:9px;display:flex;align-items:center;gap:12px}.presets>span{white-space:nowrap}.presets .picks{margin:0;flex-grow:1}
+  .result strong{font-size:1.48rem}.results{margin:17px 0}.picks button{font-size:.83rem}
+  header p{display:none}h1{margin-top:7px}header>div{padding-top:19px;padding-bottom:20px}
+}
+@media(max-width:510px){
+ header>div,main,footer{padding-left:12px;padding-right:12px}header>div{padding-left:18px}
+ article{padding:16px 13px 18px}
+ h2{font-size:1.20rem}.kicker{font-size:.765rem}
+ nav button{padding:7px 2px;gap:5px;font-size:.89rem}
+ nav button span{font-size:.727rem}
+ .slider>span:first-child{display:block}.slider>span output{display:block;font-size:1.06rem}
+ #controls .slider{margin-top:12px}
+ .result:first-child{grid-column:1/-1}.results{grid-template-columns:1fr 1fr}
+ .result{padding:10px 12px}.result strong{margin:2px 0}
+ .result:first-child strong{font-size:1.76rem}
+ .result strong.txt{font-size:1.33rem}
+ label b{font-size:.885rem}
+ .presets>span{display:none}
+ .presets .picks{gap:6px}.presets button{padding:6px}
+ #take{font-size:.89rem;padding:9px 11px}
+ td,th{padding:7px 4px;font-size:.78rem}
+ #legend{gap:4px 12px}
+ footer{display:block}footer span{display:block;margin-bottom:4px}footer span:last-child{text-align:left}
+}
+@media(max-width:360px){nav button span{display:none}#controls{gap:0 12px}label b{font-size:.82rem}.result strong{font-size:1.1rem}.picks button{font-size:.76rem}.result small{font-size:.73rem}}
+@media print{body,html{background:white}header{background:none;color:var(--ink)}header .kicker{color:var(--teal)}header p,nav,.presets,#reset,.bounds,input{display:none!important}.layout{display:block}aside{break-inside:avoid}#controls{display:flex;gap:15px;flex-wrap:wrap}#controls label{margin:0}article{border:none}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><div><div class="kicker"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>决策与信息研究　/　交互计算</div>
+<h1>有限消息与决策收益</h1></div>
+<p><b>六个可复算的模型</b><br>独立运行　·　不收集或上传数据</p></div></header>
+<main>
+<nav aria-label="选择决策问题"></nav>
+<div class="layout">
+<aside class="box" aria-label="参数设置">
+<div class="line"><h3>调整参数</h3><button type="button" id="reset">恢复示例</button></div>
+<div id="controls"></div>
+<div class="presets"><span>对照算例</span><div class="picks" id="presets"></div></div>
+<div id="about"></div>
+</aside>
+<article class="box" aria-labelledby="question">
+<div class="titleline"><h2 id="question"></h2><div id="source"></div></div>
+<p id="summary"></p>
+<div id="numbers" class="results" aria-live="polite" aria-atomic="true"></div>
+<figure><div class="axislabel"><span id="axisy"></span><span id="axisx"></span></div>
+<div id="plot"></div><div id="legend"></div><figcaption id="caption"></figcaption></figure>
+<div id="take"></div>
+<details id="proof"><summary>计算依据与适用范围</summary><div id="method"></div></details>
+</article>
+</div>
+<noscript>交互计算需要在浏览器中启用本地 JavaScript。</noscript>
+</main>
+<footer><span>研究工作稿　·　2026 年 12 月　·　算例均为模型生成</span><span>默认使用自然对数，条件命中页换算为比特。显示数值经过舍入。</span></footer>
+<script>
+/* Deterministic scalar calculations for the offline research companion. */
+const Model = (() => {
+  'use strict';
+  const log = Math.log, log1p = Math.log1p, ln2 = Math.LN2;
+  function zero(f,lo,hi,rounds=70) {
+    for(let j=0;j<rounds;j++){
+      const m=(lo+hi)/2;
+      if(m===lo || m===hi) break;
+      if(f(m)<0) lo=m; else hi=m;
+    }
+    return (lo+hi)/2;
+  }
+  function psi(x) {
+    if(x<=-1) return 1;
+    if(Math.abs(x)<0.0005)
+      return x*x*(.5-x*(1/6-x*(1/12-x*(1/20-x*(1/30-x/42)))));
+    return (1+x)*log1p(x)-x;
+  }
+  const H=(m,y)=>psi(y)+(m-1)*psi(-y/(m-1));
+  function F(m,b) {
+    if(b<=0)return 0;
+    if(b>=m*log(m))return m-1;
+    return zero(x=>H(m,x)-b,0,m-1);
+  }
+  const B=c=>zero(x=>psi(x)-c,0,3*(c+Math.sqrt(c)));
+  function guarantee(c){return F(2,c)/B(c)}
+  function guess(n,k,b) {
+    const v=(1-1/n)/n, c=b/v, value=F(k,n*b)/n, full=F(n,n*b)/n;
+    return {n,k,b,v,c,value,full,ret:value/full,lower:guarantee(c),
+            local:Math.sqrt(n/(n-1)*(k-1)/k),sat:k*log(k)/n};
+  }
+  function offset(c,k,lambda,scale=1) {
+    // Non-tied version. If the default has positive payoff the closed
+    // form need not hold. Doubling n also supplies an adverse example.
+    let n=Math.ceil(c*k)*scale;
+    let d,e,L,A,base;
+    for(let j=0;j<32;j++){
+      d=(c*(1-1/n)-n*log1p(1/(n-1)))/(n*log(n));
+      e=1/(n*n);
+      L=1+e*(1-d);A=(1+d)*(1-1/n);
+      base=e*(d-1+lambda*A/L);
+      if(base<0)break;
+      n*=2;
+    }
+    const v=e*A/(L*L),b=c*v;
+    const val=m=>e*(1+(m-1)*d-lambda*A/L)/L;
+    const fee=m=>e*m*(log1p(1/(m-1))+d*log(m));
+    const value=val(k),full=val(n),ret=value/full;
+    return {n,k,c,v,b,e,d,L,A,base,value,full,ret,feeK:fee(k),feeN:fee(n),
+            asym:1/(1+c/((1-lambda)*log(c*k))),loss:(n-k)*d/(1+(k-1)*d-lambda*A/L)};
+  }
+  function cliff(c,k,m){
+    const e=1/(4*m),N=m**3,p=1/(2*N),gap=e*(1-1.5/m);
+    const v0=e*(1+4/m**2)*(1-1/m),vmax=e*(1+4/m**2);
+    const low=.5*(1-e/2)*Math.min(1,c*v0/log(2*m+N));
+    const cap=k*(2*e/m+p);
+    return {v0,gap,vmax,low,cap,upper:Math.min(1,cap/low)};
+  }
+  function retention(k,s,w){
+    const l=(1-w)/(k-1);
+    return ((1-w)*(1-l)**s+w*(1-w)**s)**(1/(s+1));
+  }
+  function mass(k,alpha){
+    const s=alpha/(2-alpha),a=k-1;
+    let w=1/k, best=(1-1/k)**(alpha/2),even=best;
+    if(s>1&&s>a){
+      const u=Math.max(0,(s-2)/a-1),hi=s/a-1;
+      const dp=z=>a*(1+z)-(s-1)+a*(1+z)**(2-s);
+      const d=z=>a-s+a*z-(a-s-s*a*z)*(1+z)**(1-s);
+      if(dp(u)<0){
+        const floor=zero(dp,u,hi);
+        if(d(floor)<0){
+          const z=zero(d,floor,hi);
+          const ww=1-a/(k+a*z),v=retention(k,s,ww);
+          if(v>best+2e-15){w=ww;best=v}
+        }
+      }
+    }
+    return {s,w,best,even,light:(1-w)/a};
+  }
+  const cost=z=>H(2,z)/2, inv=b=>F(2,2*b);
+  function pivot(alpha){
+    if(alpha<=2)return 0;
+    return zero(x=>x*Math.atanh(x)-alpha*cost(x),1e-5,1-1e-13);
+  }
+  function position(alpha,b,z=pivot(alpha)){
+    const limit=cost(z),p=inv(b),equal=p**alpha/alpha;
+    const rare=alpha>2 && b<limit;
+    return {limit,full:rare?b/limit*z**alpha/alpha:equal,
+            equal,strength:rare?z:p,silent:b===0?1:rare?1-b/limit:0};
+  }
+  function twoGrid(alpha,b,J=1800){
+    if(alpha<=2||b>=cost(pivot(alpha))||b===0){
+      const v=inv(b)**alpha/alpha;
+      return {lo:v,hi:v};
+    }
+    let t=inv(b),last=t,lo=0,hi=0;
+    const val=(x,y)=>(x*y**alpha+y*x**alpha)/((x+y)*alpha);
+    for(let j=0;j<=J;j++){
+      const x=t+j*(1-t)/J;
+      const y=!j?t:zero(q=>x*cost(q)+q*cost(x)-b*(x+q),0,t,55);
+      lo=Math.max(lo,val(x,y));
+      hi=Math.max(hi,val(x,last));
+      last=y;
+    }
+    return {lo,hi: Math.min(hi,position(alpha,b).full)};
+  }
+  const hb=z=>z<=0||z>=1?0:-(z*log(z)+(1-z)*log1p(-z))/ln2;
+  function protect(m,k,base,goal){
+    const possible=goal<=Math.min(1,k*base)+1e-13&&goal>=base-1e-13;
+    const bits=possible?Math.max(0,(k*hb(base)-hb(goal)-(k-1)*hb((k*base-goal)/(k-1)))/m):null;
+    return {possible,bits,hit:1/m,min:Math.max(2,Math.ceil(goal/base-1e-12)),max:Math.min(1,k*base)};
+  }
+  function ib(n,L){
+    const d=x=>H(n,(n-1)*x)/n;
+    const dd=x=>(1-1/n)*(log1p((n-1)*x)-log1p(-x));
+    const t=zero(x=>d(L*x)*dd(x)-L*dd(L*x)*d(x),.0001,1-1e-13);
+    const D=d(t),gamma=d(L*t)/D;
+    const A=.5*(gamma-L*L)*(t/D)**2;
+    return {n,L,t,D,gamma,A,coef:Array.from({length:n},(_,i)=>A*(n/(i+1)-1))};
+  }
+  return {psi,H,F,B,guarantee,guess,offset,cliff,retention,mass,position,pivot,twoGrid,cost,protect,ib};
+})();
+if(typeof module==='object' && module.exports)module.exports=Model;
+
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id), T='#006d60',U='#af4b20',B='#415d9c',GREY='#708493';
+ const txt=(id,s)=>{$(id).textContent=s};
+ const html=(id,s)=>{$(id).innerHTML=s};
+ const fixed=(x,k=3)=> x===0?'0': Math.abs(x)<10**(-k) ? x.toExponential(2).replace('e-','e−') : x.toFixed(k);
+ const pct=(x,k=2)=> (x>0&&100*x<10**(-k))?(100*x).toExponential(2).replace('e-','e−')+'%':(100*x).toFixed(k)+'%';
+ const int=x=>Math.round(x).toLocaleString('zh-CN');
+ const frac=x=>x===0?'0':x===1?'1':fixed(x,4);
+ const snap=x=>Number(x.toPrecision(12));
+ const logval=x=>snap(10**x);
+ const seq=(a,b,N)=>Array.from({length:N+1},(_,i)=>a+(b-a)*i/N);
+ const range=(n,a=0)=>Array.from({length:n},(_,i)=>a+i);
+ const lines=(xs,fx)=>xs.map(x=>[x,fx(x)]);
+ const percAxis=(t=1)=>seq(0,t,4).map(x=>[x,pct(x,t<.3?1:0)]);
+ const kTxt=x=>x>=1e8?int(x/1e8)+'亿':x>=10000?int(x/10000)+'万':int(x);
+ const powText=x=>x>=0?kTxt(10**x):String(logval(x));
+ const md=(...list)=>list.map(s=>`<p>${s}</p>`).join('');
+ const gridTable=(heads,rows,hot=-1)=>`<table><thead><tr>${heads.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr class="${i===hot?'hot':''}">${row.map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ function cards(values){
+   html('numbers',values.map(([label,v,sub,warn=false])=>`<div class="result"${warn?' role="alert"':''}><span>${label}</span><strong class="${/[\u4e00-\u9fa5]/.test(v)?'txt':''}">${v}</strong><small>${sub}</small></div>`).join(''));
+ }
+ function explain(copy,math,warn=false){
+   $('take').classList.toggle('warn',warn);html('take',copy);html('method',math);
+ }
+ function legend(items,cap){
+   html('legend',items.map(([name,c,dashed])=>`<span><i class="${dashed?'dots':''}" style="border-color:${c}"></i>${name}</span>`).join(''));
+   txt('caption',cap);
+ }
+ function graph({X,Y,xlabel,ylabel,xs,ys,curves=[],bars=[],dots=[],vertical=[],alt=''}){
+   const W=Math.max(255,Math.floor($('plot').getBoundingClientRect().width)),narrow=W<480;
+   const H=narrow?230:267,L=narrow?51:64,R=W-(narrow?17:24),D=H-33,A=14;
+   const sx=x=>L+(x-X[0])*(R-L)/(X[1]-X[0]), sy=y=>D-(y-Y[0])*(D-A)/(Y[1]-Y[0]);
+   const label=(x,y,s,fill='#536b78',anchor='middle',weight=450)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${narrow?10.5:12}" font-weight="${weight}">${s}</text>`;
+   let svg=`<svg role="img" aria-label="${alt||ylabel+'随'+xlabel+'变化'}" viewBox="0 0 ${W} ${H}"><title>${alt||ylabel}</title><defs><clipPath id="area"><rect x="${L-2}" y="${A-2}" width="${R-L+4}" height="${D-A+4}"/></clipPath></defs>`;
+   ys.forEach(([v,t])=>{
+     svg+=`<path d="M${L},${sy(v)} H${R}" stroke="${v===0?'#b5c6c7':'#e0e7e5'}"/>`+label(L-7,sy(v)+4,t,'#50677a','end');
+   });
+   let last=-1e3;
+   for(let i=0;i<xs.length;i++){
+     const [v,t]=xs[i],x=sx(v),half=String(t).length*(narrow?3.15:3.65);
+     const needed= String(xs.at(-1)[1]).length*(narrow?3.3:3.85);
+     if(i<xs.length-1&&(x-half<last+10||x+half+needed+10>sx(xs.at(-1)[0])))continue;
+     last=x+half;
+     svg+=label(Math.max(half+4,Math.min(W-half-3,x)),D+21,t);
+   }
+   svg+='<g clip-path="url(#area)">';
+   for(const [x,c] of vertical)svg+=`<path d="M${sx(x)},${A} V${D}" stroke="${c||GREY}" stroke-dasharray="4 4" opacity=".67"/>`;
+   for(const [x,v,c,width] of bars){
+     const w=Math.max(1,(sx(x+(width||.6))-sx(x)));
+     svg+=`<rect x="${sx(x)-w/2}" y="${sy(v)}" width="${w}" height="${Math.max(0,D-sy(v))}" rx="${w>12?3:1}" fill="${c}" />`;
+   }
+   for(const [points,color,dash] of curves){
+     const d=points.map(([x,y],i)=>`${i?'L':'M'}${sx(x).toFixed(3)},${sy(y).toFixed(3)}`).join(' ');
+     svg+=`<path d="${d}" fill="none" stroke="${color}" stroke-linejoin="round" stroke-width="${dash?2.3:2.8}" stroke-linecap="round" ${dash?'stroke-dasharray="6 5"':''}/>`;
+   }
+   svg+='</g>';
+   for(const [x,y,c,tag] of dots){
+     svg+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="${narrow?4.3:5.2}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+     if(tag)svg+=label(Math.min(R-24,Math.max(L+23,sx(x))),sy(y)+(sy(y)<43?22:-13),tag,c,'middle',650);
+   }
+   txt('axisx',xlabel);txt('axisy',ylabel);html('plot',svg+'</svg>');
+ }
+ function field(key,label,min,max,step,format,from,to){
+    return {key,label,min,max,step,format,from,to};
+ }
+ const books=[
+ {name:'预算尺度',question:'一笔很小的预算，能帮你猜得多准？',source:'专题稿 D · 式 (3)、(9)',
+ summary:'从 n 个等可能的对象中猜一个。猜中得 1，猜错得 0。比较同一预算下，增加消息种数的价值。',
+ info:'“增益”是正确率减去无信息时的 1/n。比较两条曲线时，先固定预算，再改变对象数。横轴每走一大格约增十倍。',
+ fields:[field('n','对象数 n',1,6,.01,x=>int(Math.round(logval(x))),'10','100 万'),
+ field('k','消息种数 k',2,100,1,int,'2','至多 100'),field('b','预算 b · 纳特',-8,0,.01,x=>String(logval(x)),'0.00000001','1')],
+ start:{n:2,k:2,b:-4}, presets:[['一百个',{n:2,k:2,b:-4}],['一百万个',{n:6,k:2,b:-4}],['十种消息',{n:5,k:10,b:-3}]],render:guessPage},
+ {name:'行动差额',question:'如果有一个事前更好的选择呢？',source:'专题稿 D · 定理五',
+ summary:'有的消息能帮你避开损失，有的消息必须准确指出获利对象。改变默认行动的优势，查看一族困难任务。',
+ info:'c 是预算除以归一化方差。λ 限制先验最大收益差与该方差之比。把 λ 推至 1，会切换到临界反例和一组不同的收益表。',
+ fields:[field('c','标准化预算 c',Math.log10(4),8,.00001,x=>int(x>7.9999999?1e8:Math.max(4,Math.round(logval(x)))),'4','1 亿'),
+ field('k','消息种数 k',2,250,1,int,'2','250'),field('l','差额上限 λ',0,1,.01,x=>x.toFixed(2),'0','1'),
+ field('m','反例规模 m',1,8,.01,x=>int(Math.round(logval(x))),'10','1 亿')],
+ start:{c:2,k:50,l:.5,m:5},presets:[['事前打平',{c:2,k:50,l:0}],['接近临界',{c:2,k:50,l:.9}],['临界反例',{c:Math.log10(4),k:2,l:1,m:5}]],render:gapPage},
+ {name:'消息频率',question:'消息出现得一样频繁，最坏保证就最高吗？',source:'局部理论稿 · 定理 2',
+ summary:'固定任务后令信息预算趋于零。对不同的决策反应幂次，寻找能提供最高最坏保证的频率组合。',
+ info:'只有一条消息较重，其他消息均分剩余概率。这个搜索范围内包含全局最优组合。图上横轴越靠右，消息出现得越不均匀。',
+ fields:[field('a','反应幂次 α',1,1.94,.01,x=>x.toFixed(2),'1','1.94'),
+ field('k','消息种数 k',2,12,1,int,'2','12'),field('u','最常见消息的频率',0,1,.001,(x,v)=>pct(1/v.k+x*(1-1/v.k),2),'等频','100%')],
+ start:{a:1.6,k:2,u:0},presets:[['等频',{u:0}],['用最优频率','best'],['三种消息',{a:1.8,k:3,u:0}]],render:massPage},
+ {name:'连续仓位',question:'什么时候值得留一条“保持不动”的消息？',source:'局部理论稿 · 式 (15)',
+ summary:'风险等概率取正负 1。用信息调整仓位，后验均值是 z，最佳净收益为 |z|ᵅ/α。',
+ info:'这里的“沉默”也算一条消息。两种方向各有一条，第三条表示维持先验。模型忽略财富动态、风险厌恶和交易摩擦，仅供研究。',
+ fields:[field('a','反应幂次 α',1,6,.01,x=>x.toFixed(2),'1','6'),
+ field('b','预算 b · 纳特',0,.6931471805599453,.0001,x=>x>=.6931?'ln 2':x.toFixed(4),'0','ln 2')],
+ start:{a:3,b:.1},presets:[['二次收益',{a:2,b:.1}],['三次收益',{a:3,b:.1}],['越过临界点',{a:3,b:.65}]],render:investPage},
+ {name:'条件命中',question:'总命中率不变，能让更多命中发生在好情形吗？',source:'局部理论稿 · 式 (18)',
+ summary:'编号和好坏两种情形原本独立。信号单独对每一项都保密，猜中时的好情形占比却可以改变。',
+ info:'若某个编号从来不能被报告，遇到它也不会猜中。有限的消息种数会限制好情形在命中事件中能占多大比例。',
+ fields:[field('m','对象数 m',2,40,1,int,'2','40'),
+ field('k','消息种数 k',2,40,1,int,'2','不超过 m'),
+ field('p','好情形先验',.01,.95,.01,x=>pct(x,0),'1%','95%'),
+ field('q','命中时的目标',.01,1,.01,x=>pct(x,0),'不低于先验','100%')],
+ start:{m:5,k:3,p:.2,q:.5},presets:[['两条不够',{m:5,k:2,p:.2,q:.5}],['三条可行',{m:5,k:3,p:.2,q:.5}],['全部五条',{m:5,k:5,p:.2,q:.5}]],render:privacyPage},
+ {name:'压缩损失',question:'少一条输出，预测信息会损失多少？',source:'局部理论稿 · 式 (16)',
+ summary:'X 均匀取 n 个符号。按概率 λ 保留原符号，其余时候独立重抽目标 Y。压缩器只看到 X。',
+ info:'比较保留 Y 信息的最优值。柱高是损失除以预算平方后的极限。这里的 λ 指保留原符号的概率，与行动差额页的 λ 含义不同。',
+ fields:[field('n','源符号数 n',3,16,1,int,'3','16'),field('l','保留原符号的概率 λ',.1,.95,.01,x=>pct(x,0),'10%','95%'),
+ field('k','最大输出数 k',2,17,1,int,'2','n + 1')],
+ start:{n:4,l:.5,k:3},presets:[['四状态',{n:4,l:.5,k:3}],['多一个输出',{n:4,l:.5,k:4}],['完整支撑',{n:4,l:.5,k:5}]],render:ibPage}
+ ];
+ function guessPage(v){
+   const k=v.k,n=Math.round(logval(v.n)),b=logval(v.b), r=Model.guess(n,k,b);
+   const decimals=r.ret<.01?4:2;
+   cards([['本题保留比例',pct(r.ret,decimals),'有限种数增益 ÷ 不限种数增益'],['标准化预算 c',fixed(r.c,4),'由 b 和行动方差共同决定'],['两种消息的保证',pct(r.lower,decimals),k>2?'同样适用于更多种消息':'给所有打平任务的严格下界']]);
+   const x0=Math.log10(Math.max(10,k)), X=seq(x0,6,146).map(x=>Math.log10(Math.max(k,Math.round(10**x))));
+   X.push(Math.log10(n));X.sort((a,b)=>a-b);
+   const arr=X.map(x=>Model.guess(Math.max(k,Math.round(10**x)),k,b));
+   const ticks=range(6,1).filter(x=>x>x0+.11).map(x=>[x,powText(x)]);
+   graph({X:[x0,6],Y:[0,1],ylabel:'保留比例',xlabel:'对象数 n · 对数刻度',
+     xs:[[x0,powText(x0)],...ticks],ys:percAxis(),curves:[[X.map((x,i)=>[x,arr[i].ret]),T],[X.map((x,i)=>[x,arr[i].lower]),U,true]],
+     dots:[[Math.log10(n),r.ret,T]],vertical:[[Math.log10(n)]],alt:'随着对象数增加，固定消息数的精确保留比例及两种消息的下界'});
+   legend([[`本题 ${k} 种消息的精确比例`,T],['两种消息的最坏保证',U,true]],'每个点都保持绝对预算和消息种数不变。圆点表示当前对象数。');
+   const text=r.sat<=b?`预算已足够用这 ${k} 种消息做到最好。继续增加预算也只能推荐 ${k} 个不同编号，正确率上限为 <em>${pct(k/n,4)}</em>。`:
+     `没有消息时，正确率是 ${pct(1/n,4)}。使用 ${k} 种消息后可达到 <em>${pct(r.value+1/n,4)}</em>，放开种数后为 <em>${pct(r.full+1/n,4)}</em>。`;
+   explain(text,md('令 F(x)=(1+x)ln(1+x)−x。用 m 种消息时，找出 0 到 m−1 之间使 <code>F(y)+(m−1)F(−y/(m−1)) ≤ nb</code> 的最大 y。精确增益为 y/n。不限制消息时取 m=n。',
+    '标准化预算为 c=b/v，其中 v=(n−1)/n²。两种消息的跨任务保证为 β(c)/B(c)。具体题目最多用 k 种消息，实际比例可以更高。',
+    `只固定当前的 n 和 k，再让预算趋近于零，本题的比例趋于 ${pct(r.local,4)}。改变 n 时不能照搬这个数。`)+
+    gridTable(['方案','正确率','相对无信息的增益'],[['无信息',fixed(1/n,8),'0'],[k+' 种',fixed(1/n+r.value,8),fixed(r.value,8)],['不限种数',fixed(1/n+r.full,8),fixed(r.full,8)]],1));
+ }
+ function gapPage(v){
+   const k=v.k,c=v.c>7.9999999?1e8:Math.max(4,Math.round(logval(v.c))),l=v.l;
+   if(l===1){
+     const m=Math.round(logval(v.m)), r=Model.cliff(c,k,m);
+     cards([['本例保留比例上界',pct(r.upper,4),'上界较松时只显示 100%'],['反例规模 m',int(m),'还有 m³ 个稀有机会'],['先验最大差额',fixed(r.gap,6),'它本身随 m 增大而趋于零']]);
+     const data=seq(1,8,150).map(x=>[x,Model.cliff(c,k,Math.round(10**x)).upper]);
+     graph({X:[1,8],Y:[0,1],ylabel:'保留比例上界',xlabel:'反例规模 m · 对数刻度',xs:range(8,1).map(x=>[x,powText(x)]),ys:percAxis(),
+       curves:[[data,U]],dots:[[v.m,r.upper,U]],vertical:[[v.m]]});
+     legend([['构造给出的上界',U]],'当前切换到专题稿 D临界反例。这里是可证明的上界，与差额较小时使用的精确构造不同。');
+     explain(`<em>λ = 1 允许最坏保证降到零。</em>本例的实际差额与方差之比在 ${fixed(r.gap/r.vmax,8)} 和 ${fixed(r.gap/r.v0,8)} 之间。增大 m 时，它从下方逼近 1。`,
+       md('这个任务族有 2m+m³ 个状态，一个默认行动、m 个主要承担负波动的行动和 m³ 个捕捉稀有机会的行动。每个行动都有严格胜出的状态。',
+       `受限增益至多为 ${fixed(r.cap,8)}，不限消息的增益至少为 ${fixed(r.low,8)}。两者相除，再与 1 取较小值，得到图中的界。它没有宣称每个有限 m 的最优值已知。`),true);
+     return;
+   }
+   const r=Model.offset(c,k,l);
+   cards([['构造的精确保留比例',pct(r.ret,3),'给最坏保留比例提供一个上界'],['相对损失',fixed(r.loss,3),'不限增益 ÷ 受限增益 − 1'],['渐近参考比例',pct(r.asym,3),'只作大 c 时的比较']]);
+   const X=seq(0,.99,99), Y=X.map(x=>Model.offset(c,k,x));
+   const top=Math.min(1,1.14*Math.max(...Y.flatMap(v=>[v.ret,v.asym])));
+   graph({X:[0,1],Y:[0,top],ylabel:'保留比例',xlabel:'上限 λ · 小于 1',xs:seq(0,1,5).map(x=>[x,x.toFixed(1)]),ys:seq(0,top,4).map(y=>[y,y?(top<.0001?(100*y).toExponential(1):Number((100*y).toPrecision(2)))+'%':'0%']),
+      curves:[[X.map((x,i)=>[x,Y[i].ret]),T],[X.map((x,i)=>[x,Y[i].asym]),U,true]],dots:[[l,r.ret,T]],vertical:[[l]]});
+   legend([['当页构造的精确值',T],['渐近式',U,true]],'固定标准化预算与消息数。若默认收益没有严格为负，程序会把行动数成倍扩大，曲线可能因此出现跳跃。');
+   explain(`这张收益表有 <em>${int(r.n)} 个项目和一个默认行动</em>。用 ${k} 种消息的增益是 ${fixed(r.value,6)}，不限时是 ${fixed(r.full,6)}。${r.n>Math.ceil(k*c)?'本次已扩大项目数，以满足构造条件。':'这里的项目数取 ck。'}`,
+    md('每个有利事件只有选中对应项目才赚 1。每个不利事件只在选中对应项目时亏 1。用 ε=1/n² 表示每个不利事件的概率，有利事件概率为 εδ。默认行动在所有状态下收益相同。',
+     `由当前参数算出 δ=${fixed(r.d,8)}，归一化前的默认收益为 ${fixed(r.base,8)}，归一化最大差距 L=${fixed(r.L,8)}。对 m 项项目的增益精确等于 <code>(mεδ−默认收益)/L</code>。`,
+     '渐近参考比例为 <code>1/[1+c/((1−λ)ln(ck))]</code>。它要求 λ 固定并让 c 变大。单个有限参数处没有上下界方向。')+
+     gridTable(['方案','信息支出','可用预算'],[[k+' 种',fixed(r.feeK,7),fixed(r.b,7)],['不限',fixed(r.feeN,7),fixed(r.b,7)]],0));
+ }
+
+ function massPage(v){
+   const {a,k,u}=v,r=Model.mass(k,a),w=1/k+u*(1-1/k),now=Model.retention(k,r.s,w);
+   cards([['当前频率的保证',pct(now,3),'先固定问题，再缩小预算'],['最佳保证',pct(r.best,3),'允许自由选择频率'],['最佳的最大频率',pct(r.w,3),'其余消息各占 '+pct(r.light,3)]]);
+   graph({X:[1/k,1],Y:[0,1],xlabel:'最常见消息的频率',ylabel:'最坏保留比例',
+      xs:seq(1/k,1,4).map(x=>[x,pct(x,1)]),ys:percAxis(),
+      curves:[[lines(seq(1/k,1,400),x=>Model.retention(k,r.s,x)),T]],
+      dots:[[r.w,r.best,U,'最优'],[w,now,T]],vertical:[[r.w,U],[w,T]]});
+   legend([['指定频率的保证',T],['全局最优位置',U,true]],'横轴从所有消息等频开始。向右拖动，最常见消息的占比增加。');
+   const counts=Number.isInteger(snap(r.s)) ?
+      `此时 s=${snap(r.s)}。括号里的和就是按这些频率独立抽取 ${snap(r.s)} 次后，从未出现的类别的期望总概率。`:
+      '这里的 s 不是整数，只把它看作幂次，不赋予非整数次抽样的实际含义。';
+   explain(`${r.best-r.even>1e-7?`等频只能保证 <em>${pct(r.even,3)}</em>。重新设计频率可以提高 <em>${((r.best-r.even)*100).toFixed(3)} 个百分点</em>。`:'当前幂次下，等频已经达到最优保证。'}${k===2?'两条消息对换名称，保留比例不变。':''}`,
+      md(`每次后验改变 t 时，最优收益的主要变化按 tᵅ 增长。信息成本在先验附近有正定二次项。给定频率 pᵢ，令 s=α/(2−α)=${fixed(r.s,5)}，保留比例的最坏保证为 <code>[Σ pᵢ (1−pᵢ)ˢ]¹⁄⁽ˢ⁺¹⁾</code>。`,
+       counts, '每次先固定任务再令预算趋零。上述保留比例是跨所有这些极限的下确界。等频方案和非等频的候选极大值都参加比较。α=2 及以上不在这条定理的范围内。')+
+       gridTable(['消息','当前出现概率','最优出现概率'],[['最常见的一条',pct(w,4),pct(r.w,4)],[k===2?'另一条':'其余每条',pct((1-w)/(k-1),4),pct(r.light,4)]]));
+ }
+ function investPage(v){
+   const a=v.a, b=v.b>=.6931?Math.LN2:v.b,t=Model.pivot(a);
+   const r=Model.position(a,b,t),two=Model.twoGrid(a,b,2400);
+   const x=seq(0,Math.LN2,157),upper=1.08/a;
+   cards([['三条消息的最优增益',fixed(r.full,6),'本模型中也等于不限消息'],['沉默概率',pct(r.silent,2),'以原先的信念作决策'],['改变结构的预算',a>2?fixed(r.limit,5):'无需沉默',a>2?'单位为纳特':'两种消息已经足够']]);
+   graph({X:[0,Math.LN2],Y:[0,upper],ylabel:'平均决策增益',xlabel:'预算 b · 纳特',
+      xs:[[0,'0'],[.1,'0.1'],[.2,'0.2'],[.3,'0.3'],[.4,'0.4'],[.5,'0.5'],[.6,'0.6'],[Math.LN2,'ln 2']],
+      ys:seq(0,1/a,4).map(z=>[z,fixed(z,2)]),
+      curves:[[lines(x,y=>Model.position(a,y,t).full),T],[lines(x,y=>Model.position(a,y,t).equal),U,true]],
+      vertical:[[b,T],...(a>2?[[r.limit,GREY]]:[])],dots:[[b,r.full,T],[b,r.equal,U]]});
+   legend([['三种消息最优',T],['两条等频对称消息',U,true]],'橙线只对应对称的两条消息。允许一条比另一条更常见时，两条消息可能做得更好。');
+   const exact=Math.abs(a-3)<1e-10&&Math.abs(b-.1)<1e-10;
+   explain(b===0?'当前没有信息预算，增益为零。信号可以恒定。':
+      (r.silent>0?`各用 <em>${pct((1-r.silent)/2,3)}</em> 的概率发出正、负两个方向，其余时候保持沉默。两条消息的数值范围约为 <em>${fixed(two.lo,6)} 至 ${fixed(two.hi,6)}</em>。`:
+      `两条消息各占一半即可最优，后验均值为正负 <em>${fixed(r.strength,5)}</em>。这里不需要单独给“沉默”留位置。`),
+      md('设仓位为 a，净收益为 aR−|a|ᵞ/γ。α>1 时 γ=α/(α−1)，α=1 对应无调整成本。仓位范围为 −1 到 1。收到后验均值 z 后，最优增益为 |z|ᵅ/α。',
+       '三种消息的值用精确凹包络公式求得。两种消息的数值范围用 2,400 段网格、二分求根和单调性估计，显示值有浮点舍入。两者相差很小时，不能凭屏幕数值判断严格大小。',
+       exact?'本组参数另有独立有理数界。两条消息最优值在 0.045031 和 0.045043 之间，三条消息最优值大于 0.049596。详见配套稿的整数证据。':'局部理论稿只对三次方收益的若干预算另外给出整数运算的严格证据。')+
+       gridTable(['可用方案','增益或数值下界','数值上界'],[['两条等频',fixed(r.equal,7),'—'],['两条可变频率',fixed(two.lo,7),fixed(two.hi,7)],['三条可变频率',fixed(r.full,7),'—']],2));
+ }
+ function privacyPage(v){
+   const {m,k,p,q}=v,r=Model.protect(m,k,p,q);
+   const rows=range(m-1,2).map(j=>({j,...Model.protect(m,j,p,q)}));
+   const valid=rows.filter(z=>z.possible), mx=Math.max(0.005,...valid.map(z=>z.bits))*1.12;
+   cards([['最小信息量',r.possible?fixed(r.bits,5):'不可行',r.possible?'比特 · 已用二进制对数':'目标超过可行上限',!r.possible],
+          ['总命中率',pct(r.hit,2),'始终等于 1/m'],['可达上限',pct(r.max,1),'当前消息数下的条件占比']]);
+   if(valid.length){
+     graph({X:[1.4,Math.max(2.6,m+.6)],Y:[0,mx],ylabel:'达到目标的最小比特数',xlabel:'消息种数 k',xs:rows.map(z=>[z.j,z.j]),
+       ys:seq(0,mx/1.12,4).map(x=>[x,x?Number(x.toPrecision(2)).toString():'0']),
+       bars:valid.map(z=>[z.j,z.bits,z.j===k?U:T,.61]),vertical:[[k,GREY]],dots:valid.map(z=>[z.j,z.bits,z.j===k?U:T])});
+     legend([['有可行方案',T],['当前选择',U]],'没有圆点的种数无法达到目标。当前种数用竖线标出。');
+   }else{
+     graph({X:[1.5,m+.5],Y:[0,1],ylabel:'条件占比上限',xlabel:'消息种数 k',
+       xs:rows.map(z=>[z.j,z.j]),ys:percAxis(),bars:rows.map(z=>[z.j,z.max,T]),
+       curves:[[[[1.5,q],[m+.5,q]],U,true]],vertical:[[k,GREY]]});
+     legend([['可达上限',T],['目标',U,true]],'所有消息种数都达不到目标，所以改画可达上限。');
+   }
+   const msg=r.possible&&q===p?'目标等于先验，发送一条恒定消息就够了。下表从两种消息开始。':r.possible?`命中时的好情形占比可从 ${pct(p,0)} 提至 <em>${pct(q,0)}</em>。总的命中概率仍是 ${pct(r.hit,2)}。`:
+     r.min>m?`即使用完 ${m} 个编号，好情形在命中事件中最多也只能占 <em>${pct(m*p,1)}</em>。降低目标占比或提高好情形的先验概率才可能达到。`:
+      `现在的上限是 <em>${pct(r.max,0)}</em>。要达到目标，至少需要 <em>${r.min} 种消息</em>。`;
+   explain(msg,md('假设 I 在 m 个编号中均匀分布，与条件 H 独立。消息分别与 I、H 独立，接收者按消息猜 I。若目标 q 不低于先验 p，必须且只需 q≤min(1,kp)。',
+    '记 h 为二元熵，使用以 2 为底的对数。最小互信息为 <code>[k h(p)−h(q)−(k−1)h((kp−q)/(k−1))]/m</code>。这种保密只对各个边际成立。知道其中一项再看消息，仍可能推断另一项。')+
+    gridTable(['消息种数','最多能达到','最少比特'],rows.map(z=>[z.j,pct(z.max,1),z.possible?fixed(z.bits,6):'不可行']),k-2),!r.possible);
+ }
+
+ function ibPage(v){
+   const {n,k,l}=v,r=Model.ib(n,l),mx=r.coef[0];
+   cards([['二阶损失系数',fixed(r.coef[k-2],6),k===n+1?'该段无需付出额外损失':'小预算时乘以 b²'],['无损所需的输出数',String(n+1),'对本信道的足够小正预算'],['线性段斜率 Γ',fixed(r.gamma,6),'每单位预算可保留的信息']]);
+   graph({X:[1.4,n+1.6],Y:[0,mx*1.12],ylabel:'损失 ÷ b² 的极限',xlabel:'输出种数 k',
+      xs:range(n,2).map(x=>[x,x]),ys:seq(0,mx,4).map(y=>[y,y?Number(y.toPrecision(3)).toString():'0']),
+      bars:r.coef.map((x,i)=>[i+2,x,i===k-2?U:T,.62]),
+      dots:r.coef.map((x,i)=>[i+2,x,i===k-2?U:T]),vertical:[[k,GREY]]});
+   legend([['其他输出数',T],['当前输出数',U]],'每根柱子表示一个预算趋于零时的极限系数。没有用二阶式推断任意正预算处的真实损失。');
+   const note=n===4?'四状态下，允许两种、三种、四种输出时的损失比趋于 <em>9 ∶ 3 ∶ 1</em>。':'靠近零预算时，增加前几种输出能减少更多二阶损失。';
+   explain(`${note} ${k===n+1?'全部稀有方向可以互相抵消。':`本选择只允许 ${k-1} 个稀有方向和一个高频输出。`}`,
+     md(`固定 n 和信道参数，令 b 从正侧趋于 0。此时，不限输出与限为 k 种输出的差为 <code>A × [n/(k−1)−1] × b² + o(b²)</code>。当前 A=${fixed(r.A,8)}。`,
+       `最优比率处的参数 t*=${fixed(r.t,7)}，成本 D*=${fixed(r.D,7)} 纳特。两者通过对称信道上的方向方程求得。完整的低预算线性段和 n+1 条消息的必要性已有论文证明，配套稿进一步计算受限时的差距。`)+
+     gridTable(['输出数','稀有方向数','损失系数'],r.coef.map((x,i)=>[i+2,i+1,fixed(x,8)]),k-2));
+ }
+ let current=0,values=books.map(x=>({...x.start}));
+ function render(){
+   const page=books[current],v=values[current];
+   if(current===0)v.k=Math.min(v.k,Math.round(logval(v.n)));
+   if(current===4){v.k=Math.min(v.k,v.m);v.q=Math.max(v.q,v.p)}
+   if(current===5)v.k=Math.min(v.k,v.n+1);
+   for(const f of page.fields){
+      const el=$('rng-'+f.key),box=el.closest('.slider');
+      box.hidden=current===1&&f.key==='m'&&v.l!==1;
+      let mx=f.max,mn=f.min;
+      if(current===0&&f.key==='k')mx=Math.min(100,Math.round(logval(v.n)));
+      if(current===4&&f.key==='k')mx=v.m;
+      if(current===4&&f.key==='q')mn=v.p;
+      if(current===5&&f.key==='k')mx=v.n+1;
+      el.min=mn;el.max=mx;el.disabled=mx===mn;
+      if(Math.abs(el.valueAsNumber-v[f.key])>1e-8)el.value=v[f.key];
+      const s=f.format(v[f.key],v);
+      txt('val-'+f.key,s);el.setAttribute('aria-valuetext',s);
+      if(f.key==='k')box.querySelector('.max').textContent=String(mx);
+   }
+   $('presets').querySelectorAll('button').forEach((btn,i)=>{
+     const action=page.presets[i][1];let active=false;
+     if(action==='best'){
+       let r=Model.mass(v.k,v.a);active=Math.abs(1/v.k+v.u*(1-1/v.k)-r.w)<1e-9;
+     }else active=Object.keys(action).every(key=>Math.abs(v[key]-action[key])<1e-8);
+     btn.setAttribute('aria-pressed',String(active));
+   });
+   page.render(v);
+ }
+ function select(idx){
+   current=idx;
+   const page=books[idx];
+   const ui=[...document.querySelectorAll('nav button')];
+   ui.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
+   txt('question',page.question);txt('summary',page.summary);txt('about',page.info);txt('source',page.source);
+   html('controls',page.fields.map(f=>`<label class="slider" for="rng-${f.key}"><span><b>${f.label}</b><output id="val-${f.key}" for="rng-${f.key}"></output></span><input type="range" aria-label="${f.label}" id="rng-${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${values[idx][f.key]}"><span class="bounds"><span>${f.from}</span><span class="max">${f.to}</span></span></label>`).join(''));
+   html('presets',page.presets.map(p=>`<button type="button">${p[0]}</button>`).join(''));
+   $('proof').open=false;
+   page.fields.forEach(f=>$('rng-'+f.key).addEventListener('input',e=>{
+      values[idx][f.key]=e.currentTarget.valueAsNumber; render();
+   }));
+   $('presets').querySelectorAll('button').forEach((btn,i)=>btn.addEventListener('click',()=>{
+      const action=page.presets[i][1],v=values[idx];
+      if(action==='best')v.u=(Model.mass(v.k,v.a).w-1/v.k)/(1-1/v.k);
+      else Object.assign(v,action);
+      render();
+   }));
+   render();
+ }
+ document.querySelector('nav').innerHTML=books.map((p,i)=>`<button type="button"><span>0${i+1}</span>${p.name}</button>`).join('');
+ document.querySelectorAll('nav button').forEach((btn,i)=>btn.addEventListener('click',()=>select(i)));
+ $('reset').addEventListener('click',()=>{values[current]={...books[current].start};render()});
+ let timer;
+ window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(render,85)});
+ select(0);
+})();
+
+</script>
+</body>
+</html>

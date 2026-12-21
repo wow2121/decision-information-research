@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同样的数据预算，怎样问和记 · 决策与信息</title>
+<style>
+:root{--ink:#122f35;--mute:#50686c;--line:#d4ded8;--accent:#00695d;--a2:#064d47;--rust:#a5441c;--soft:#f1f6f3;--purple:#5b5289;--paper:#f6f5ef;font:16px/1.64 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,ol,dl,dd{margin:0}body{padding:0 28px}main,header,footer{max-width:1180px;margin:auto}a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #b9cac3;border-radius:7px;line-height:1.47;padding:.5em .74em;background:white;max-width:100%}input,select,textarea{font-size:1rem}button,select,summary,input[type=range]{cursor:pointer;touch-action:manipulation}button{font-weight:600}button:hover,select:hover{border-color:var(--accent);background:#f2f9f5}button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover,button[aria-pressed=true]:hover{background:var(--a2)}button[disabled]{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e58437;outline-offset:3px}input[type=range]{padding:0;margin:0;width:100%;accent-color:var(--accent);min-height:28px}textarea{resize:vertical;min-height:64px}input[type=text],select,textarea{width:100%}[hidden]{display:none!important}
+header{padding-top:24px}.topline,.head,.actions,.pair,.row,.ticks,.key,.choice,.links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.topline{font-size:.85rem;color:var(--mute);border-bottom:1px solid #cbd7d0;padding-bottom:13px}.topline a{text-decoration:none;font-weight:650}.topline span{letter-spacing:.08em}.head{padding:25px 0 23px;align-items:end}.head p{margin-top:6px;max-width:790px;color:var(--mute)}.vol{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.095em}.bars{display:inline-flex;gap:3px;align-items:flex-end}.bars i{width:6px;background:var(--accent);border-radius:2px}.bars i:nth-child(1){height:9px}.bars i:nth-child(2){height:15px}.bars i:nth-child(3){height:24px;background:var(--rust)}
+h1{font-size:clamp(1.68rem,3.15vw,2.46rem);letter-spacing:-.025em;line-height:1.25}h2{font-size:clamp(1.25rem,2vw,1.63rem);line-height:1.4;letter-spacing:-.02em}h3{font-size:1.04rem;line-height:1.45}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}.tabs button{text-align:left;display:flex;align-items:center;gap:12px;border-color:var(--line);border-radius:10px;padding:13px 17px;font-size:1rem}.tabs b{font-size:.78rem;letter-spacing:.07em;opacity:.8}.box{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 14px #294d4405;overflow:hidden}.top{padding:23px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:start}.top p{font-size:.94rem;margin-top:6px;color:var(--mute);max-width:790px}.top a,.links a{font-size:.87rem;font-weight:600;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(288px,36%) minmax(0,1fr)}.inputs,.result{padding:24px 26px;min-width:0}.inputs{background:#fbfcf9;border-right:1px solid var(--line)}.inputs>*+*,.result>*+*{margin-top:16px}.row label{flex:1;font-weight:650}.row input[type=number]{width:6em;line-height:1.4}.row strong{font-size:1.23rem;color:var(--accent)}label{display:block;font-weight:600;margin-bottom:6px}small,.muted,.ticks,.caption,.hint,footer{font-size:.86rem;color:var(--mute);line-height:1.67}.hint{margin-top:5px}.choice,.actions,.links{justify-content:flex-start;gap:7px}.choice button,.actions button{font-size:.88rem;padding:.49em .75em}.choice{margin-top:9px}.links{gap:14px}.key{justify-content:flex-start;font-size:.85rem;color:var(--mute)}.key span{display:inline-flex;align-items:center;gap:6px}.dot{display:inline-block;width:.74em;height:.74em;border-radius:50%;background:var(--accent)}.dot.orange{background:var(--rust)}.dot.purple{background:var(--purple)}
+.notice{padding:14px 16px;background:#edf5f1;border-radius:9px;overflow-wrap:anywhere;font-size:.93rem}.notice.orange{background:#fff3e8}.notice strong{font-weight:700;color:var(--accent)}.orange strong,.warn,.negative{color:var(--rust)}.positive{color:var(--accent)}.answer{font-size:clamp(1.34rem,2.45vw,1.9rem);line-height:1.36;font-weight:720;color:var(--accent);overflow-wrap:anywhere}.answer.bad{color:var(--rust)}.eyebrow{font-weight:650;letter-spacing:.065em;font-size:.79rem;color:var(--mute);margin:0 0 5px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:9px}.stat{padding:12px 14px;border-radius:9px;background:var(--soft);min-width:0}.stat b{font-size:clamp(1.13rem,1.9vw,1.46rem);font-weight:650;line-height:1.44;display:block;overflow-wrap:anywhere}.stat span{font-size:.83rem;color:var(--mute);line-height:1.4}.stat sup,sup{font-size:.7em;line-height:0}.stat .compact{font-size:1.06rem}.lower{background:#fff1e7}.lower b{color:var(--rust)}.strip{height:9px;display:flex;border-radius:6px;background:#f7ddcf;overflow:hidden;margin-bottom:6px}.strip b{background:var(--accent);height:100%}.sep{padding-top:17px;border-top:1px solid var(--line)}.tokens{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;margin:12px 0}.token{min-width:65px;flex:1;max-width:145px;padding:9px 10px;background:#edf5f1;border-radius:7px;border-top:3px solid var(--accent)}.token b{font-size:1.17rem;display:block}.token span{font-size:.8rem}.token.c1{border-color:#64518f;background:#f3eff9}.token.c2{border-color:#a64d1e;background:#fff2e8}.token.c3{border-color:#386596;background:#ecf2f8}.token.off{border-color:#c3ccc9;background:#f4f5f5;color:#566968}
+.draw{margin-top:13px}.trackrow{margin:0 0 17px}.trackrow .pair{font-size:.9rem;gap:5px}.trackrow strong{font-weight:680}.track{margin-top:6px;background:#edf1ee;height:12px;position:relative;border-radius:5px}.track i,.track u{text-decoration:none;position:absolute;left:0;height:100%;border-radius:5px;background:var(--accent)}.track i.warm{background:var(--rust)}.track i.grape{background:var(--purple)}.track u{border-radius:3px}.track u:before,.track u:after{content:'';position:absolute;top:-2px;height:16px;width:4px;border-radius:2px;background:inherit}.track u:before{left:0}.track u:after{right:0}.ticks{font-size:.79rem;gap:2px}.tracks{margin-top:20px}.ruler{padding:14px 0 8px}.status{font-size:.92rem;overflow-wrap:anywhere}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:9px 5px;border-bottom:1px solid #dee7e0;text-align:right;vertical-align:middle}th{color:var(--mute);font-size:.82rem;font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td{overflow-wrap:anywhere}#clockDetail table{min-width:525px}#probDetail table{min-width:425px}.tablewrap{scrollbar-width:thin}.tablewrap th{white-space:nowrap}tr.active{color:var(--accent);font-weight:650;background:#edf5f140}
+details{border-top:1px solid var(--line);padding:17px 26px;color:var(--mute);font-size:.91rem}details p+p{margin-top:9px}summary{font-weight:680;color:var(--ink)}details[open] summary{margin-bottom:12px}.math{font-family:Cambria,'Times New Roman',serif;font-weight:600}output{display:block}.under{padding:12px 0 0}.em{color:var(--accent);font-weight:700}footer{padding:22px 2px 34px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}#error{background:#fff2e9;padding:10px;border-radius:6px;color:var(--rust);font-size:.89rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.split>*{min-width:0}
+@media(max-width:870px){body{padding:0 15px}.vol{display:none}.inputs,.result,.top{padding:20px}.tabs button{gap:5px;padding:12px;font-size:.93rem}.grid{grid-template-columns:310px minmax(0,1fr)}}
+@media(max-width:730px){.grid{grid-template-columns:1fr}.inputs{border-right:0;border-bottom:1px solid var(--line)}.head{padding:20px 0 15px}.head p{font-size:.91rem}.tabs{grid-template-columns:1fr 1fr;gap:6px}.tabs button{padding:10px 12px;gap:9px}.top{display:block}.top a{display:inline-block;margin-top:9px}.inputs,.result,.top,details{padding:17px}.topline{font-size:.77rem}.topline span{letter-spacing:0}.result>*+*,.inputs>*+*{margin-top:13px}.top p{font-size:.9rem}table{font-size:.82rem}th{font-size:.75rem}body{padding:0 11px}header{padding-top:15px}.stats{gap:6px}.stat{padding:10px}.tokens{gap:5px}.stat .compact{font-size:1rem}.caption{font-size:.82rem}}
+@media(max-width:590px){#clockDetail table,#probDetail table{min-width:0}#clockDetail thead,#probDetail thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}#clockDetail table,#probDetail table,#clockDetail tbody,#probDetail tbody,#probDetail caption{display:block}#probDetail caption{text-align:left}#clockDetail tr,#probDetail tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}#clockDetail td,#probDetail td{border:none;display:flex;justify-content:space-between;padding:3px 0;gap:10px}#clockDetail td:first-child{font-weight:700}#clockDetail td:nth-child(2):before,#probDetail td:first-child:before{content:"样本量"}#clockDetail td:nth-child(3):before{content:"前一户下界"}#clockDetail td:nth-child(4):before{content:"达标上界"}#probDetail td:nth-child(2):before{content:"判乙起点"}#probDetail td:nth-child(3):before{content:"甲误判"}#probDetail td:nth-child(4):before{content:"乙误判"}#probDetail td:nth-child(5):before{content:"平均"}}
+@media(max-width:385px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:1rem}.tabs button{font-size:.87rem;padding:10px 8px}.split{grid-template-columns:1fr}.topline span{font-size:.7rem}.stat span{font-size:.78rem}td,th{padding:7px 3px}.inputs,.result,.top,details{padding:14px}}
+@media print{.tabs,.actions,.choice,footer{display:none}.box{box-shadow:none}.head{padding:8px 0}.grid{grid-template-columns:1fr 2fr}.inputs,.result,.top{padding:12px}body{padding:0;background:white;font-size:11pt}header{padding-top:0}.notice,.stat,.tokens,.track{print-color-adjust:exact}}
+</style></head>
+<body>
+<header>
+<div class="topline"><a href="从这里开始.html">← 返回研究导读</a><span>决策与信息研究　/　交互实验</span></div>
+<div class="head"><div><h1>同样的数据预算，怎样问和记？</h1><p>把信号分给不同问题，看看哪些差异能被发现。再用三组已知候选，比较不同记录方式需要多少人。</p></div><div class="vol"><span class="bars"><i></i><i></i><i></i></span>研究实验室</div></div>
+<nav class="tabs" aria-label="选择实验">
+<button data-tab="design" aria-pressed="true" aria-controls="design"><b>01</b>怎样分题</button>
+<button data-tab="powers" aria-pressed="false" aria-controls="powers"><b>02</b>三份怎么问</button>
+<button data-tab="ticket" aria-pressed="false" aria-controls="ticket"><b>03</b>只记一个回答</button>
+<button data-tab="clock" aria-pressed="false" aria-controls="clock"><b>04</b>总额和天数</button>
+</nav>
+</header>
+<main>
+<noscript>本地计算需要在浏览器中启用 JavaScript。也可以打开同目录各篇 PDF 阅读结果。</noscript>
+<section class="box" id="design" aria-labelledby="dtitle">
+<div class="top"><div><h2 id="dtitle">同一个人，几道题才够？</h2><p>每人先抽一种类型，所有题共用该类型。每道题使用独立的新信号，一次只读一个总和或购买位。允许少问、缩短题目，也可以给不同人不同问卷。</p></div><a href="每个人需要回答几次.pdf#page=7">读分组定理 ↗</a></div>
+<div class="grid"><div class="inputs">
+<div class="row"><label for="k">最多有几种类型</label><input id="k" type="number" min="1" max="128" value="13" step="1"></div>
+<div><label for="caps">各题最多使用几份信号</label><textarea id="caps" rows="2" maxlength="340" spellcheck="false">22 + 1 + 1 + 1</textarea><div class="hint">每行一套，用加号分题。例如 2 + 1 表示同一个人最多做两题。可输入 1 至 128 类人、6 套方案，每套最多 12 题。</div></div>
+<div class="actions"><button class="primary" id="balance">按最少题数均分</button><button id="repair">补一套缺少的题</button></div>
+<div id="error" role="alert" hidden></div>
+<div class="sep"><h3>试一组对照</h3><div class="choice" id="profiles"><button data-case="0">13 类 · 少了一项</button><button data-case="1">只挪一份</button><button data-case="2">两类 · 三道短题</button><button data-case="3">两类 · 两套问卷</button><button data-case="4">一道长题</button><button data-case="5">总份数不足</button></div></div>
+<div class="sep"><div class="row"><label for="maxcap">若每题至多用几份</label><input id="maxcap" type="number" min="1" max="999" value="7" step="1"></div><p class="hint" id="mincap"></p></div>
+</div>
+<div class="result" id="designResult" aria-live="polite">
+<div id="summary"></div><div class="stats" id="dStats"></div>
+<div><div class="strip"><b id="coverage"></b></div><p class="caption" id="dCount"></p></div>
+<div class="sep" id="witnessBox"><label for="witness">检查一项需求</label><select id="witness"></select><div class="draw" id="witnessView"></div></div>
+<div class="notice" id="rates"></div>
+</div></div>
+<details><summary>“需求”是什么？达到幂次速度意味着什么？</summary>
+<p>同一份额外信号在统计上可以拿来估计一个特征函数值。把几份信号交给同一道题，就能估计这个值的幂。需求 (4, 4) 要求两个独立方向各四份。每道题只能给一个方向，但几道题可以合起来给同一方向。</p>
+<p>设最多有 k 类人，列出所有正整数降序组，使各项分别加一再相乘不超过 2k。每一组都能由一套问卷实现，才保证最坏估计误差按人数 m 的负幂下降。不同需求可以使用不同问卷。每人总份数够但有组缺失时，误差只能按 1 / log m 的量级下降。每人合计至多 2k − 2 份，某些不同人群连总体上都无法分清。</p>
+<p>先用一阶运输距离比较信号分布，再以此为代价计算两个人群间的一阶运输距离。假设类型数上限与可选题型固定，信号为 [−1, 1] 内的对数似然比，给定类型后独立同分布，题目先验可调，购买实验使用已知非平凡菜单，费用按 [0, 1] 独立均匀抽取且不保留。单题容量输入上限是网页的计算范围。最优量级省略了常数，不能据此直接报出样本量。</p>
+<div class="links under"><a href="每个人需要回答几次.pdf#page=10">均分方案的证明</a><a href="只记购买会慢多少.pdf#page=3">两类人时的确切速度</a></div>
+</details></section>
+<section class="box" id="powers" aria-labelledby="ptitle" hidden>
+<div class="top"><div><h2 id="ptitle">三份材料，合起来还是分开？</h2><p>对同一对已知候选，甲按五五分，乙按二八分。两边类型参数的一阶和二阶矩完全相同。移动滑块改变构造的精细程度，各方案都用自己最有利的先验。</p></div><a href="只记购买会慢多少.pdf#page=37">读计算方法 ↗</a></div>
+<div class="grid"><div class="inputs">
+<div><div class="row"><label for="scaleT">格点参数 T</label><strong id="tNow"></strong></div><input type="range" min="0" max="6" value="2" step="1" id="scaleT"><div class="ticks"><span>16 · 较粗</span><span>1,024 · 较细</span></div></div>
+<div class="sep"><h3>关注哪一种安排</h3><div class="choice" id="schemes"><button data-scheme="0">1 + 1 + 1</button><button data-scheme="1" aria-pressed="true">2 + 1</button><button data-scheme="2">可用 3</button></div></div>
+<p class="hint" id="pExplain"></p>
+<div class="notice" id="pWhere"></div>
+<p class="caption">相同 T 才是同一对候选。两候选出现的机会各半，目标为平均误判率不超过 5%。每人最多三份，允许看单人每道回答再选下一题。</p>
+</div>
+<div class="result" aria-live="polite">
+<div><div class="eyebrow">所需人数 · 对数刻度</div><h3>每条线从仍不够的人数延伸到已经够用的人数</h3><div id="sampleBars" class="tracks"></div></div>
+<div class="stats" id="pStats"></div><div id="pOutcome" class="notice"></div>
+<p class="caption">下界允许自适应，充分方案固定题目，只记是否全买。两个端点向外保守显示。受限方案不能使用比该容量更大的题。这里的极端例子只比较记录机制。</p>
+</div></div>
+<details><summary>查看未经缩写的整数与适用范围</summary>
+<div id="pExact"></div>
+<p>格点信号、两候选及差分系数见论文第 37 至 41 页。扩展行动能把损失降为零，系统独立均匀收费，不保留金额。所有正先验的最优概率差可以在有限个折点上取得。这些人数针对已给定候选的二元检验，和估计任意未知人群的误差速度是两种问题。</p>
+</details></section>
+<section class="box" id="ticket" aria-labelledby="yt" hidden>
+<div class="top"><div><h2 id="yt">只留一位，记哪一次购买？</h2><p>每人平均看 1.01 份信号，只有 0.5% 的人会看到两份及以上。两边各只有一种类型，甲有信息，乙没有信息。乙的行动收益会模仿甲的购买行为。</p></div><a href="识别几种人需要几条购买曲线.pdf#page=35">读一位实验 ↗</a></div>
+<div class="grid"><div class="inputs">
+<div><div class="row"><label for="menuD">乙菜单的截取长度 D</label><strong id="dNow"></strong></div><input type="range" step="1" min="0" max="10" value="5" id="menuD"><div class="ticks"><span>1 · 截得短</span><span>50 · 截得长</span></div></div>
+<div class="sep"><h3>现场设备最后留下</h3><div class="choice" id="recording"><button data-rec="0">买了就记 1</button><button data-rec="1" aria-pressed="true">至少两份且买才记 1</button></div></div>
+<p id="recapt" class="hint"></p>
+<div class="notice">两种方法每人都只报一位，费用都不保留。第二种在当场决定时可以读取份数，最后丢弃份数。两边参加者仍按同一规则抽题。</div>
+<div class="actions"><button id="menuBack">回到 D = 10</button></div>
+</div>
+<div class="result" aria-live="polite">
+<div id="bitMain"></div><div class="stats" id="bitFacts"></div><div id="bitBars" class="sep"></div><div class="notice" id="bitRemark"></div>
+</div></div>
+<details><summary>为什么丢掉一些购买反而更容易分辨？</summary>
+<p>在 D = 10 且两状态先验各半时，按每万人计算，甲在一份任务里比乙多约 5.6235 次购买，在至少两份的任务里比乙少约 5.6216 次购买。直接相加，两组几乎抵消。把一份任务的购买也记为零，就留下第二项。</p>
+<p>只存购买位时，下界允许逐人改变题目先验。改写一位的方案固定两状态先验各半。D = 10 的 34,796 人门槛指等先验平均误判率首次不超过 5%。4 万人规则以至少 41 个 1 判乙，在本页可选的 11 个 D 上两侧错误率都不超过 4.3%。</p>
+<div class="tablewrap" id="probDetail"></div><p class="caption">表内为误判概率的区间中点四舍五入显示。5% 的比较使用源码的有理数端点。</p>
+</details></section>
+<section class="box" id="clock" aria-labelledby="ct" hidden>
+<div class="top"><div><h2 id="ct">总额相同，抽了几天要不要留下？</h2><p>甲有两类家庭，各占一半。乙只有一类。每天独立花 0、1 或 2 元，按每户固定的类型抽取。每户平均记一天半，研究者始终看到总额。</p></div><a href="只看随机总和能知道什么.pdf#page=31">读随机总和实验 ↗</a></div>
+<div class="grid"><div class="inputs">
+<div><h3>采用哪一种抽签</h3><div class="choice" id="draws"><button data-draw="1">一、两天各半</button><button data-draw="0" aria-pressed="true">千分之一抽三天</button></div><p id="drawNote" class="hint"></p></div>
+<div class="sep"><label for="tagKind">总额之外还留下</label><select id="tagKind"></select></div>
+<div class="tablewrap"><table><caption class="eyebrow">单日花费概率 · 表内数值均除以 48</caption><thead><tr><th>家庭类型</th><th>0 元</th><th>1 元</th><th>2 元</th></tr></thead><tbody><tr><td>甲第一类</td><td>7</td><td>34</td><td>7</td></tr><tr><td>甲第二类</td><td>25</td><td>22</td><td>1</td></tr><tr><td>乙</td><td>17</td><td>26</td><td>5</td></tr></tbody></table></div>
+</div>
+<div class="result" aria-live="polite"><div id="clockMain"></div><div class="draw" id="clockBars"></div>
+<div class="stats" id="clockStats"></div><div class="notice" id="clockRemark"></div></div></div>
+<details><summary>查看临界点前后的最优平均误判率</summary>
+<div class="tablewrap" id="clockDetail"></div><p>一、两天各半时，抽一天两侧概率差为 (−1, 2, −1, 0, 0) / 48，抽两天时恰好反号。若天数不留，最终单户分布完全相同。若另外留下一个能区分两种天数的指示，已等同记录全部天数。</p>
+<p>另一种抽签给三天千分之一的概率，并加入极小的长尾。平均天数仍是 1.5。临界点来自复算程序对最优错误率的上下界，含长尾误差。图中横轴为对数刻度，条长只用于比较。</p>
+</details></section>
+</main>
+<footer><div>合成实验 · 计算在本机完成，不联网，不保存输入。</div><a href="从这里开始.html">回到全部工作稿</a></footer>
+<script>
+const DB19={"clock":{"tilted":{"first_valid":6448084,"log_pair_indices":[1,2],"error_ticks_per_unit":1000000000000000,"fourier_tail_upper":14449,"periodic_fold_upper":1,"6448083":{"partial":[50000003898190,50000003898191],"bounds":[50000003819260,50000003977120],"coupling_upper":64481},"6448084":{"partial":[49999990742987,49999990742988],"bounds":[49999990664057,49999990821917],"coupling_upper":64481}},"only1":{"first_valid":1195,"log_pair_indices":[0,1],"error_ticks_per_unit":1000000000000000,"fourier_tail_upper":286340224,"periodic_fold_upper":1,"1194":{"partial":[50040415957846,50040415957847],"bounds":[50040129617609,50040702298083],"coupling_upper":12},"1195":{"partial":[49969406598617,49969406598618],"bounds":[49969120258380,49969692938854],"coupling_upper":12}},"only2":{"first_valid":1193,"log_pair_indices":[0,1],"error_ticks_per_unit":1000000000000000,"fourier_tail_upper":281650983,"periodic_fold_upper":1,"1192":{"partial":[50027396874890,50027396874891],"bounds":[50027115223894,50027678525885],"coupling_upper":12},"1193":{"partial":[49956277811343,49956277811344],"bounds":[49955996160347,49956559462338],"coupling_upper":12}},"smart":{"first_valid":1191,"log_pair_indices":[0,1],"error_ticks_per_unit":1000000000000000,"fourier_tail_upper":287383040,"periodic_fold_upper":1,"1190":{"partial":[50069370611158,50069370611159],"bounds":[50069083228105,50069657994211],"coupling_upper":12},"1191":{"partial":[49998102069706,49998102069707],"bounds":[49997814686653,49998389452759],"coupling_upper":12}},"tilted_seen":{"first_valid":1191,"log_pair_indices":[0,1],"error_ticks_per_unit":1000000000000000,"fourier_tail_upper":287026177,"periodic_fold_upper":1,"1190":{"partial":[50005254923811,50005254923812],"bounds":[50004967897622,50005541950000],"coupling_upper":12},"1191":{"partial":[49934032101267,49934032101268],"bounds":[49933745075077,49934319127456],"coupling_upper":12}},"fair_seen":{"first_valid":1193,"log_pair_indices":[0,1],"error_ticks_per_unit":1000000000000000,"fourier_tail_upper":287300174,"periodic_fold_upper":1,"1192":{"partial":[50065723342839,50065723342840],"bounds":[50065436042665,50066010643014],"coupling_upper":0},"1193":{"partial":[49994576902092,49994576902093],"bounds":[49994289601918,49994864202267],"coupling_upper":0}}},"menu":[{"M":1,"too_few":"600000","A_err":[37293137105912,37293137105913],"B_err":[42122152968324,42122152968325],"A_yes":[758540404911,758540404912],"B_yes":[1316911764705,1316911764706]},{"M":2,"too_few":"29000000","A_err":[37293137105912,37293137105913],"B_err":[40497597704416,40497597704417],"A_yes":[758540404911,758540404912],"B_yes":[1320383421534,1320383421535]},{"M":3,"too_few":"128000000","A_err":[37293137105912,37293137105913],"B_err":[40392880099377,40392880099378],"A_yes":[758540404911,758540404912],"B_yes":[1320611260940,1320611260941]},{"M":5,"too_few":"1310000000","A_err":[37293137105912,37293137105913],"B_err":[40357762322304,40357762322305],"A_yes":[758540404911,758540404912],"B_yes":[1320687781607,1320687781608]},{"M":8,"too_few":"18500000000","A_err":[37293137105912,37293137105913],"B_err":[40351289224375,40351289224376],"A_yes":[758540404911,758540404912],"B_yes":[1320701892526,1320701892527]},{"M":10,"too_few":"81900000000","A_err":[37293137105912,37293137105913],"B_err":[40350529752044,40350529752045],"A_yes":[758540404911,758540404912],"B_yes":[1320703548252,1320703548253]},{"M":15,"too_few":"2800000000000","A_err":[37293137105912,37293137105913],"B_err":[40350154594591,40350154594592],"A_yes":[758540404911,758540404912],"B_yes":[1320704366142,1320704366143]},{"M":20,"too_few":"82000000000000","A_err":[37293137105912,37293137105913],"B_err":[40350115171208,40350115171209],"A_yes":[758540404911,758540404912],"B_yes":[1320704452091,1320704452092]},{"M":30,"too_few":"42000000000000000","A_err":[37293137105912,37293137105913],"B_err":[40350108672324,40350108672325],"A_yes":[758540404911,758540404912],"B_yes":[1320704466259,1320704466260]},{"M":40,"too_few":"14000000000000000000","A_err":[37293137105912,37293137105913],"B_err":[40350108465674,40350108465675],"A_yes":[758540404911,758540404912],"B_yes":[1320704466710,1320704466711]},{"M":50,"too_few":"4100000000000000000000","A_err":[37293137105912,37293137105913],"B_err":[40350108456815,40350108456816],"A_yes":[758540404911,758540404912],"B_yes":[1320704466729,1320704466730]}],"long":{"34795":{"threshold":36,"A":[43210058922696,43210058922697],"B":[56795597555619,56795597555620],"mean":[50002828239158,50002828239159]},"34796":{"threshold":36,"A":[43224358814430,43224358814431],"B":[56774227703877,56774227703878],"mean":[49999293259154,49999293259155]},"40000":{"threshold":41,"A":[37293137105912,37293137105913],"B":[40350529752044,40350529752045],"mean":[38821833428978,38821833428979]}},"powers":[{"T":16,"lo":["96531815284079899969157","3447761682649280176","109258740393765"],"hi":["193063630568159799938314749","6895523365298560353186","218517480787530221"],"ratios":[13,15],"peaks":[4,11,17],"tiny":["1.76289072e-13","2.94979617e-11","5.24001503e-09"]},{"T":32,"lo":["305370388676563905988530787","1030406223352997203307","2076964432863030"],"hi":["610740777353127811977061575855","2060812446705994406614453","4153928865726061649"],"ratios":[148,248],"peaks":[8,25,36],"tiny":["3.13434766e-15","1.70630393e-12","1.20183846e-09"]},{"T":64,"lo":["1096609871777371209929584530772","374853728403145731618398","167617708336942922"],"hi":["2193219743554742419859169061545263","749707456806291463236796121","335235416673885844543"],"ratios":[1462,1118],"peaks":[16,54,84],"tiny":["5.23039577e-17","8.94601681e-14","1.33782922e-10"]},{"T":128,"lo":["4203183705693183804662018222302007","169847576872100053039238234","8449702502816542054"],"hi":["8406367411386367609324036444604015345","339695153744200106078476469884","16899405005633084109757"],"ratios":[12373,10050],"peaks":[32,114,175],"tiny":["8.44834113e-19","4.20272477e-15","1.88425605e-11"]},{"T":256,"lo":["16651517093517862109815109843923816233","82041047937851394604982219528","491655410081000738854"],"hi":["33303034187035724219630219687847632467392","164082095875702789209964439056769","983310820162001477709387"],"ratios":[101482,83433],"peaks":[64,236,360],"tiny":["1.34225096e-20","1.91225158e-16","2.47018919e-12"]},{"T":512,"lo":["67074037978645544658890335230425832055559","41442550036660520564145910378948","30394331607665632783657"],"hi":["134148075957291089317780670460851664111118855","82885100073321041128291820757896932","60788663215331265567315879"],"ratios":[809241,681748],"peaks":[128,484,734],"tiny":["2.11486866e-22","8.50819416e-18","3.14169723e-13"]},{"T":1024,"lo":["272446021377187550934686493412600977734636934","21358779023784039922204027581327789","1930456895058090966617830"],"hi":["544892042754375101869372986825201955469273869589","42717558047568079844408055162655578351","3860913790116181933235661811"],"ratios":[6377846,5532052],"peaks":[256,984,1488],"tiny":["3.31833626e-24","3.74776556e-19","3.94212665e-14"]}]};
+'use strict';
+const lab19=(()=>{
+ const sum=a=>a.reduce((s,t)=>s+t,0);
+ const fmt=a=>a.join(' + ');
+ const desc=(a,b)=>b-a;
+ const bit=k=>Math.floor(Math.log2(k))+1;
+ function parse(k,str) {
+   if(!Number.isInteger(k)||k<1||k>128)return {error:'类型数上限请填 1 到 128 之间的整数。'};
+   if(!str.trim())return {error:'请先写下各题的容量，例如 2 + 1。'};
+   const lines=str.trim().split(/[\n|｜;；]+/).map(t=>t.trim()).filter(Boolean);
+   if(!lines.length||lines.length>6)return {error:'请放入 1 到 6 套方案，每行一套。'};
+   const sets=[];
+   for(const s of lines){
+     const pieces=s.replace(/\s*[,，、+＋]\s*/g,'+').split(/[+]|[\t ]+/);
+     if(pieces.length>12||pieces.some(p=>!/^[0-9]{1,3}$/.test(p)||+p<1||+p>999))return {error:'每套最多 12 题，容量填 1 到 999 的整数。请用加号、空格或逗号分开。'};
+     sets.push(pieces.map(Number).sort(desc));
+   }
+   return {k,sets};
+ }
+ function demands(v,out=[],lim=v,prefix=[]){
+   for(let x=Math.min(lim,v-1);x>=1;x--){
+     const a=prefix.concat(x);out.push(a);
+     demands(Math.floor(v/(x+1)),out,x,a);
+   }
+   return out;
+ }
+ function cover(c,z) {
+   if(c.length<z.length||sum(c)<sum(z))return null;
+   // A skipped row can be assigned without lowering the chance of success.
+   const left=z.slice(),rows=[],seen=new Set();
+   function run(i){
+     const open=left.map((n,j)=>({n,j})).filter(d=>d.n).sort((x,y)=>y.n-x.n);
+     if(!open.length)return true;
+     if(c.length-i<open.length||sum(left)>sum(c.slice(i)))return false;
+     if(c.length-i===open.length){
+       if(open.some(({n},h)=>n>c[i+h]))return false;
+       for(const {n,j} of open)rows.push({cap:c[rows.length],group:j,used:n});
+       return true;
+     }
+     const id=i+':'+open.map(u=>u.n).join(',');
+     if(seen.has(id))return false;
+     let prev=0;
+     for(const {n,j} of open){
+       if(n===prev)continue;
+       prev=n;
+       const used=Math.min(n,c[i]);
+       left[j]-=used;rows.push({cap:c[i],group:j,used});
+       if(run(i+1))return true;
+       rows.pop();left[j]+=used;
+     }
+     seen.add(id);
+     return false;
+   }
+   return run(0)?rows:null;
+ }
+ function shortest(sets,z) {
+   const hi=Math.min(sum(z),Math.max(...sets.map(c=>c.length)));
+   for(let l=z.length;l<=hi;l++){
+     for(let j=0;j<sets.length;j++){
+       if(sets[j].length<l)continue;
+       const use=cover(sets[j].slice(0,l),z);
+       if(use)return {set:j,rows:use};
+     }
+   }
+   return null;
+ }
+ function balance(k){
+   const d=2*k-1,b=bit(k);
+   return Array.from({length:b},(_,i)=>Math.floor(d/b)+(i<d%b?1:0));
+ }
+ function design(k,str){
+   const data=parse(k,str);
+   if(data.error)return data;
+   const sets=data.sets,d=2*k-1,b=bit(k),total=Math.max(...sets.map(sum));
+   const items=demands(2*k).map(a=>({a,plan:shortest(sets,a)}));
+   const missed=items.filter(x=>!x.plan);
+   const phase=total<d?'constant':missed.length?'log':'power';
+   const power=phase==='power';
+   const delta=power?Math.max(...items.map(o=>4*o.plan.rows.length-o.a.length)):0;
+   const three=sets.some(s=>s[0]>=3),pair=sets.some(s=>s.length>=2&&s[0]>=2);
+   const fee=power?(k===1?'one':k===2?(three?'full':pair?'two':'three'):'bounds'):phase;
+   return {...data,items,missed,d,b,phase,fee,total,denom:power?2*d+delta:0};
+ }
+ function byRowCount(k,cap){
+   if(!Number.isInteger(cap)||cap<=0||!Number.isInteger(k)||k<1)throw Error('invalid bounds');
+   return Math.max(bit(k),Math.ceil((2*k-1)/cap));
+ }
+ const risk=(q)=>q.map(x=>x/1e15);
+ function minLog(n){
+   const s=String(n);
+   return s.length-1+Math.log10(Number(s.slice(0,11))/10**(Math.min(11,s.length)-1));
+ }
+ function cert(c){
+   let n=c.first_valid;
+   return {n,lower:risk(c[String(n-1)].bounds),upper:risk(c[String(n)].bounds)};
+ }
+ return {parse,demands,cover,shortest,balance,design,fmt,bit,byRowCount,minLog,cert};
+})();
+if(typeof module==='object'&&module.exports)module.exports=lab19;
+
+(()=>{
+ const m=lab19,db=DB19,$=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+ const set=(id,txt)=>{$(id).textContent=txt;},put=(id,html)=>{$(id).innerHTML=html;};
+ const num=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+ const stat=(label,x,style='',extra='')=>`<div class="stat ${style}"><span>${label}</span><b class="${extra}">${x}</b></div>`;
+ const main=(label,x,body='',orange=false)=>`<div class="eyebrow">${label}</div><h3 class="answer ${orange?'bad':''}">${x}</h3>${body?`<p class="status under">${body}</p>`:''}`;
+ const active=(s,key,value)=>$$(s).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))));
+ function selectPage(){
+    const p=location.hash.slice(1);
+    const id=['design','powers','clock','ticket'].includes(p)?p:'design';
+    active('[data-tab]','tab',id);
+    $$('main section').forEach(s=>s.hidden=s.id!==id);
+ }
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{if(location.hash!=='#'+b.dataset.tab)history.replaceState(null,'','#'+b.dataset.tab);selectPage()});
+ window.addEventListener('hashchange',selectPage);
+ const presets=[[13,'22 + 1 + 1 + 1'],[13,'21 + 2 + 1 + 1'],[2,'1 + 1 + 1'],[2,'3\n1 + 1'],[2,'100'],[4,'3 + 3']];
+ let model;
+ const exp=(d,base='m')=>`<span class="math">${base}<sup>−1/${d}</sup></span>`;
+ function rates(z) {
+   if(z.phase==='constant')return '<strong>为什么仍不够</strong>　某些不同人群即使给出所有信号的原值，完整记录也会同分布。继续追加人数无法弥补缺少的总份数。';
+   if(z.phase==='log')return '<strong>两种记录的最优误差都在 1 / log m 量级。</strong> 总份数已够，但至少一组差异不能由同一人的独立回答共同测量。可以尝试均分容量，或给部分人增设另一套问卷。';
+   const fee=({one:exp(5),full:exp(9,'(m log m)'),two:exp(9),three:exp(12)})[z.fee];
+   const s=fee?`只留购买位的最优误差为 <b>${fee}</b> 量级。`:`购买位可保证误差至多为常数乘 <b>${exp(z.denom)}</b>，确切最优幂次未定。`;
+   return `<strong>人数 m 增加时</strong>　精确总和的最优误差为 <b>${exp(2*z.d)}</b> 量级。${s}`;
+ }
+ function capacity(){
+   const k=Number($('k').value),c=Number($('maxcap').value);
+   set('mincap', Number.isInteger(k)&&k>=1&&k<=128&&Number.isInteger(c)&&c>=1&&c<=999?`自由分组时，单题最多 ${c} 份，就至少需要允许每人答 ${m.byRowCount(k,c)} 题。把 ${2*k-1} 份尽量均分即可。`:'请填写有效的类型数和 1 至 999 的单题上限。');
+ }
+ function demand(){
+   if(!model||model.error)return;
+   const x=model.items[Number($('witness').value)],r=x.a.length;
+   const product=x.a.reduce((s,t)=>s*(1+t),1);
+   const lead=`<p class="status">检查 <b>(${x.a.join(', ')})</b>。各项加一再相乘得到 ${product}，不超过 2 × ${model.k}。${r===1?'这项只需一个方向。':`需要 ${r} 个独立方向。`}</p>`;
+   if(!x.plan){
+     let why=model.total<x.a.reduce((s,a)=>a+s,0)?'最多可用的总份数不够。':model.sets.every(s=>s.length<r)?`每套可用题数都少于 ${r}，把某一道题加长也无济于事。`:model.k===13&&x.a.join()==='4,4'&&model.sets.length===1&&model.sets[0].join()==='22,1,1,1'?'22 份的题只能分给一边，剩下三题合计只有 3 份，另一边需要 4 份。把一份移给任一短题就能修复。':'试遍可用问卷后，没有一种整题分配能同时满足所有方向。不能把同一题的容量拆给两个方向。';
+     put('witnessView',lead+`<div class="notice orange" style="margin-top:10px"><strong>无法实现</strong>　${why}</div>`);
+   }else{
+     const plan=x.plan;
+     const labels=model.sets[plan.set].map((cap,i)=>{
+       const a=plan.rows[i];return a?`<div class="token c${a.group%4}"><span>第 ${i+1} 题</span><b>${a.used} / ${cap}</b><span>方向 ${a.group+1}</span></div>`:`<div class="token off"><span>第 ${i+1} 题</span><b>0 / ${cap}</b><span>省略</span></div>`;
+     }).join('');
+     put('witnessView',lead+`<div class="tokens">${labels}</div><p class="caption">第 ${plan.set+1} 套问卷可行。题目按容量从大到小排序。数字表示本次实际使用份数 / 最大容量。</p>`);
+   }
+   $('repair').disabled=!!x.plan||model.sets.length>=6;
+ }
+ function inspect(){
+    const z=model=m.design(Number($('k').value),$('caps').value);
+    capacity();
+    $('error').hidden=!z.error;$('designResult').hidden=!!z.error;
+    $('repair').disabled=true;
+    if(z.error){set('error',z.error);return;}
+    const ok=z.phase==='power',n=z.items.length-z.missed.length;
+    const title=ok?'能按人数的负幂估准':z.phase==='log'?'能估准，但只能保证对数速度':'总份数不足，无法保证估准';
+    put('summary',main('当前分组的最坏情形',title,'',!ok));
+    put('dStats',stat('幂次速度至少需要',z.b+' 题')+stat('每人至少需容纳',z.d+' 份')+stat('已满足的需求',n+' / '+z.items.length,ok?'':'lower'));
+    $('coverage').style.width=(100*n/z.items.length)+'%';
+    set('dCount',`若自由设计，达到幂次速度的最少题数下，一套均分方案为 ${m.fmt(m.balance(z.k))}。`);
+    const drawn=z.missed.concat(z.items.filter(o=>o.plan));
+    $('witness').replaceChildren(...drawn.map(x=>new Option((x.plan?'可行':'缺失')+'　('+x.a.join(', ')+')',String(z.items.indexOf(x)))));
+    if(!z.missed.length&&z.k>1){const i=z.items.findIndex(o=>o.a.length===z.b);if(i>=0)$('witness').value=String(i);}
+    put('rates',rates(z));demand();
+ }
+ function fill(k,s){$('k').value=k;$('caps').value=s;inspect();}
+ $('k').oninput=inspect;$('caps').oninput=inspect;$('witness').onchange=demand;$('maxcap').oninput=capacity;
+ $$('[data-case]').forEach(b=>b.onclick=()=>fill(...presets[+b.dataset.case]));
+ $('balance').onclick=()=>{const k=Number($('k').value);if(Number.isInteger(k)&&k>=1&&k<=128)fill(k,m.fmt(m.balance(k)));else $('k').focus();};
+ $('repair').onclick=()=>{if(!model||model.error||$('repair').disabled)return;const a=model.items[+$('witness').value].a;fill(model.k,$('caps').value.trim()+'\n'+m.fmt(a));};
+
+ const sci=(x,up=false)=>{
+   const s=String(x);
+   if(s.length<=7)return num(s);
+   const t=Number(s.slice(0,3))+(up&&/[1-9]/.test(s.slice(3))?1:0);
+   return `${t===1000?'1.00':(t/100).toFixed(2)} × 10<sup>${s.length-1+(t===1000?1:0)}</sup>`;
+ };
+ const tiny=x=>{const [v,e]=x.split('e');return `${(+v).toFixed(4)} × 10<sup>${+e}</sup>`;};
+ const pc=(p,places=5)=>(p*100).toFixed(places)+'%';
+ const mean=x=>(x[0]+x[1])/2e15;
+ const ticks=ns=>`<div class="ticks">${ns.map(n=>n===0?'<span>1</span>':`<span>10<sup>${n}</sup></span>`).join('')}</div>`;
+ const line=(label,val,amount,top=7,cls='')=>`<div class="trackrow"><div class="pair"><span>${label}</span><strong>${val}</strong></div><div class="track"><i class="${cls}" style="width:${100*m.minLog(amount)/top}%"></i></div></div>`;
+ const forms=['1 + 1 + 1','2 + 1','可用 3'];
+ let scheme=1;
+ function powers(){
+   const row=db.powers[+$('scaleT').value],i=scheme;
+   set('tNow',num(row.T));active('[data-scheme]','scheme',i);
+   const idx=[[0,0,0],[1,0],[2]][i].map(j=>row.peaks[j]);
+   set('pExplain',['每题最多一份，三次购买都由买方单独决定。','一次购买可基于两份材料，还有一次独立的单份题。','允许一次购买基于三份材料。这里比较同一对已知候选，使用一道三份题就能达到所示充分人数。'][i]);
+   put('pWhere',`<strong>使差别最大的先验</strong><br>每道题的先验比取为 (${row.T} / ${row.T+1})<sup>j</sup> 比 1。按题目顺序，j 为 ${idx.map(num).join('、')}。`);
+   put('sampleBars',forms.map((f,j)=>{
+     const a=m.minLog(row.lo[j]),b=m.minLog(row.hi[j]);
+     return `<div class="trackrow"><div class="pair"><span class="${j===i?'em':''}">${f}</span><strong>${sci(row.lo[j])} 至 ${sci(row.hi[j],true)}</strong></div><div class="track"><u style="background:var(${['--rust','--purple','--accent'][j]});left:${a*2}%;width:${2*(b-a)}%"></u></div></div>`;
+   }).join('')+ticks([0,10,20,30,40,50]));
+   put('pStats',stat('全买概率差的最大值',tiny(row.tiny[i]),'','compact')+stat('已证不够的人数',sci(row.lo[i]),'lower')+stat('已证足够的人数',sci(row.hi[i],true)));
+   const z=i===2?1:i;
+   put('pOutcome',`<strong>${forms[z]} 所需人数至少是 ${forms[z+1]} 的 ${num(row.ratios[z])} 倍</strong>　以 ${forms[z]} 仍不够的人数，除以 ${forms[z+1]} 已经够用的人数，再向下取整。只比较 T = ${row.T} 的两个指定候选。`);
+   put('pExact',`<div class="notice">当前选择 <strong>${forms[i]}</strong>，T = ${row.T}。<br>仍不够的人数为 ${num(row.lo[i])}。<br>足够的人数为 ${num(row.hi[i])}。</div>`);
+ }
+ $$('[data-scheme]').forEach(b=>b.onclick=()=>{scheme=+b.dataset.scheme;powers()});
+ $('scaleT').oninput=powers;
+ let rec=1;
+ function tickets(){
+   const r=db.menu[+$('menuD').value],d=r.M,fixed=d===10;
+   set('dNow',d);active('[data-rec]','rec',rec);
+   set('recapt',rec?'抽到一份时，买了也记 0。只有至少两份且购买，才记 1。':'不区分任务长短，丢弃份数，所有购买都记 1。');
+   if(rec){
+     put('bitMain',main('当前记录 · 达到 5% 的平均误判率',fixed?'34,796 人首次达标':'40,000 人已足够',fixed?'固定题目先验各半。34,795 人时，最优平均误判率仍在 5% 以上。':'统一使用 4 万人规则即可通过。本例没有求这个 D 下最少需要的人数。'));
+   }else{
+     put('bitMain',main('当前记录 · 下界',num(r.too_few)+' 人仍不够',fixed?'即使按历史调整每人的先验也不够。另有 1,400 亿人的充分方案。':'这是允许逐人改变题目先验后仍不够的数字。',true));
+   }
+   put('bitFacts',stat('甲 · 改记后误判率',pc(mean(r.A_err),4))+stat('乙 · 改记后误判率',pc(mean(r.B_err),4)));
+   put('bitBars','<h3>同一任务，两种记录</h3><div class="caption">人数按对数刻度显示</div><div class="tracks">'+
+     line('只记购买 · 仍然不够',sci(r.too_few),r.too_few,24,'warm')+
+     line('至少两份且买 · 已够用',fixed?'34,796':'40,000',fixed?34796:40000,24)+ticks([0,6,12,18,24])+'</div>');
+   const multiple=BigInt(r.too_few)/BigInt(fixed?34796:40000);
+   put('bitRemark',`<strong>保守比较超过 ${num(multiple)} 倍。</strong>　上方两侧误判率都按改记后的 4 万人方案算。每万人记为 1 的次数，甲约 ${(mean(r.A_yes)*1e4).toFixed(3)} 次，乙约 ${(mean(r.B_yes)*1e4).toFixed(3)} 次。总数达到 41 就判乙。`);
+   put('probDetail','<table><caption>下表固定为 D = 10，保留至少两份且购买</caption><thead><tr><th>人数</th><th>判乙起点</th><th>甲误判</th><th>乙误判</th><th>平均</th></tr></thead><tbody>'+
+     Object.entries(db.long).map(([n,z])=>`<tr><td>${num(n)}</td><td>${z.threshold}</td><td>${pc(mean(z.A),4)}</td><td>${pc(mean(z.B),4)}</td><td>${pc(mean(z.mean),5)}</td></tr>`).join('')+'</tbody></table>');
+ }
+ $$('[data-rec]').forEach(b=>b.onclick=()=>{rec=+b.dataset.rec;tickets()});
+ $('menuD').oninput=tickets;$('menuBack').onclick=()=>{$('menuD').value='5';tickets()};
+ let fair=false;
+ const labels={tilted:'只记总额',only1:'再标记是否一天',only2:'再标记是否两天',smart:'两天，或三天且总额为零',tilted_seen:'保留全部天数',fair_hidden:'只记总额',fair_seen:'标记是否两天'};
+ function lottery(reset=false){
+   const keys=fair?['fair_hidden','fair_seen']:['tilted','only1','only2','smart','tilted_seen'];
+   const s=$('tagKind');if(reset)s.replaceChildren(...keys.map(k=>new Option(labels[k],k)));
+   const k=s.value,c=db.clock[k]?m.cert(db.clock[k]):null;
+   active('[data-draw]','draw',Number(fair));
+   set('drawNote',fair?'一半抽一天，一半抽两天。':'一天约 50.1%，两天约 49.8%，三天 0.1%。另有极小的更长任务概率。');
+   put('clockMain',main('平均误判率首次不高于 5%',c?num(c.n)+' 户':'无论多少户都不能达标',
+   c?'对这一对合成人群，按最优似然比规则计算。':'两边记录分布完全相同，最优平均误判率恒为 50%。',!c));
+   const top=fair?4:8;
+   put('clockBars',keys.filter(j=>db.clock[j]).map(j=>{
+     const n=m.cert(db.clock[j]).n;
+     return line(labels[j],num(n)+' 户',n,top,k===j?'':'grape');
+   }).join('')+ticks(fair?[0,1,2,3,4]:[0,2,4,6,8])+'<p class="caption">横轴为户数，对数刻度。不能达标的规则不绘制有限条形。</p>');
+   put('clockStats',c?stat('少一户时 · 误判率下界',pc(Math.floor(c.lower[0]*1e9)/1e9,7),'lower','compact')+stat('临界点 · 误判率上界',pc(Math.ceil(c.upper[1]*1e9)/1e9,7),'','compact'):'');
+   put('clockRemark',fair?'两种天数各占一半，概率差恰好抵消。保留天数后，1,193 户就能达标。':'<strong>一个额外标记就能达到保留天数的门槛。</strong>　抽两天记 1，抽三天且总额为零也记 1，其余记 0。研究者仍保留总额。');
+   const selected=keys.filter(j=>db.clock[j]);
+   put('clockDetail','<table><thead><tr><th>记录规则</th><th>最少户数</th><th>前一户下界</th><th>达标上界</th></tr></thead><tbody>'+selected.map(j=>{
+     const a=m.cert(db.clock[j]);
+     return `<tr class="${k===j?'active':''}"><td>${labels[j]}</td><td>${num(a.n)}</td><td>${pc(Math.floor(a.lower[0]*1e10)/1e10,8)}</td><td>${pc(Math.ceil(a.upper[1]*1e10)/1e10,8)}</td></tr>`;
+   }).join('')+'</tbody></table>');
+ }
+ $$('[data-draw]').forEach(b=>b.onclick=()=>{fair=b.dataset.draw==='1';lottery(true)});
+ $('tagKind').onchange=()=>lottery();
+ inspect();powers();tickets();lottery(true);selectPage();
+})();
+
+</script></body></html>
